@@ -1,0 +1,2 @@
+17 76.14 3.92 So, be honest. Fifty degrees. Explosions. No sleep. Would you have said no?
+243 words, failed lines: ['Then. Boom. The Navy drops small warning charges. They just mean, come up.']

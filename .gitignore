@@ -1,0 +1,11 @@
+# generated
+/frames
+/prev
+/models
+*.wav
+*.mp4
+*.log
+__pycache__/
+
+# secrets
+.env*

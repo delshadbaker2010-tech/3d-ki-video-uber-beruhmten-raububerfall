@@ -1,0 +1,52 @@
+import json,re,numpy as np,soundfile as sf
+v,sr=sf.read('voice.wav');M=json.load(open('meta.json'));W=[]
+for m in M:
+    a=v[int(m['start']*sr):int(m['end']*sr)];h=int(.01*sr);e=np.array([np.abs(a[i:i+h]).max() for i in range(0,len(a)-h,h)])
+    on=np.where(e>.02)[0];s0,s1=on[0],on[-1]
+    ph=[p.strip() for p in re.findall(r"[^,.?!]+[,.?!]*",m['text']) if p.strip()]
+    gaps=[];i=s0
+    while i<s1:
+        if e[i]<=.02:
+            j=i
+            while j<s1 and e[j]<=.02:j+=1
+            gaps.append((j-i,i,j));i=j
+        else:i+=1
+    # expected boundary positions, choose best gaps near them
+    L=[len(p)+2 for p in ph];tot=sum(L);cuts=[];c=0;prev=s0
+    for k in range(len(ph)-1):
+        c+=L[k];x=s0+(s1-s0)*c/tot
+        cand=[g for g in gaps if g[1]>prev and g[0]>=6 and abs((g[1]+g[2])/2-x)<70]
+        g=max(cand,key=lambda g:g[0]-.25*abs((g[1]+g[2])/2-x)) if cand else (0,int(x),int(x));cuts.append(g);prev=g[2]
+    st=[s0]+[g[2] for g in cuts];en=[g[1] for g in cuts]+[s1]
+    for p,s,f in zip(ph,st,en):
+        w=p.split();l=[len(x)+1.5 for x in w];T=sum(l);q=s
+        for i,(x,y) in enumerate(zip(w,l)):
+            d=(f-s)*y/T;W.append([m['start']+q*.01,m['start']+(q+d)*.01,x,i==len(w)-1]);q+=d
+C=[];cur=[]
+for w in W:
+    cur.append(w)
+    if w[3] or len(cur)==3 or sum(len(x[2])+1 for x in cur)>=15: C.append(cur);cur=[]
+ts=lambda t:'%d:%02d:%05.2f'%(t//3600,t%3600//60,t%60)
+out="""[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: C,Inter Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,-1,0,1,9,4,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+"""
+cl=lambda s:re.sub(r"[.,]$","",s).upper()
+for ci,c in enumerate(C):
+    nxt=C[ci+1][0][0] if ci+1<len(C) else 1e9
+    for i,w in enumerate(c):
+        e=c[i+1][0] if i+1<len(c) else min(nxt,w[1]+.35)
+        parts=[(r"{\c&H00D7FF&\fscx108\fscy108}%s{\r}" if j==i else "%s")%cl(x[2]) for j,x in enumerate(c)]
+        # one line if short, else break
+        n=sum(len(x[2])+1 for x in c); txt=(' '.join(parts) if n<=17 else ' '.join(parts[:-1])+r'\N'+parts[-1])
+        pop=r"{\pos(540,1430)"+(r"\fscx80\fscy80\t(0,80,\fscx100\fscy100)" if i==0 else "")+"}"
+        out+="Dialogue: 0,%s,%s,C,,0,0,0,,%s%s\n"%(ts(w[0]),ts(e),pop,txt)
+open('subs.ass','w').write(out)
+print(len(W));print([(round(w[0],1),w[2]) for w in W if w[2] in('sandwich.','vault,','hairspray!','Gold.','Cash.','DNA','silent.')])

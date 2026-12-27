@@ -142,9 +142,9 @@ def shore():
 def bed_(k=0,x=0,eyes=False): 
     e,v,b=cell(x);blanket(e);d=Dummy(k,eyes=eyes);d.lie((x-.72,.47,.93));return e,v,b,d
 def a_reach():
-    W_((.03,.04,.07),.5);e,v,b,d=bed_();d.seam.hide_render=True;light((.55,-.20,2.55),(-.62,-.75,1.45),120,.12,WARM);floor((.09,.09,.085),.15);g=person('guard',(-.62,-.70,0),pi,'flat');box((0,-4.6,2),(12,.1,7),mat('farw',(.10,.12,.12),.9));g.root.location=(-.62,-.70,0);light((.8,1.2,2.5),(-.6,-.5,1.5),95,.12,WARM);light((-1.9,-1.8,2.7),(-.6,-.6,1.5),190,.2,COOL);light((1.6,-2.6,2.9),(-.3,0,1.),120,.2,MOON)
+    W_((.03,.04,.07),.5);e,v,b,d=bed_();d.seam.hide_render=True;light((.55,-.20,2.55),(-.62,-.75,1.45),120,.12,WARM);floor((.09,.09,.085),.15);g=person('guard',(-.62,-.70,0),pi,'flat');box((0,-4.6,2),(12,.1,7),mat('farw',(.10,.12,.12),.9));g.root.location=(-.62,-.70,0);light((.8,1.2,2.5),(-.6,-.5,1.5),95,.12,WARM);light((-1.9,-1.8,2.7),(-.6,-.6,1.5),190,.2,COOL);tc=torch_(g.elb[0]);tc.scale=(.8,)*3;B=beam((0,0,0),(0,3,0),.42,(1,.92,.72),.30,.03);SP=light((0,-1,1.3),(0,1,.8),260,.04,(1,.92,.72),'SPOT',.5);light((1.6,-2.6,2.9),(-.3,0,1.),120,.2,MOON)
     def u(p,t):
-        a=ease((t-.35)/1.6);g.pose(la=(.2,.12),ra=(1.0*a,-.04*a),re=.35*(1-a)+.1,head=(.20*a,0,-.10+.35*(1-a)),look=(0,-.6*a),lid=.2,brow=-.2,lean=.14*a);g.live(t);camh(mix((1.0,2.3,.85),(.35,1.95,1.45),ease(p)),mix((-.45,-.2,1.25),(-.62,-.1,1.18),ease(p)),25,t,.014)
+        a=ease((t-.45)/1.5);g.pose(la=(1.25,-.05),le=.1,ra=(1.55*a,-.10*a),re=.5*(1-a)+.02,head=(.20*a,0,-.10+.35*(1-a)),look=(0,-.6*a),lid=.1,brow=-.35,browz=.02,lean=.14*a);g.live(t);lib.bpy.context.view_layer.update();o=g.elb[0].matrix_world@Vector((0,-.02,-.52));tg=Vector(mix((1.1,1.3,1.6),(-.62,.45,1.0),ease(t/.9)));B.location=o;aim(B,tg);SP.location=o;aim(SP,tg);camh(mix((.75,2.05,.95),(.30,1.65,1.42),ease(p)),mix((-.45,-.2,1.25),(-.62,-.1,1.18),ease(p)),25,t,.014)
     return u
 def a_sleep():
     W_((.03,.04,.07),.5);e,v,b,d=bed_();d.seam.hide_render=True;light((.9,-.6,1.9),(-.6,.5,.9),42,.12,WARM);light((.4,2.0,2.2),(-.7,.5,.9),45,.2,MOON);h=emp((0,0,0),None,(-.10,0,.12));arm_(h,(.05,-1.2,.35))
@@ -190,8 +190,8 @@ def b_tower():
 def daycell(k=0,**q):
     W_((.07,.08,.11),.6);e,v,b=cell(0,k=k,**q);return e,v,b
 def c_morris():
-    e,v,b=daycell(bars=False);c=person('con',(-.52,1.30,.17),.95,'flat',seed=0);[setattr(l.rotation_euler,'x',-1.4) for l in c.leg];light((-.2,-1.2,2.6),(-.2,1.2,1.3),120,.15,WARM);light((1.0,.4,2.5),(-.4,1.2,1.3),70,.2,COOL);bs=[cyl((-1.2+i*.2,-.55,1.45),.024,2.9,IRON(),v=12) for i in range(13)];gobo((.4,2.4,1.4),(-1.2,-3.2,3.0),420,(1,.80,.5),5,2)
-    def u(p,t): q=ease((t-.75)*3.5);[setattr(l.rotation_euler,'x',-1.4) for l in c.leg];c.pose(la=(.8,.1),ra=(.8,.1),le=.9,re=.9,head=(.05+.22*q,0,.05+.45*q),look=(.7*q,-.7*q),lid=.18,brow=.1-.3*q,browz=.02*q);c.live(t);c.mouth('smirk' if t>1.35 else 'flat');camh(mix((.55,-2.1,1.25),(.45,-1.15,1.4),ease(p)),mix((-.35,1.2,1.35),(-.25,1.2,1.30),ease(p)),31,t,.01,2.4,focus=(-.45,1.1,1.5))
+    e,v,b=daycell(bars=False);c=person('con',(-.52,1.30,.17),.95,'flat',seed=0);[setattr(l.rotation_euler,'x',-1.4) for l in c.leg];light((-.2,-1.2,2.6),(-.2,1.2,1.3),120,.15,WARM);light((1.0,.4,2.5),(-.4,1.2,1.3),70,.2,COOL);gobo((.4,2.4,1.4),(-1.2,-3.2,3.0),420,(1,.80,.5),5,2)
+    def u(p,t): q=ease((t-.75)*3.5);[setattr(l.rotation_euler,'x',-1.4) for l in c.leg];c.pose(la=(.8,.1),ra=(.8,.1),le=.9,re=.9,head=(.05+.22*q,0,.05+.45*q),look=(.7*q,-.7*q),lid=.18,brow=.1-.3*q,browz=.02*q);c.live(t);c.mouth('smirk' if t>1.35 else 'flat');camh(mix((.75,-.35,1.15),(.55,.12,1.45),ease(p)),mix((-.42,1.15,1.32),(-.40,1.12,1.38),ease(p)),33,t,.01,2.8,focus=(-.45,1.1,1.5))
     return u
 def crumbs(n,o,sd=1):
     r=random.Random(sd);Q=[]
@@ -206,10 +206,10 @@ def c_vent():
     return u
 def c_trio():
     W_((.05,.06,.09),.55);floor((.09,.09,.085),.12);P=[]
-    for i in range(3): e,v,b=cell((i-1)*2.62,k=i);c=person('con',((i-1)*2.62+.15,.55,0),0,'smirk' if i!=1 else 'flat',seed=i);P.append(c);light(((i-1)*2.62-.9,-1.6,2.6),((i-1)*2.62+.1,.5,1.5),105,.15,WARM);light(((i-1)*2.62+.7,1.8,2.6),((i-1)*2.62+.1,.5,1.5),65,.2,COOL)
+    for i in range(3): e,v,b=cell((i-1)*2.62,k=i);c=person('con',((i-1)*2.62+.15,-.95,0),0,'smirk' if i!=1 else 'flat',seed=i);P.append(c);light(((i-1)*2.62-.9,-3.1,2.6),((i-1)*2.62+.1,-1.0,1.5),120,.15,WARM);light(((i-1)*2.62+.7,.1,2.6),((i-1)*2.62+.1,-1.0,1.5),80,.2,COOL)
     def u(p,t):
-        for i,c in enumerate(P): q=ease((t-.25-i*.6)*4);c.pose(la=(1.3,.12),ra=(1.3,.12),le=.55,re=.55,brow=-.25*q,look=(.7*(1-q)*(1 if i<2 else -1),0),head=(0,0,(.3 if i<2 else -.3)*(1-q)),lid=.2);c.live(t+i)
-        q=ease(t/2.35);x=mix(-2.7,2.5,q);camh((x+.15,-2.15,1.45),(x+.12,.5,1.42),31,t,.012)
+        for i,c in enumerate(P): q=ease((t-.25-i*.6)*4);c.pose(la=(1.3,.12),ra=(1.3,.12),le=.55,re=.55,brow=-.3*q,browz=.02*q,look=(.7*(1-q)*(1 if i<2 else -1),0),head=(0,0,(.3 if i<2 else -.3)*(1-q)),lid=.2);c.live(t+i);c.mouth('smirk' if q>.6 and i!=1 else 'flat')
+        q=ease(t/2.35);x=mix(-2.7,2.5,q);camh((x+.15,-2.95,1.42),(x+.12,-1.0,1.46),31,t,.012)
     return u
 def c_spoon():
     W_((.02,.025,.045),.5);box((0,3,1.5),(8,.1,6),mat('bk',(.03,.045,.06),.9));sp=spoon(k=2.1);h=emp((0,0,0));sph((0,0,0),(.17,.15,.17),SK(),h);[cap((-.13,-.12,.10-.075*i),(.08,-.17,.10-.075*i),.042,SK(),h) for i in range(4)];cap((.02,.10,-.10),(.25,.5,-1.1),.16,mat('denim',(.085,.16,.31),.8,noise=30),h);k=light((-1.2,-1.4,2.4),(0,0,1.7),60,.10,WARM);g=light((1.5,-.6,2.2),(0,0,1.7),80,.06,(.9,.95,1));rim(110,(0,0,1.6),1.4);gl=[box((0,0,0),(a,.004,b),mat('glint2',(1,1,.95),.3,emit=14),None,bev=0) for a,b in((.012,.42),(.30,.010))]
@@ -267,7 +267,7 @@ def f_double():
 def bench():
     W_((.03,.03,.05),.5);box((0,3,2),(9,.15,6),CON());box((0,.3,.86),(3.0,1.5,.08),WOOD());light((-1.2,-1.1,2.5),(0,.2,1.2),85,.10,WARM);light((1.4,1.2,2.4),(0,.2,1.2),70,.2,COOL)
 def f_make():
-    bench();sb=emp((-.42,-.05,.97));box((0,0,0),(.40,.24,.15),mat('soap',(.70,.72,.52),.35),sb,bev=.05);text('SOAP',(0,-.0,.078),.10,mat('soap2',(.42,.46,.30),.5),sb,rot=(0,0,0),ext=.004);bg=emp((.50,.25,.90));lathe([(.20,0),(.22,.04),(.21,.34),(.17,.42),(.19,.47)],mat('sack',(.62,.56,.44),.9,noise=12),bg,28,sy=.75);text('PLASTER',(0,-.175,.20),.075,BLK(),bg,ext=.004);w=mat('plas',(.72,.70,.66),.85,noise=7);bl=emp((0,.35,1.32));sph((0,0,0),(.35,.32,.37),w,bl);sph((0,-.35,-.07),(.055,.065,.05),w,bl);[sph((.125*q,-.27,.045),(.095,.06,.10),w,bl) for q in(-1,1)];[sph((q*.345,.02,-.03),(.05,.075,.095),w,bl) for q in(-1,1)];hs=[emp((0,0,0)) for _ in(0,1)];dn=mat('denim',(.085,.16,.31),.8,noise=30);[arm_(h,(0,-1.0,-.1),dn) for h in hs]
+    bench();sb=emp((-.42,-.05,.97));box((0,0,0),(.40,.24,.15),mat('soap',(.70,.72,.52),.35),sb,bev=.05);text('SOAP',(0,-.0,.078),.10,mat('soap2',(.42,.46,.30),.5),sb,rot=(0,0,0),ext=.004);bg=emp((.50,.25,.90));lathe([(.20,0),(.22,.04),(.21,.34),(.17,.42),(.19,.47)],mat('sack',(.62,.56,.44),.9,noise=12),bg,28,sy=.75);text('PLASTER',(0,-.195,.17),.07,BLK(),bg,ext=.004).visible_shadow=False;w=mat('plas',(.72,.70,.66),.85,noise=7);bl=emp((0,.35,1.32));sph((0,0,0),(.35,.32,.37),w,bl);sph((0,-.35,-.07),(.055,.065,.05),w,bl);[sph((.125*q,-.27,.045),(.095,.06,.10),w,bl) for q in(-1,1)];[sph((q*.345,.02,-.03),(.05,.075,.095),w,bl) for q in(-1,1)];hs=[emp((0,0,0)) for _ in(0,1)];dn=mat('denim',(.085,.16,.31),.8,noise=30);[arm_(h,(0,-1.0,-.1),dn) for h in hs]
     def u(p,t):
         a=ease(t*5);b=ease((t-.36)*5);sb.location.z=.97+.8*(1-a);bg.location.z=.90+1.*(1-b);s=ease((t-.1)*3);bl.scale=(1.06-.06*s+.03*sin(t*18),)*3
         for d,h in zip((-1,1),hs): h.location=(d*(.36+.02*sin(t*18)),.12,1.30+.05*sin(t*9+d));h.rotation_euler=(0,0,d*.25)
@@ -326,11 +326,14 @@ def i_roof():
 def i_sound():
     roof();g=person('guard',(-.62,-.35,-.55),.0,'flat');P=[person('con',(x,y,-.38),rz,'flat',.92,seed=k) for x,y,rz,k in((.45,2.6,.9,0),(1.05,3.0,.9,1),(1.5,2.5,.9,2))];light((-1.8,-1.8,2.0),(-.6,-.3,1.1),70,.12,WARM);light((-1.9,4.6,3.8),(.8,2.7,.9),520,.25,MOON);cn=cyl((.1,2.2,.06),.07,.16,STEEL(),v=20);sw=beam((-6,3,1.6),(5,3.2,.7),1.1,(1,.95,.8),.35)
     def u(p,t):
+        cl=t>1.12
         fr=t>.62
         for i,c in enumerate(P):
             if not fr: c.root.location.x=c.loc[0]-t*.55;c.walk(t+i*.2,1.6,.4,lean=.25)
             else: c.pose(la=(1.0,.5),ra=(.3,.6),le=.8,re=.8,lean=.22,browz=.06,brow=.4,head=(-.2,0,-.75),look=(-.3,.1));c.live(1+.0*t);c.wide(1.18)
-        f=max(0,t-.5);cn.location=(.1-.35*min(f,.7),2.2-.3*min(f,.7),.08+.06*abs(sin(f*14))*math.exp(-f*3));cn.rotation_euler=(pi/2*min(1,f*5),f*7 if f<.8 else 5.6,.5);q=ease((t-.72)*4.5);g.pose(la=(.3,.15),ra=(.3,.15),head=(0,0,.75*q),look=(1.0*q,0),brow=-.3*q,lid=.12,browz=.02*q);g.live(t);camh(mix((.25,-2.5,1.15),(.08,-2.05,1.15),ease(p)),(.10,1.2,.98),28,t if not fr else .62+(t-.62)*.3,.008,2.4,focus=mix((.6,2.6,.9),(-.6,-.6,1.1),q))
+        f=max(0,t-.5);cn.location=(.1-.35*min(f,.7),2.2-.3*min(f,.7),.08+.06*abs(sin(f*14))*math.exp(-f*3));cn.rotation_euler=(pi/2*min(1,f*5),f*7 if f<.8 else 5.6,.5);q=ease((t-.72)*4.5);g.pose(la=(.3,.15),ra=(.3,.15),head=(0,0,.75*q),look=(1.0*q,0),brow=-.3*q,lid=.12,browz=.02*q);g.live(t)
+        if cl: k=(t-1.12)/.76;[c.pose(la=(1.0,.5),ra=(.3,.6),le=.8,re=.8,lean=.10,browz=.07,brow=.5,head=(-.05,0,-.95),look=(-.75 if .30<t-1.12<.55 else -.1,.05)) for c in P];[c.wide(1.28) for c in P];P[1].mouth('open');P[0].mouth('sad');camh(mix((.50,-.15,1.05),(.55,.20,1.08),k),(.66,2.7,.90),27,t*.3,.006);return
+        camh(mix((.25,-2.5,1.15),(.08,-2.05,1.15),ease(p)),(.10,1.2,.98),28,t if not fr else .62+(t-.62)*.3,.008,2.4,focus=mix((.6,2.6,.9),(-.6,-.6,1.1),q))
     return u
 def j_shore():
     s=shore();b=island(-3.5,-20);P=[person('con',(x,y,0),rz,'flat',.95,seed=k) for x,y,rz,k in((-.55,-2.6,pi,0),(.05,-3.3,pi,1),(.62,-2.8,pi,2))];bd=emp();cap((-.6,0,0),(.6,0,0),.17,mat('rain1',(.30,.30,.13),.32),bd);[tor((x,0,0),.175,.018,mat('rope2',(.5,.4,.25),.9),bd,(0,pi/2,0)) for x in(-.35,0,.35)];light((3,5,5),(0,-1,1),900,.25,MOON);light((-2.0,-4.8,2.2),(0,-2,1.2),120,.2,WARM);B=beam((-9,4,4),(9,9,.2),1.2,(1,.95,.8),.35)
@@ -367,13 +370,13 @@ def k_gone():
     return u
 # ================================================================ THE HUNT
 def l_beds():
-    W_((.10,.10,.11),.6);c,m=CRM(),MNT();floor((.12,.12,.11),.9);D=[];box((-1.35,2.6,1.5),(.1,12,3),c,bev=0);box((-1.33,2.6,.45),(.1,12,.95),m,bev=0)
+    W_((.10,.10,.11),.6);c,m=CRM(),MNT();floor((.12,.12,.11),.9);D=[];DV=[];box((-1.35,2.6,1.5),(.1,12,3),c,bev=0);box((-1.33,2.6,.45),(.1,12,.95),m,bev=0)
     for i in range(3):
-        y=i*2.3;box((-.45,y+1.75,1.5),(1.8,.12,3),c,bev=0);e=emp((0,y,0));box((-.72,.65,.42),(.92,1.9,.07),IRON(),e);box((-.72,.65,.53),(.88,1.85,.16),mat('mtr',(.55,.50,.40),.9),e,bev=.05);sph((-.72,.05,.66),(.42,.30,.11),WHT(),e);b=blanket(e,-.72,.45);d=Dummy(i);d.lie((-.72,y,.93),tilt=.15);D.append(d);light((1.3,y-.6,2.4),(-.6,y+.1,.9),70,.15,(1,.86,.62));light((.6,y+1.3,2.2),(-.6,y,.9),40,.2,COOL)
-    box((-.45,-.55,1.5),(1.8,.12,3),c,bev=0)
+        y=i*2.3;DV.append(box((-.45,y+1.75,1.5),(1.8,.12,3),c,bev=0));e=emp((0,y,0));box((-.72,.65,.42),(.92,1.9,.07),IRON(),e);box((-.72,.65,.53),(.88,1.85,.16),mat('mtr',(.55,.50,.40),.9),e,bev=.05);sph((-.72,.05,.66),(.42,.30,.11),WHT(),e);b=blanket(e,-.72,.45);d=Dummy(i);d.lie((-.72,y,.93),tilt=.15);D.append(d);light((1.3,y-.6,2.4),(-.6,y+.1,.9),70,.15,(1,.86,.62));light((.6,y+1.3,2.2),(-.6,y,.9),40,.2,COOL)
+    DV.append(box((-.45,-.55,1.5),(1.8,.12,3),c,bev=0));K=light((-.6,2.4,8.6),(-.6,2.4,0),1,.9,COOL);box((-4,2.6,.0),(5.1,14,.1),mat('flx',(.10,.13,.12),.9))
     def u(p,t):
         for i,d in enumerate(D): k=ease((t-1.28-i*.2)*7);d.lie((-.72,i*2.3,.93),tilt=.85)
-        q=sum(ease((t-x)/.42) for x in(.30,.95));y=q*2.3;z=ease((t-1.35)/.55);camh(mix((.95,y+.05,1.55),(-.60,2.55,9.6-.5*p),z),mix((-.65,y+.05,.95),(-.60,2.75,.5),z),mix(31,30,z),t,.008)
+        q=sum(ease((t-x)/.42) for x in(.30,.95));y=q*2.3;z=ease((t-1.35)/.55);up=z>.02;K.data.energy=520 if up else 0;[(setattr(o.scale,'z',.30 if up else 1),setattr(o.location,'z',.45 if up else 1.5)) for o in DV];camh(mix((.95,y+.05,1.55),(-.55,1.9,9.0-.6*p),z),mix((-.65,y+.05,.95),(-.62,2.55,.5),z),mix(31,36,z),t,.008)
     return u
 def l_hunt():
     night();s=Sea(0,14,44,44,120,.12);island(0,20,1.,.95);BO=[]
@@ -447,10 +450,10 @@ def o_letter():
 def o_read():
     W_((.03,.03,.04),.5);box((0,0,-.05),(5,5,.08),WOOD());e=emp((0,0,0),None,(0,0,.05));letter(e);light((-.8,.5,1.0),(0,.05,0),16,.05,WARM);light((.9,-.8,1.1),(0,0,0),12,.1,COOL)
     sh=person('con',(0,0,-40),0,'flat',seed=1)
-    def u(p,t): q=ease((t-1.45)/.35);x=mix(-.34,.22,min(1,t/1.5));camh((mix(x,-.10,q),mix(-.42,-.42,q),mix(.52,.66,q)),(mix(x,-.10,q),mix(-.03,-.13,q),0),mix(26,20,q),t,.005,2.8,roll=.06-.05*p,focus=(x,-.1,0))
+    def u(p,t): q=ease((t-1.45)/.35);x=mix(-.34,.22,min(1,t/1.5));camh((mix(x,-.10,q),mix(-.49,-.46,q),mix(.52,.66,q)),(mix(x,-.10,q),mix(-.10,-.17,q),0),mix(23,17.5,q),t,.005,2.8,roll=.06-.05*p,focus=(x,-.1,0))
     return u
 def o_expert():
-    W_((.03,.035,.05),.5);box((0,3,2.2),(9,.1,6),mat('labw',(.08,.14,.17),.85));[box((x,2.85,2.2),(1.3,.3,.05),STEEL()) for x in(-1.2,1.2)];[lathe([(.05,0),(.08,.08),(.03,.22),(.03,.3)],mat('fl%d'%(i%3),[(.1,.6,.5),(.7,.3,.1),(.3,.3,.8)][i%3],.1,.1),None,18,loc=(-1.6+i*.3+(1.5 if i>2 else 0),2.8,2.23)) for i in range(6)];box((0,.0,.80),(3.,1.1,.08),STEEL());c=person('dealer',(0,.85,0),0,'flat');n=emp((-.10,-.10,1.05),None,(.75,0,.06));letter(n,1.);n.scale=(.62,)*3;L=emp((0,-.05,-.36),c.elb[1]);tor((0,-.10,0),.12,.016,G(),L,(pi/2,0,0));cap((0,-.1,-.11),(0,-.1,-.26),.018,WOOD(),L);light((-1.5,-1.6,2.6),(0,.7,1.5),125,.15,WARM);light((2.0,1.9,2.8),(0,1,1.5),130,.3,COOL);T=[text(s,(x,.45,2.42),.27,mat('g'+s,cl,.4,emit=1.5),ext=.02) for s,x,cl in(('REAL?',-.52,(.1,.9,.35)),('FAKE?',.52,(1,.12,.06)))]
+    W_((.03,.035,.05),.5);box((0,3,2.2),(9,.1,6),mat('labw',(.08,.14,.17),.85));[box((x,2.85,2.2),(1.3,.3,.05),STEEL()) for x in(-1.2,1.2)];[lathe([(.05,0),(.08,.08),(.03,.22),(.03,.3)],mat('fl%d'%(i%3),[(.1,.6,.5),(.7,.3,.1),(.3,.3,.8)][i%3],.1,.1),None,18,loc=(-1.6+i*.3+(1.5 if i>2 else 0),2.8,2.23)) for i in range(6)];box((0,.0,.80),(3.,1.1,.08),STEEL());c=person('dealer',(0,.85,0),0,'flat');n=emp((-.10,-.10,1.05),None,(.75,0,.06));letter(n,1.);n.scale=(.62,)*3;L=emp((0,-.05,-.36),c.elb[1]);tor((0,-.10,0),.12,.016,G(),L,(pi/2,0,0));cap((0,-.1,-.11),(0,-.1,-.26),.018,WOOD(),L);light((-1.5,-1.6,2.6),(0,.7,1.5),125,.15,WARM);light((2.0,1.9,2.8),(0,1,1.5),130,.3,COOL);T=[text(s,(x,.45,2.42),.21,mat('g'+s,cl,.4,emit=1.5),ext=.02) for s,x,cl in(('REAL?',-.40,(.1,.9,.35)),('FAKE?',.42,(1,.12,.06)))]
     def u(p,t):
         q=ease((t-1.35)*4);c.pose(la=(.85+.3*q,.1+.35*q),le=.9+.5*q,ra=(1.15,-.25+.6*q),re=1.1,head=(.16*(1-q),.16*sin(t*2.6)*q,.12*sin(t*5)*(1-q)),look=(.5*sin(t*5)*(1-q),-.6*(1-q)),browz=.05*q,brow=.4*q,lid=.1);c.live(t);c.mouth('sad' if q>.5 else 'flat')
         for o,a in zip(T,(.05,.50)): k=ease((t-a)*7);o.scale=(max(.001,k*(1+.2*max(0,1-abs((t-a-.2)*8)))),)*3
@@ -473,15 +476,15 @@ def p_path():
     bayt();r=raft((0,0,0),.055);m=mat('pth',(1,.72,.12),.4,emit=3.);P=[(.36,-.06),(.18,.06),(-.02,.10),(-.25,.05),(-.48,-.02),(-.72,.02),(-.95,.12),(-1.02,.30)];D=[]
     def pt(q): x=q*(len(P)-1);i=min(len(P)-2,int(x));return mix(P[i],P[i+1],x-i)
     for i in range(34): a=pt(i/33);D.append(sph((a[0],a[1],.985),.012,m,seg=10))
-    T=text('MIDNIGHT',(.42,-.02,1.34),.13,mat('ttl',(1,.86,.60),.4,emit=1.6),ext=.008);fl=emp((-1.02,.34,1.0));cyl((0,0,.12),.006,.24,STEEL(),fl,v=8);box((.05,0,.2),(.1,.006,.06),mat('gq3',(.1,.9,.3),.4,emit=1.5),fl,bev=0);light((-1.2,-1.2,2.4),(-.2,0,1),85,.10,WARM);light((1.4,1.0,2.0),(0,0,1),50,.2,COOL)
+    T=text('MIDNIGHT',(.42,-.02,1.34),.095,mat('ttl',(1,.86,.60),.4,emit=1.6),ext=.008);fl=emp((-1.02,.34,1.0));cyl((0,0,.12),.006,.24,STEEL(),fl,v=8);box((.05,0,.2),(.1,.006,.06),mat('gq3',(.1,.9,.3),.4,emit=1.5),fl,bev=0);light((-1.2,-1.2,2.4),(-.2,0,1),85,.10,WARM);light((1.4,1.0,2.0),(0,0,1),50,.2,COOL)
     def u(p,t):
         q=ease((t-.45)/1.45);a=pt(q);b=pt(min(1,q+.02));r.location=(a[0],a[1],.985);r.rotation_euler.z=math.atan2(b[1]-a[1],b[0]-a[0])-pi/2 if q<.97 else 0
         for i,d in enumerate(D): d.hide_render=i/33>q
-        k=ease((t-.55)*6);T.scale=(max(.001,k),)*3;z=ease((t-1.65)*6);fl.scale=(max(.001,z),)*3;camh(mix((.62,-1.15,1.72),(-.75,-.95,1.55),ease(t/2.0)),mix((.42,.0,1.10),(-.75,.10,1.02),ease(t/2.0)),30,t,.008,3.,focus=(a[0],a[1],1.))
+        k=ease((t-.55)*6);T.scale=(max(.001,k),)*3;zz=ease(t/2.0);T.location=(mix(.42,-.75,zz)+.02,mix(.10,.20,zz),1.27);z=ease((t-1.65)*6);fl.scale=(max(.001,z),)*3;camh(mix((.62,-1.15,1.72),(-.75,-.95,1.55),ease(t/2.0)),mix((.42,.0,1.10),(-.75,.10,1.02),ease(t/2.0)),30,t,.008,3.,focus=(a[0],a[1],1.))
     return u
 def q_marsh():
-    Q=mugwall((10,11,12));text('STILL WANTED',(0,1.10,2.62),.30,mat('wnt',(.70,.03,.02),.5,emit=.5),ext=.02);c=agent((.62,-.25,0),pi-.35,True);sph((.0,-.24,.95),(.07,.02,.07),G(),c.body);light((-1.4,-1.5,3.0),(0,1.1,1.8),260,.12,(1,.85,.6),'SPOT',.9);light((2.0,-1.2,2.6),(.6,-.2,1.5),75,.3,COOL);light((-.6,-2.8,2.5),(.6,-.2,1.4),120,.2,WARM)
-    def u(p,t): c.pose(la=(1.65+.05*sin(t*3),.0),le=.1,ra=(.3,.4),re=1.4,head=(-.05,0,.25*sin(t*2)));c.live(t);camh(mix((-.9,-1.4,1.5),(-.15,-2.75,1.75),ease(p)),mix((-.7,1.1,1.75),(.05,1.0,1.85),ease(p)),25,t,.012)
+    Q=mugwall((10,11,12));text('STILL WANTED',(0,1.10,2.62),.20,mat('wnt',(.70,.03,.02),.5,emit=.5),ext=.02);c=agent((.62,-.25,0),pi-.35,True);sph((.0,-.24,.95),(.07,.02,.07),G(),c.body);light((-1.4,-1.5,3.0),(0,1.1,1.8),260,.12,(1,.85,.6),'SPOT',.9);light((2.0,-1.2,2.6),(.6,-.2,1.5),75,.3,COOL);light((-.6,-2.8,2.5),(.6,-.2,1.4),120,.2,WARM)
+    def u(p,t): c.pose(la=(1.65+.05*sin(t*3),.0),le=.1,ra=(.3,.4),re=1.4,head=(-.05,0,.25*sin(t*2)));c.live(t);camh(mix((-.75,-1.9,1.45),(-.25,-3.0,1.75),ease(p)),mix((-.10,1.1,1.95),(.02,1.0,1.88),ease(p)),27,t,.012)
     return u
 # ================================================================ THE QUESTION
 def r_bay():
@@ -501,10 +504,10 @@ def r_beat():
 def r_wink():
     W_((.03,.04,.07),.5);e,v,b,d=bed_(0,0,True);L=light((.9,-.6,1.9),(-.6,.5,.9),42,.12,WARM);M=light((.4,2.0,2.2),(-.7,.5,.9),45,.2,MOON);d.lines=[o for o in d.c.head.children if o.type=='CURVE' and o.data.materials[0].name.startswith('pup')]
     def u(p,t):
-        op=t>.42;w=.78<t<.98;[setattr(o,'hide_render',op) for o in d.lines];d.c.pose(lid=0,look=(0,.0));d.c.head.rotation_euler=(0,0,0);d.wink(.10 if op else 1.43,(1.43 if w else .10) if op else 1.43);d.c.mouth('smirk' if op else 'flat');k=1 if t<1.28 else 0;L.data.energy=42*k;M.data.energy=45*k;camh((mix(.62,.18,ease(t/.9)),.34,1.05),(-.65,.42,.95),34,t,.006,2.4,focus=(-.4,.45,.95))
+        op=t>.42;w=2.98<t<3.18;[setattr(o,'hide_render',op) for o in d.lines];d.c.pose(lid=0,look=(0,.0));d.c.head.rotation_euler=(0,0,0);d.wink(.10 if op else 1.43,(1.43 if w else .10) if op else 1.43);sp=.93<t<1.70 or 1.80<t<2.18 or 2.24<t<2.85;d.c.mouth('open' if sp and sin(t*24)>-.35 else 'smirk' if op else 'flat');k=1 if t<3.25 else 0;L.data.energy=42*k;M.data.energy=45*k;z=ease((t-.85)/.6);camh((mix(mix(.62,.18,ease(t/.9)),.80-.12*ease((t-1.4)/1.8),z),mix(.34,.40,z),1.05),(-.65,mix(.42,.50,z),.95),34,t,.006,2.4,focus=(-.4,.45,.95))
     return u
 CUTS=[(0,a_reach,'cut'),(2.95,a_sleep,'cut'),(4.42,a_fall,'zoom'),(6.25,a_fake,'cut'),(6.88,a_gone,'whip'),(8.87,b_island,'flash'),(11.58,b_bay,'cut'),(14.25,b_water,'whip'),(16.58,b_tower,'cut'),(18.55,c_morris,'whip'),(20.63,c_vent,'zoom'),(22.6,c_trio,'whip'),(25.18,c_spoon,'zoom'),(26.55,c_dig,'cut'),(28.4,d_hole,'whip'),(30.75,d_climb,'cut'),
 (31.66,e_sew,'whip'),(33.42,e_coats,'cut'),(35.45,f_patrol,'whip'),(37.8,f_double,'cut'),(39.28,f_make,'zoom'),(40.33,f_hair,'cut'),(41.9,g_lights,'cut'),(43.8,g_eyes,'zoom'),(45.13,h_west,'whip'),(47.54,h_west2,'cut'),(48.9,h_wait,'cut'),(50.38,i_wall,'whip'),(51.08,i_pipes,'cut'),(51.96,i_roof,'cut'),(53.04,i_sound,'cut'),
 (54.92,j_shore,'whip'),(56.02,j_pump,'cut'),(57.3,j_row,'cut'),(59.12,k_west,'whip'),(61.18,k_gone,'zoom'),(62.14,l_beds,'flash'),(64.68,l_hunt,'whip'),(66.36,m_finds,'cut'),(69.42,m_men,'cut'),(71.12,n_fbi,'whip'),(73.7,n_stamp,'cut'),(75.95,n_isit,'zoom'),(77.18,o_letter,'flash'),(79.5,o_read,'cut'),(82.27,o_expert,'whip'),
 (85.23,p_tide,'cut'),(87.28,p_path,'zoom'),(89.58,q_marsh,'whip'),(92.08,r_bay,'black'),(93.68,r_beat,'flash'),(95.2,r_wink,'cut')]
-END=96.7
+END=98.7

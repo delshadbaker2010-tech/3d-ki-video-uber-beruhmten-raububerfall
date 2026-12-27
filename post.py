@@ -30,10 +30,15 @@ def frame(i):
     g=np.random.default_rng(i).standard_normal((H//2,W//2,1)).astype(np.float32);g=cv2.resize(g,(W,H))[...,None];a=a+g*.016*(1-.6*y)
     if i==N-1: a*=0
     return (np.clip(a,0,1)*255+.5).astype(np.uint8).tobytes()
+def level():
+    """one fixed gain to -14 LUFS plus a limiter: keeps the quiet moments quiet (loudnorm's automatic mode lifts them)"""
+    import re
+    r=subprocess.run(['ffmpeg','-hide_banner','-i','mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr
+    return 'volume=%.2fdB,alimiter=limit=.82:level=0:attack=2:release=60'%(-14-float(re.findall(r'I:\s+(-[\d.]+) LUFS',r)[-1]))
 if __name__=='__main__':
     if len(sys.argv)>1:
         ims=[np.frombuffer(frame(int(k)),np.uint8).reshape(H,W,3) for k in sys.argv[1:]];cv2.imwrite('prev/post.jpg',cv2.resize(np.hstack(ims),None,fx=.4,fy=.4,interpolation=cv2.INTER_AREA));sys.exit()
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','%dx%d'%(W,H),'-r',str(FPS),'-i','-','-i','mix.wav','-vf','ass=subs.ass,format=yuv420p','-c:v','libx264','-preset','medium','-crf','20','-maxrate','9M','-bufsize','16M','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
+    AF=level();p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','%dx%d'%(W,H),'-r',str(FPS),'-i','-','-i','mix.wav','-vf','ass=subs.ass,format=yuv420p','-c:v','libx264','-preset','medium','-crf','20','-maxrate','9M','-bufsize','16M','-af',AF,'-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',OUT],stdin=subprocess.PIPE)
     with Pool(4) as P:
         for f in P.imap(frame,range(N),chunksize=2): p.stdin.write(f)
     p.stdin.close();sys.exit(p.wait())

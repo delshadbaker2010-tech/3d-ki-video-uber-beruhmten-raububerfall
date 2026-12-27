@@ -40,7 +40,7 @@ def ingot(loc,p=None,rz=0):
 def sandwich(p):
     br=mat('bread',(.75,.42,.15),.7,noise=9); cr=mat('crumb',(.95,.78,.5),.9); 
     def half(z,sg):
-        sph((0,0,z),(1.0,.42,.23),br,p,seg=40); box((0,0,z-.1*sg),(1.7,.66,.07),cr,p,bev=.03)
+        sph((0,0,z),(1.0,.42,.23),br,p,seg=40); box((0,0,z-.1*sg),(1.45,.6,.07),cr,p,bev=.03)
     half(.0,-1); half(.50,1)
     for i in range(9):
         x=-.78+i*.19; cyl((x,-.22+.05*(i%2),.24),.24,.035,mat('sal',(.62,.07,.06),.4,noise=16),p,(.25*sin(i*2),.15,0),bev=.01)
@@ -49,11 +49,11 @@ def sandwich(p):
     # bite (cutaway spheres in background colour are fake: use boolean)
     cut=[]
     for (y,z) in((-.32,.25),(0,.3),(.32,.25)):
-        bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=10,radius=.36,location=(1.0,y,z)); o=bpy.context.object; o.parent=p; o.scale=(1,.75,1.5); cut.append(o)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=20,ring_count=10,radius=.36,location=(1.0,y,z)); o=bpy.context.object; o.parent=p; o.scale=(1,.75,1.5); o.data.materials.append(cr); cut.append(o)
     for o in list(p.children):
         if o in cut or o.type!='MESH': continue
         for c in cut:
-            q=o.modifiers.new('b','BOOLEAN'); q.operation='DIFFERENCE'; q.object=c
+            q=o.modifiers.new('b','BOOLEAN'); q.operation='DIFFERENCE'; q.object=c; q.material_mode='TRANSFER'
             try:q.solver='EXACT'
             except: pass
     for c in cut: c.hide_render=True; c.display_type='WIRE'

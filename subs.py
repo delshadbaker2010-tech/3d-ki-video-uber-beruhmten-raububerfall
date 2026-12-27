@@ -44,12 +44,13 @@ Style: C,Inter Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
+HOT={"SANDWICH","MISSING","THIEF","OVER","HAIRSPRAY!","SILENCE","ALMOST","MISTAKE","DNA","KING","KEYS","HEAT","SENSOR","WATCHING","IDENTIFIED"}
 cl=lambda s:re.sub(r"[.,]$","",s).upper()
 for ci,c in enumerate(C):
     nxt=C[ci+1][0][0] if ci+1<len(C) else 1e9
     for i,w in enumerate(c):
         e=c[i+1][0] if i+1<len(c) else min(nxt,w[1]+.35)
-        parts=[(r"{\c&H00D7FF&\fscx108\fscy108}%s{\r}" if j==i else "%s")%cl(x[2]) for j,x in enumerate(c)]
+        parts=[((r"{\c&H3A3AFF&\fscx114\fscy114}%s{\r}" if cl(x[2]) in HOT else r"{\c&H00D7FF&\fscx108\fscy108}%s{\r}") if j==i else "%s")%cl(x[2]) for j,x in enumerate(c)]
         # one line if short, else break
         n=sum(len(x[2])+1 for x in c); txt=(' '.join(parts) if n<=17 else ' '.join(parts[:-1])+r'\N'+parts[-1])
         pop=r"{\pos(540,1430)"+(r"\fscx80\fscy80\t(0,80,\fscx100\fscy100)" if i==0 else "")+"}"

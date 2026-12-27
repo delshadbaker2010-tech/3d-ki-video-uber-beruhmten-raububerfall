@@ -3,3 +3,4 @@ kokoro-onnx==0.7.0
 soundfile
 scipy
 numpy
+opencv-python-headless

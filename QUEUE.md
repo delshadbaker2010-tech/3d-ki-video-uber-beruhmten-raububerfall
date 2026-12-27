@@ -21,10 +21,11 @@ dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crime
 6. [ ] What if Hitler had survived 1945? Capture, trial at Nuremberg (episodes/whatif_survived), serious
 7. [ ] What if Nazi Germany had won the war? What the real plans say, why it was unlikely (episodes/whatif_won), serious
 8. [ ] What if a dictator like Stalin were still alive today? (episodes/whatif_today), serious
-9. [ ] Fortaleza tunnel, 2005, funny
-10. [ ] Hatton Garden, 2015, funny
+9. [ ] The Emu War, 1932: an army loses to birds (episodes/emu_war), funny (replaces Gardner)
+10. [ ] Fortaleza tunnel, 2005, funny
+11. [ ] Hatton Garden, 2015, funny
 Later ideas (check facts first): Cuban Missile Crisis submarine 1962, Nuremberg trials, fall of the Berlin Wall press conference 1989,
-Emu War 1932, Chernobyl 1986
+Chernobyl 1986
 Dictator rule: never cool, never a hero, no aura points, no party symbols; name the victims' side and the crimes plainly.
 Removed by the owner: Gardner Museum
 

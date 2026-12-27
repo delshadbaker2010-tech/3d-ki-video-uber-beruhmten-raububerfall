@@ -37,7 +37,7 @@ T=87.1
 while T<90.2: add(mus,heart(),T,.7);T+=.6
 cutfx()
 # ---- effects
-siren(0,5.6,.075);add(fx,braam(33,1.6),.02,.6);k=q(1.15);add(fx,env(np.sin(tau*np.cumsum(1500*(.35)**(k/1.15))/sr),.03,.05),.05,.10);add(fx,thud(),S['a_berlin'],1.4)
+siren(0,5.6,.075);add(fx,braam(33,1.6),.02,.6);add(fx,env(noise(1.7,250,3800)*np.linspace(.15,1,int(1.7*sr))**2,.1,.05),.02,.42);add(fx,thud(),1.64,1.5);[add(fx,beep(1240,.09),1.66+.30*i,.10) for i in range(3)];k=q(1.15);add(fx,env(np.sin(tau*np.cumsum(1500*(.35)**(k/1.15))/sr),.03,.05),S['a_hook']+.05,.10);s=S['e_map'];add(fx,thud(),s+.05,1.);[add(fx,beep(x,.09),s+y,.10) for x,y in((990,.10),(1240,.24))]
 s=S['b_paper'];add(fx,cloth(.35),s+.05,.35);s=S['b_size'];swell(s+2.6,1.3,.16);add(fx,thud(),s+2.55,1.3)
 s=S['c_parl'];[add(fx,bell(f,.35),s+x,.035,.5) for x,f in((.4,2400),(.55,2800),(1.5,2500),(1.62,2950))];tick(s+.3,s+2.6,.5,.35)
 s=S['c_flash'];add(fx,env(np.sin(tau*3100*q(2.)),.02,1.6),s+.32,.05);add(fx,env(noise(1.5,3000,9000),.01,1.2),s+.32,.10)

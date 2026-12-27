@@ -2,6 +2,7 @@
 import sys,os,math
 sys.path.append(os.path.abspath('../..'))
 from jet_sets import *
+import geo
 Y_=lambda e=1.6:mat('ttl',(1,.80,.35),.4,emit=e);WE=lambda:mat('whe',(1,1,1),.4,emit=1.6);RG=lambda:mat('rgl',(1,.10,.03),.4,emit=3);GG=lambda:mat('ggl',(.10,.95,.35),.4,emit=2.4);STO=lambda:mat('stone',(.62,.55,.42),.85,noise=5);ASH=lambda:mat('ash',(.42,.42,.44),1.)
 # ---------------------------------------------------------------- cast
 def lena(loc,rz=0,mood='flat',coat=False):
@@ -101,6 +102,20 @@ def a_hook():
     """the shadow of a bomb races over the model city"""
     lab_();e,_=model_city();b=emp();m=mat('bmb',(.10,.11,.12),.35,.6);lathe([(.02,-.42),(.10,-.38),(.16,-.22),(.16,.20),(.09,.40)],m,b,28);[box((.13*cos(a),.13*sin(a),.36),(.16,.015,.18),m,b,bev=0,rot=(0,0,a)) for a in(.78,2.36,3.93,5.5)];tor((0,0,-.16),.158,.010,RG(),b);R1=[disc(.30+.22*i,RG(),.17+.002*i,.02) for i in range(3)];K=light((0,-1.2,2.4),(0,0,0),60,.2,(1,.15,.06))
     def u(p,t): b.location=(.05,-.05,3.0-2.15*ease(t/1.0)-.12*t);b.rotation_euler=(.10*sin(t*7),.08*sin(t*6),t*2);K.data.energy=150*(.5+.5*sin(t*14));[setattr(o,'scale',(1.4-.9*((t*1.4+i/3)%1),)*2+(1,)) for i,o in enumerate(R1)];camh(mix((.5,-2.9,1.5),(.15,-2.2,.85),ease(p)),mix((0,0,1.0),(0,0,.55),ease(p)),24,t,.03)
+    return u
+def a_earth():
+    """one long dive: planet, Europe, Germany, Berlin"""
+    W_((.003,.004,.012),.5);r=random.Random(9);m=mat('star',(1,1,1),.5,emit=2.5);[sph((r.uniform(-14,14),20,r.uniform(-20,20)),r.uniform(.02,.05),m,seg=6) for _ in range(150)];e,tl,C=geo.earth_globe(12.2,51.9);P=geo.ll(13.40,52.52,12.2,1.004);q=emp(P,tl);q.rotation_euler=Vector(P).to_track_quat('Z','Y').to_euler();R_=[tor((0,0,.001),.010,.0007,mat('prg',(1,1,1),.4,emit=4),q) for _ in range(3)];pin=emp((0,0,0),q);cyl((0,0,.010),.0004,.020,WE(),pin,r2=.0035,v=16);sph((0,0,.022),.0052,RG(),pin,seg=20);T=text('BERLIN',(0,-.004,.0),.022,WE(),ext=.0006);G_=text('GERMANY',(0,-1.02,-.058),.020,WE(),ext=.0004);light((-4,-6,4),(0,0,0),900,.6,(1,.95,.88));light((5,-2,-1),(0,0,0),120,1,(.4,.6,1))
+    def u(p,t):
+        k=ease(t/1.75)**.85;d=5.2*(.262/5.2)**k;e.rotation_euler=(0,0,-1.1*(1-ease(t/1.3)));C.scale=(1+.25*k,)*3;hid(C,k>.72);w=bpy.context;w.view_layer.update();b=q.matrix_world.translation;T.location=(b.x,b.y-.012,b.z+.040);a=ease((t-1.80)*7);T.scale=(a or .001,)*3;pin.scale=(ease((t-1.62)*7) or .001,)*3;G_.scale=(ease((t-1.35)*6) or .001,)*3
+        for i,o in enumerate(R_): g=((t*1.3+i/3)%1);o.scale=(.4+1.9*g,)*2+(1,);hid(o,t<1.65)
+        o=lib.S.camera;camh((.10*(1-k),-1-d,.25*(1-k)),(0,-1 if k>.3 else -k/.3,0),25,t,.010*d);lib.S.camera.data.clip_start=.01
+    return u
+def e_map():
+    """Berlin outline, true to scale: 2 km and 5 km around parliament"""
+    lab_();K=.064;box((0,0,-.16),(5,5,.06),mat('mapt',(.10,.13,.17),.8),None,bev=.02);geo.region('Berlin',K,13.376,52.5186,mat('bmap',(.62,.60,.54),.8),.10);a=disc(2*K,RG(),.012,.012);b=disc(5*K,mat('or5',(1,.62,.10),.4,emit=2.6),.012,.012);sph((0,0,.02),.022,RG());e=emp((5*K*.80,-5*K*.60,0));cyl((0,0,.055),.004,.11,WE(),e,r2=.022,v=16);sph((0,0,.125),.036,GG(),e);T=text('YOU',(5*K*.80+.02,-5*K*.60,.18),.10,GG(),ext=.004);L=text('5 KM',(0,5*K+.03,.05),.12,WE(),ext=.004);N=text('BERLIN',(0,.50,.05),.13,WE(),ext=.005)
+    for o in(T,L,N): o.rotation_euler=(.75,0,0)
+    def u(p,t): [setattr(o,'scale',(ease((t-x)*7) or .001,)*2+(1,)) for o,x in((a,0),(b,.12))];e.scale=(ease((t-.02)*7) or .001,)*3;[setattr(o,'scale',(ease((t-x)*7) or .001,)*3) for o,x in((T,.08),(L,.18))];camh(mix((.30,-1.9,2.2),(.10,-.98,1.30),ease(p)),(.07,.03,0),25,t,.006)
     return u
 def a_berlin():
     W_((.20,.09,.07),.9,(.75,.32,.16));box((0,8,-.05),(60,60,.1),mat('plz',(.24,.20,.18),.7,noise=6));g=gate_(None,1.9);g.location=(0,5,0);t=tower_(None,2.);t.location=(4.3,19,0);r=random.Random(4);boxes([(x*2.,15+r.random()*3,0,1.9,2,r.uniform(2.2,4.)) for x in range(-7,8)],mat('sil',(.12,.07,.075),.9));light((-5,-3,5),(0,5,1.5),900,.5,(1,.55,.30));K=light((4,0,4),(0,5,2),400,.4,(1,.10,.04));T=text('BERLIN?',(0,3.4,4.75),1.0,Y_(2),ext=.05)
@@ -354,7 +369,7 @@ def n_end():
         s=int(max(0,t-.85)*24);T.data.body='10:00' if s==0 else '9:%02d'%max(0,60-s) if s<60 else '9:00';T.scale=(ease((t-.72)*7) or .001,)*3;sp=.10<t<.75 or .74<t<1.22 or 1.28<t<2.0;k=ease((t-2.0)/.25)
         A[0].pose(la=(.35+.3*k,.2+.5*k),ra=(.35+.3*k,.2+.5*k),le=.5+1.2*k,re=.5+1.2*k,head=(0,.10*k,0),brow=.25,browz=.04);A[0].live(t);A[0].talk(t*1.1) if sp else A[0].mouth('flat');A[1].pose(head=(0,-.06*k,.25*(1-k)),brow=.25,browz=.04,ra=(.2+1.1*k,.1),re=.2+1.5*k);A[1].live(t+1);camh(mix((0,-3.7,1.45),(0,-3.05,1.5),ease(p)),(0,.1,1.55),25,t,.010)
     return u
-CUTS=[(0,a_hook,'cut'),(1.20,a_berlin,'zoom'),(2.66,b_study,'cut'),(4.08,b_paper,'whip'),(6.18,b_size,'cut'),(9.70,c_parl,'cut'),(12.62,c_flash,'cut'),(14.64,c_fire,'flash'),(17.98,c_heat,'cut'),(21.68,c_blast,'whip'),(22.80,c_window,'cut'),(23.30,c_wall,'cut'),(23.72,c_build,'cut'),(24.88,d_num,'black'),
-(30.22,e_you,'cut'),(32.62,e_see,'zoom'),(34.56,e_run,'whip'),(36.86,f_win,'cut'),(39.0,f_light,'whip'),(40.12,f_wave,'cut'),(43.16,f_down,'whip'),(45.56,g_ok,'cut'),(46.28,g_fall,'cut'),(48.44,g_dust,'cut'),(50.86,g_ten,'whip'),(53.14,h_car,'cut'),(53.64,h_tent,'cut'),(54.32,h_house,'zoom'),(56.48,h_coat,'whip'),(57.56,h_wash,'cut'),(58.36,h_close,'cut'),
+CUTS=[(0,a_earth,'cut'),(2.60,a_hook,'flash'),(4.08,b_paper,'whip'),(6.18,b_size,'cut'),(9.70,c_parl,'cut'),(12.62,c_flash,'cut'),(14.64,c_fire,'flash'),(17.98,c_heat,'cut'),(21.68,c_blast,'whip'),(22.80,c_window,'cut'),(23.30,c_wall,'cut'),(23.72,c_build,'cut'),(24.88,d_num,'black'),
+(30.22,e_you,'cut'),(31.32,e_map,'zoom'),(32.62,e_see,'zoom'),(34.56,e_run,'whip'),(36.86,f_win,'cut'),(39.0,f_light,'whip'),(40.12,f_wave,'cut'),(43.16,f_down,'whip'),(45.56,g_ok,'cut'),(46.28,g_fall,'cut'),(48.44,g_dust,'cut'),(50.86,g_ten,'whip'),(53.14,h_car,'cut'),(53.64,h_tent,'cut'),(54.32,h_house,'zoom'),(56.48,h_coat,'whip'),(57.56,h_wash,'cut'),(58.36,h_close,'cut'),
 (59.62,i_stay,'cut'),(62.92,i_drop,'whip'),(69.32,j_out,'cut'),(71.28,j_num,'black'),(75.44,k_hosp,'cut'),(77.10,k_full,'whip'),(78.98,l_small,'cut'),(81.12,m_since,'flash'),(85.46,m_keep,'cut'),(86.98,n_end,'cut')]
 END=90.8

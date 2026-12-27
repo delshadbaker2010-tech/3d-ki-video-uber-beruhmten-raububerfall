@@ -287,5 +287,5 @@ Dialogue: 1,0:00:37.70,0:00:38.90,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H4A4AFF
 Dialogue: 1,0:00:43.45,0:00:45.45,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H4A4AFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}GET DOWN
 Dialogue: 1,0:00:54.50,0:00:56.40,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H6BF04A&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}GO INSIDE
 Dialogue: 1,0:01:00.75,0:01:02.80,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H6BF04A&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}STAY INSIDE
-Dialogue: 1,0:01:25.60,0:01:26.90,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H6BF04A&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}NEVER AGAIN
+Dialogue: 1,0:01:25.60,0:01:26.90,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H6BF04A&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}KEEP IT THAT WAY
 Dialogue: 1,0:01:28.95,0:01:30.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}COMMENT YOUR PLAN!

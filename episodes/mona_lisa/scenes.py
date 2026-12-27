@@ -78,20 +78,20 @@ def cobble(c=(.055,.055,.07)): box((0,-3,-.05),(40,22,.1),mat('cob',c,.28,noise=
 def carry(c,it,side,off,rot=(0,0,0)): q=hold(c,side,off);it.location=q;it.rotation_euler=rot
 # ================= hook
 def h_steal():
-    W_((.03,.035,.06),.5);salon();m=Mona((0,2.46,1.95),k=1.25,var='n');hooks(0,2.52,1.95,1.25);rope(1.2);L,B=spot((0,2.4,1.9),520);light((-2.5,-1.5,3),(0,2.4,2),70,.5,WARM);light((2.8,.5,2.2),(0,2.4,1.9),70,.5,COOL)
+    W_((.03,.035,.06),.5);salon();m=Mona((0,2.40,1.95),k=1.25,var='n');hooks(0,2.57,1.95,1.25);rope(1.2);L,B=spot((0,2.4,1.9),520);light((-2.5,-1.5,3),(0,2.4,2),70,.5,WARM);light((2.8,.5,2.2),(0,2.4,1.9),70,.5,COOL)
     gl=mat('glv',(.80,.79,.74),.7);hs=[]
     for d in(-1,1): e=emp((d*.53,-.02,0),m.e);sph((0,-.02,0),(.09,.10,.12),mat('skin',(.86,.50,.34),.45),e);cap((d*.07,-.10,-.04),(d*.55,-.75,-.55),.085,mat('smockm',(.80,.79,.74),.8),e);hs.append(e)
     def u(p,t):
         m.set('n' if t<.55 else('l' if t<.95 else 'o'));a=ease((t-.45)/.35);q=ease((t-1.12)/.30)
         for d,e in zip((-1,1),hs): e.location=(d*(.53+1.6*(1-a)),-.02-.7*(1-a),-.9*(1-a))
-        m.e.location=(0,2.46-1.5*q,1.95-2.6*q*q);m.e.rotation_euler=(0,.05*sin(t*30)*(a>.9),0)
+        m.e.location=(0,2.40-1.5*q,1.95-2.6*q*q);m.e.rotation_euler=(0,.05*sin(t*30)*(a>.9),0)
         camh((0,mix(-.35,-1.1,q)+.25*(1-ease(t*1.5)),1.95),(0,2.4,1.93),36,t,.012+.03*q)
     return u
 def h_empty():
-    W_((.03,.035,.06),.5);salon();hooks(0,2.52,1.95,1.25);box((0,2.496,1.95),(.95,.01,1.28),mat('pale',(.40,.08,.07),.85),bev=0);rope(1.2);L,B=spot((0,2.4,1.9),900);light((-2.5,-1.5,3),(0,1.5,1.5),110,.5,WARM);light((2.8,.5,2.2),(0,1.6,1.5),110,.5,COOL)
+    W_((.03,.035,.06),.5);salon();hooks(0,2.57,1.95,1.25);box((0,2.597,1.95),(.95,.01,1.28),mat('pale',(.40,.08,.07),.85),bev=0);rope(1.2);L,B=spot((0,2.4,1.9),900);light((-2.5,-1.5,3),(0,1.5,1.5),110,.5,WARM);light((2.8,.5,2.2),(0,1.6,1.5),110,.5,COOL)
     c=person('guard',(0,.35,0),pi/2,'smirk');q=text('?',(0,2.36,1.95),.8,mat('gq2',(1,.45,.02),.25,emit=1.2),ext=.05)
     def u(p,t):
-        x=-2.6+t*1.75;c.root.location.x=x;c.root.rotation_euler.z=pi/2-.5;c.walk(t,1.5,.42,lid=.42,look=(.7,.4),head=(-.05,.06*sin(t*6),.1));q.hide_render=t<1.75;q.rotation_euler.z=.3*sin(t*3);s=ease((t-1.75)*5);q.scale=(s*(1+.25*max(0,1-abs((t-1.95)*6))),)*3
+        x=-1.95+t*1.6;c.root.location.x=x;c.root.rotation_euler.z=pi/2-.5;c.walk(t,1.5,.42,lid=.42,look=(.7,.4),head=(-.05,.06*sin(t*6),.1));q.hide_render=t<1.75;q.rotation_euler.z=.3*sin(t*3);s=ease((t-1.75)*5);q.scale=(s*(1+.25*max(0,1-abs((t-1.95)*6))),)*3
         camh((.25,mix(-3.0,-1.6,ease((t-1.2)/1.2)),1.5),(0,2.0,mix(1.6,1.85,ease(t/2))),32,t,.014)
     return u
 # ================= Paris
@@ -103,7 +103,7 @@ def c_paris():
         q=ease(p);camh(mix((-1.6,-6.2,.35),(0,-8.2,2.6),q),mix((-.8,4,2.5),(0,4,2.35),q),mix(25,28,q),t,.02)
     return u
 def c_quiet():
-    W_((.05,.045,.05),.5);salon();m=Mona((0,2.46,1.95),k=1.25,var='d');light((-2.5,-1.5,3.5),(0,2.2,1.9),330,.6,WARM);light((2.8,.2,3),(0,2.2,1.9),200,.6,COOL);spot((0,2.4,1.9),300,b=.15);g=person('guard',(1.12,1.2,0),-.3,'flat');v=person('crowd',(-1.9,1.2,0),pi*.55,'flat',seed=5);box((1.12,1.4,.42),(.6,.5,.07),mat('wains'));[box((1.12+a*.25,1.4+b*.2,.2),(.06,.06,.4),mat('wains'),bev=.005) for a in(-1,1) for b in(-1,1)]
+    W_((.05,.045,.05),.5);salon();m=Mona((0,2.40,1.95),k=1.25,var='d');light((-2.5,-1.5,3.5),(0,2.2,1.9),330,.6,WARM);light((2.8,.2,3),(0,2.2,1.9),200,.6,COOL);spot((0,2.4,1.9),300,b=.15);g=person('guard',(1.12,1.2,0),-.3,'flat');v=person('crowd',(-1.9,1.2,0),pi*.55,'flat',seed=5);box((1.12,1.4,.42),(.6,.5,.07),mat('wains'));[box((1.12+a*.25,1.4+b*.2,.2),(.06,.06,.4),mat('wains'),bev=.005) for a in(-1,1) for b in(-1,1)]
     z=[text('Z',(0,0,0),.2,mat('zz',(.6,.8,1),.4,emit=1.2),ext=.01) for _ in range(3)]
     def u(p,t):
         m.set('d' if t<1.3 else 'r');g.pose(lid=1,head=(.28+.05*sin(t*2),0,.1),la=(.3,.1),ra=(.3,.1),le=.9,re=.9);g.idle(t)
@@ -139,7 +139,7 @@ def v_know():
     return u
 # ================= the job
 def g_closed():
-    W_((.03,.04,.09),.5);salon(w=11);m=Mona((0,2.46,1.95),k=1.25,var='l');rope(1.2);light((-3.6,-.5,4.2),(.2,1.8,.4),900,.6,(.45,.6,1));beam((-3.4,.8,4.8),(.4,1.6,.1),.9,(.5,.65,1),.5);beam((-2.2,.8,4.8),(1.6,1.6,.1),.9,(.5,.65,1),.35);light((2,-1,2),(0,2.4,1.9),60,.4,WARM);r=random.Random(2);D=[sph((r.uniform(-1.6,1.6),r.uniform(-.8,1.6),r.uniform(.4,3)),.008,mat('dust',(.8,.9,1),.5,emit=2),seg=6) for _ in range(40)];z0=[o.location.z for o in D]
+    W_((.03,.04,.09),.5);salon(w=11);m=Mona((0,2.40,1.95),k=1.25,var='l');rope(1.2);light((-3.6,-.5,4.2),(.2,1.8,.4),900,.6,(.45,.6,1));beam((-3.4,.8,4.8),(.4,1.6,.1),.9,(.5,.65,1),.5);beam((-2.2,.8,4.8),(1.6,1.6,.1),.9,(.5,.65,1),.35);light((2,-1,2),(0,2.4,1.9),60,.4,WARM);r=random.Random(2);D=[sph((r.uniform(-1.6,1.6),r.uniform(-.8,1.6),r.uniform(.4,3)),.008,mat('dust',(.8,.9,1),.5,emit=2),seg=6) for _ in range(40)];z0=[o.location.z for o in D]
     s=emp((0,-.35,2.35));box((0,0,0),(.86,.05,.42),mat('sgw',(.09,.045,.02),.5),s,bev=.02);text('CLOSED',(0,-.03,0),.165,mat('sgt',(1,.62,.18),.3,emit=.8),s,ext=.006);[cap((d*.3,0,.2),(0,0,.75),.008,mat('iron',(.10,.10,.11),.35,.8),s) for d in(-1,1)]
     def u(p,t):
         s.rotation_euler=(0,.10*math.exp(-t*.8)*cos(t*5),.12*sin(t*2));[setattr(o.location,'z',z+.06*sin(t+i)) for i,(o,z) in enumerate(zip(D,z0))];m.set('l' if t<1.0 else('r' if t<1.8 else 'o'));camh(mix((.5,-3.7,1.9),(-.15,-2.6,1.95),ease(p)),mix((0,.5,2.1),(0,2,1.95),ease(p)),29,t,.012)
@@ -154,9 +154,9 @@ def g_smock():
         camh((mix(-.7,.15,ease(p)),y-mix(2.7,1.9,ease(p)),mix(.5,1.45,ease(p))),(0,y,1.42),29,t,.018)
     return u
 def g_lift():
-    W_((.03,.035,.06),.5);salon();m=Mona((0,2.46,1.75),k=1.25,var='o');H=hooks(0,2.52,1.75,1.25);c=person('smock',(0,1.45,0),pi,'smirk');L,B=spot((0,2.4,1.8),700,b=.25);light((-2.4,.3,2.6),(0,2.2,1.7),150,.4,WARM);light((2.4,.5,2.6),(0,2,1.7),170,.5,COOL)
+    W_((.03,.035,.06),.5);salon();m=Mona((0,2.40,1.75),k=1.25,var='o');H=hooks(0,2.57,1.75,1.25);c=person('smock',(0,1.45,0),pi,'smirk');L,B=spot((0,2.4,1.8),700,b=.25);light((-2.4,.3,2.6),(0,2.2,1.7),150,.4,WARM);light((2.4,.5,2.6),(0,2,1.7),170,.5,COOL)
     def u(p,t):
-        a=ease(t/.5);q=ease((t-.65)/.8);m.e.location=(0,2.46-.42*q,1.75+.20*min(1,q*2)-.25*max(0,q-.5)*2);m.e.rotation_euler=(.10*q,0,0);m.set('o' if t<1.1 else 'd');c.root.location.y=1.45-.35*q;c.pose(la=(1.55+.1*a,-.05),ra=(1.55+.1*a,-.05),le=.15,re=.15,head=(-.1,0,0));c.idle(t);camh(mix((1.9,.35,2.1),(1.45,-.45,1.75),ease(p)),(0,2.1,1.72),27,t,.012+.012*q)
+        a=ease(t/.5);q=ease((t-.65)/.8);m.e.location=(0,2.40-.42*q,1.75+.20*min(1,q*2)-.25*max(0,q-.5)*2);m.e.rotation_euler=(.10*q,0,0);m.set('o' if t<1.1 else 'd');c.root.location.y=1.45-.35*q;c.pose(la=(1.55+.1*a,-.05),ra=(1.55+.1*a,-.05),le=.15,re=.15,head=(-.1,0,0));c.idle(t);camh(mix((1.9,.35,2.1),(1.45,-.45,1.75),ease(p)),(0,2.1,1.72),27,t,.012+.012*q)
     return u
 def steps(n=9,y0=.2,w=3.2):
     st=mat('stone',(.34,.31,.28),.7,noise=5)
@@ -210,7 +210,7 @@ def d_street():
         g.pose(la=(2.4,.3),le=.8+.3*sin(t*9),head=(0,.05,0));g.idle(t);camh((mix(.9,-.35,ease(p)),y-mix(3.2,2.7,ease(p)),mix(.35,1.25,ease(p))),(0,y,1.35),28,t,.02)
     return u
 # ================= discovered
-def empties(k=1.25,z=1.95): hooks(0,2.52,z,k);box((0,2.496,z),(.76*k,.004,1.02*k),mat('pale',(.40,.08,.07),.85),bev=0)
+def empties(k=1.25,z=1.95): hooks(0,2.57,z,k);box((0,2.597,z),(.76*k,.004,1.02*k),mat('pale',(.40,.08,.07),.85),bev=0)
 def easel(e):
     wd=mat('wood',(.22,.09,.035),.35,noise=3);[cap((d*.28,.06,0),(d*.06,.0,1.7),.022,wd,e) for d in(-1,1)];cap((0,.55,0),(0,.02,1.6),.022,wd,e);box((0,-.05,.78),(.7,.08,.04),wd,e)
 def n_painter():
@@ -306,7 +306,7 @@ def f_city():
     def u(p,t): camh(mix((-1.4,-3.4,.5),(.3,-4.2,1.5),ease(p)),(.1,6,mix(2.5,2.3,p)),34,t,.02)
     return u
 def hotel():
-    W_((.05,.045,.05),.5);box((0,2.6,3),(9,.1,6),mat('hw',(.09,.16,.13),.85));floor((.14,.05,.03),.4);wd=mat('wood',(.22,.09,.035),.35,noise=3);box((0,2.52,.45),(9,.06,.9),wd);box((1.45,2.5,2.35),(1.0,.06,1.4),mat('swin',(1,.55,.22),.3,emit=1.5));box((1.45,2.46,2.35),(.05,.06,1.4),wd);box((1.45,2.46,2.35),(1.0,.06,.05),wd)
+    W_((.05,.045,.05),.5);box((0,2.6,3),(9,.1,6),mat('hw',(.09,.16,.13),.85));floor((.14,.05,.03),.4);wd=mat('wood',(.22,.09,.035),.35,noise=3);box((0,2.57,.45),(9,.06,.9),wd);box((1.45,2.5,2.35),(1.0,.06,1.4),mat('swin',(1,.55,.22),.3,emit=1.5));box((1.45,2.46,2.35),(.05,.06,1.4),wd);box((1.45,2.46,2.35),(1.0,.06,.05),wd)
 def f_show():
     hotel();c=person('per',(-.72,.9,0),.5,'grin');d=person('dealer',(.85,.75,0),-.75,'open');m=Mona((-.05,.35,1.05),k=.85,fr=False,var='w');light((-1.9,-2.2,3),(0,.6,1.5),220,.4,WARM);light((2.3,1.6,3),(0,.8,1.5),200,.5,COOL);spot((0,.4,1.1),260,b=.2,y=-1.0);cl=wrapped((-.05,.30,1.05),.9)
     def u(p,t):

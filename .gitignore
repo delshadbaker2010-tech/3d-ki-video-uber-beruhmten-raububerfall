@@ -10,3 +10,7 @@ __pycache__/
 
 # secrets
 .env*
+episodes/*/frames/
+episodes/*/prev/
+episodes/*/models
+*.tmp.jpg

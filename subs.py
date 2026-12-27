@@ -45,6 +45,8 @@ Style: C,Inter Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
 HOT={"SANDWICH","MISSING","THIEF","OVER","HAIRSPRAY!","SILENCE","ALMOST","MISTAKE","DNA","KING","KEYS","HEAT","SENSOR","WATCHING","IDENTIFIED"}
+import os
+if os.path.exists('hot.json'): HOT=set(json.load(open('hot.json')))
 cl=lambda s:re.sub(r"[.,]$","",s).upper()
 for ci,c in enumerate(C):
     nxt=C[ci+1][0][0] if ci+1<len(C) else 1e9

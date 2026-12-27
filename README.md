@@ -30,3 +30,8 @@ in `CUTS` at the end of `scenes.py`.
 - `scenes.py`: the cinematic shot list (`CUTS`), lighting and camera moves
 - `audio.py`: score, sound design, voice mastering; `subs.py`: captions
 - `post.py`: bloom, grade, grain, transitions, final encode
+
+## Episodes
+Shared tools live in the root folder (`lib.py`, `people.py`, `synth.py`, `render.py`, `post.py`, `subs.py`, `voice.py`), every new video in `episodes/<name>/`.
+
+- `episodes/mona_lisa`: the 1911 theft of the Mona Lisa. `bash build.sh` renders the frames, `bash finish.sh` adds sound, captions and the final encode.

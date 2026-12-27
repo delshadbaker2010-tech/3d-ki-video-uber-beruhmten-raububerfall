@@ -158,13 +158,13 @@ def key(p,k=1):
     for z,w in((-.17,.05),(-.215,.065)): box((w/2,0,z),(w,.02,.024),g,e,bev=.004)
     return e
 class Char:
-    def __init__(s,loc=(0,0,0),rz=0,kind='leo',mood='smirk',scale=1):
+    def __init__(s,loc=(0,0,0),rz=0,kind='leo',mood='smirk',scale=1,suit=None,glovec=None):
         s.k=kind; s.root=emp(loc,None,(0,0,rz)); s.root.scale=(scale,)*3; s.loc=loc; s.ph=random.random()*6
         skin=mat('skin',(.86,.50,.34),.45)
         dark=kind in('thief','leoheist','king')
-        suit={'leo':mat('suit',(.035,.06,.17),.75),'cop':mat('copb',(.02,.07,.28),.6),'jail':mat('jail',(1,.25,.02),.7)}.get(kind) or mat('blackc',(.022,.022,.03),.7)
+        suit=suit or {'leo':mat('suit',(.035,.06,.17),.75),'cop':mat('copb',(.02,.07,.28),.6),'jail':mat('jail',(1,.25,.02),.7)}.get(kind) or mat('blackc',(.022,.022,.03),.7)
         shoe=mat('shoe',(.03,.015,.01),.25); white=mat('white',(.9,.9,.9),.5); glove=mat('glove',(.08,.08,.09),.5)
-        hand=glove if dark else skin; B=s.body=emp(p=s.root)
+        hand=glovec or (glove if dark else skin); B=s.body=emp(p=s.root)
         s.leg=[]; s.arm=[]; s.elb=[]
         for d in(-1,1):
             L=emp((.14*d,0,.56),s.root); s.leg.append(L); cap((0,0,-.03),(0,0,-.42),.105,suit,L); sph((0,-.06,-.50),(.105,.18,.075),shoe,L)

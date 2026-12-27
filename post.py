@@ -2,7 +2,7 @@
 import sys,os,subprocess,numpy as np,cv2
 from multiprocessing import Pool
 from audio_cuts import CUTS,END
-FPS=24;W,H=1080,1920;N=round(END*FPS);OUT='antwerp_heist_v2.mp4'
+FPS=24;W,H=1080,1920;N=round(END*FPS);OUT=os.environ.get('OUT','antwerp_heist_v2.mp4')
 cv2.setNumThreads(1)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32);rr=np.sqrt(((xx-W/2)/(W*.75))**2+((yy-H/2)/(H*.68))**2);VIG=(1-.42*np.clip(rr-.35,0,1)**1.6)[...,None].astype(np.float32)
 CF=[(round(a*FPS),k) for a,_,k in CUTS[1:]]

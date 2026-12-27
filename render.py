@@ -1,6 +1,6 @@
 """python3 render.py prev|full [scene ...]   (full resumes: finished frames are kept)"""
 import sys,os,time,random
-ROOT=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,ROOT)
+ROOT=os.getcwd();sys.path[:0]=[ROOT,os.path.dirname(os.path.abspath(__file__))]   # run it from an episode folder
 import lib,scenes,bpy
 FPS=24;C=scenes.CUTS
 F=[(f.__name__,round(a*FPS),round((C[i+1][0] if i+1<len(C) else scenes.END)*FPS)) for i,(a,f,_) in enumerate(C)]

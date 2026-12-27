@@ -23,8 +23,8 @@ if __name__=='__main__':
     cam((0,-3.7,1.42),(0,0,1.33),82)
     for a in c.arm:
         for o in a.children_recursive: o.hide_render=True
-    for k,q in dict(n=dict(look=(.0,0),lid=.27),l=dict(look=(-1,0),lid=.2),r=dict(look=(1,0),lid=.2),d=dict(look=(0,-.9),lid=.3),w=dict(look=(0,0),lid=.2),o=dict(look=(0,.1),lid=0)).items():
-        c.pose(la=(.0,.06),ra=(.0,.06),**q);c.ph=.2;c.idle(1);c.mouth('grin' if k=='w' else('open' if k=='o' else 'smirk'))
+    for k,q in dict(n=dict(look=(.0,0),lid=.27),l=dict(look=(-1,0),lid=.2),r=dict(look=(1,0),lid=.2),d=dict(look=(0,-.9),lid=.3),w=dict(look=(0,0),lid=.27),o=dict(look=(0,.1),lid=.05)).items():
+        c.pose(la=(.0,.06),ra=(.0,.06),**q);c.ph=.2;c.idle(1);c.mouth('smirk')
         if k=='w': c.lids[1].rotation_euler.x=.62
         S.render.filepath=os.path.abspath('tex/mona_%s.png'%k);bpy.ops.render.render(write_still=True)
         f='tex/mona_%s.png'%k;a=cv2.imread(f).astype(np.float32)/255;y=a.mean(2,keepdims=True);a=(y+(a-y)*.85)*np.array([.62,.90,1.04]);H,W=a.shape[:2];yy,xx=np.mgrid[0:H,0:W];v=1-.45*np.clip(np.hypot((xx-W/2)/W*1.5,(yy-H*.42)/H*1.4)-.35,0,1);a*=v[...,None]

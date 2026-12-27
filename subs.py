@@ -28,6 +28,8 @@ for m in M:
         w=p.split();l=[len(x)+1.5 for x in w];T=sum(l);q=s
         for i,(x,y) in enumerate(zip(w,l)):
             d=(f-s)*y/T;W.append([m['start']+q*.01,m['start']+(q+d)*.01,x,i==len(w)-1]);q+=d
+import os
+if os.path.exists('words.json'): W=json.load(open('words.json'))      # exact word times from align.py
 C=[];cur=[]
 for w in W:
     cur.append(w)
@@ -40,7 +42,7 @@ WrapStyle: 2
 ScaledBorderAndShadow: yes
 [V4+ Styles]
 Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
-Style: C,Inter Black,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,-1,0,1,9,4,5,60,60,0,1
+Style: C,Inter Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,-1,0,1,11,5,5,60,60,0,1
 [Events]
 Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
 """
@@ -55,7 +57,7 @@ for ci,c in enumerate(C):
         parts=[((r"{\c&H3A3AFF&\fscx114\fscy114}%s{\r}" if cl(x[2]) in HOT else r"{\c&H00D7FF&\fscx108\fscy108}%s{\r}") if j==i else "%s")%cl(x[2]) for j,x in enumerate(c)]
         # one line if short, else break
         n=sum(len(x[2])+1 for x in c); txt=(' '.join(parts) if n<=17 else ' '.join(parts[:-1])+r'\N'+parts[-1])
-        pop=r"{\pos(540,1430)"+(r"\fscx80\fscy80\t(0,80,\fscx100\fscy100)" if i==0 else "")+"}"
+        pop=r"{\pos(540,1390)"+(r"\fscx80\fscy80\t(0,80,\fscx100\fscy100)" if i==0 else "")+"}"
         out+="Dialogue: 0,%s,%s,C,,0,0,0,,%s%s\n"%(ts(w[0]),ts(e),pop,txt)
 open('subs.ass','w').write(out)
 bad=[(p[2],q[2]) for p,q in zip(W,W[1:]) if q[0]<p[1]-1e-6 or p[1]-p[0]<.05];print('overlaps/too short:',bad)

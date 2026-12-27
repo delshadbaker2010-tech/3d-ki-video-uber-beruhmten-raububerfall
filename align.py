@@ -1,0 +1,18 @@
+"""forced alignment: voice.wav + meta.json -> words.json with the exact start/end of every word (offline, pocketsphinx)"""
+import json,re,numpy as np,soundfile as sf
+from scipy.signal import resample_poly
+from pocketsphinx import Decoder,Config
+v,sr=sf.read('voice.wav');M=json.load(open('meta.json'));W=[];bad=[]
+d=Decoder(samprate=16000,loglevel='FATAL',beam=1e-80,wbeam=1e-60,pbeam=1e-80)
+for w,p in (('peruggia','P ER UW JH AH'),("peruggia's",'P ER UW JH AH Z'),('vincenzo','V IH N CH EH N Z OW'),('louvre','L UW V'),('1911','N AY N T IY N IH L EH V AH N'),('1913','N AY N T IY N TH ER T IY N'),('smock','S M AA K'),('reopens','R IY OW P AH N Z')): d.lookup_word(w) or d.add_word(w,p,True)
+for m in M:
+    a=v[max(0,int((m['start']-.05)*sr)):int((m['end']+.08)*sr)];off=max(0,m['start']-.05);x=(np.clip(resample_poly(a,2,3)*.9/np.abs(a).max(),-1,1)*32767).astype(np.int16).tobytes()
+    ws=m['text'].split();k=[re.sub(r"[^a-z0-9']",'',w.lower()) for w in ws]
+    miss=[w for w in k if d.lookup_word(w) is None]
+    if miss: print('NOT IN DICT',miss)
+    d.set_align_text(' '.join(k));d.start_utt();d.process_raw(x,full_utt=True);d.end_utt()
+    s=[(q.word,q.start_frame/100+off,(q.end_frame+1)/100+off) for q in (d.seg() or []) if not q.word.startswith(('<','['))]
+    if len(s)!=len(ws):      # fallback: spread the words over the voiced part
+        bad.append(m['text']);h=int(.01*sr);e=np.array([np.abs(a[i:i+h]).max() for i in range(0,len(a)-h,h)])>.02;vo=np.where(e)[0];L=np.array([len(w)+1.5 for w in k]);c=np.r_[0,np.cumsum(L)]/L.sum()*len(vo);s=[(w,off+vo[min(len(vo)-1,int(c[i]))]*.01,off+vo[min(len(vo)-1,int(c[i+1]))]*.01) for i,w in enumerate(k)]
+    for (q,b,e),w in zip(s,ws): W.append([round(b,3),round(e,3),w,bool(re.search(r'[,.?!]$',w))])
+json.dump(W,open('words.json','w'));print(len(W),'words, failed lines:',bad)

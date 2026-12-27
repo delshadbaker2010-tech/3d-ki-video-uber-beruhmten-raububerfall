@@ -232,8 +232,13 @@ class Char:
         s.body.location.z=.012*sin(t*3+s.ph); b=(t+s.ph)%2.7; L=1 if b<.11 else s.lid
         for e in s.eye: e.scale=(1,1,1)
         for l in s.lids: l.rotation_euler.x=-1.15+L*1.75
+    def live(s,t):
+        """breathing, weight shift and small head moves without a blink"""
+        h=s.ph; s.ph=.2; s.idle(1.); s.ph=h; s.body.location.z=.014*sin(t*2.6+h); b=s.body.rotation_euler; b.y+=.022*sin(t*1.5+h); b.z+=.035*sin(t*1.1+h*2)
+        r=s.head.rotation_euler; r.x+=.022*sin(t*1.9+h); r.y+=.028*sin(t*1.3+h*3); r.z+=.05*sin(t*.9+h*1.7)
+    def talk(s,t,rest='flat',alt='open'): s.mouth(alt if sin(t*15.5+s.ph)+.5*sin(t*9.3)>-.15 else rest)
     def walk(s,t,f=1.6,amp=.55,**k):
         a=sin(t*2*pi*f+s.ph); s.leg[0].rotation_euler.x=a*amp; s.leg[1].rotation_euler.x=-a*amp
-        q=dict(la=(-a*amp,.15),ra=(a*amp,.15),le=.6,re=.6); q.update(k); s.pose(**q); s.root.location.z=s.loc[2]+.04*abs(cos(t*2*pi*f+s.ph)); s.idle(t)
+        q=dict(la=(-a*amp,.15),ra=(a*amp,.15),le=.6,re=.6); q.update(k); s.pose(**q); w=t*2*pi*f+s.ph; k_=min(1,amp/.45); s.body.rotation_euler.z+=.13*a*k_; s.body.rotation_euler.y+=.045*cos(w)*k_; s.head.rotation_euler.z-=.09*a*k_; s.head.rotation_euler.x+=.035*cos(2*w+.6)*k_; s.root.location.z=s.loc[2]+.04*abs(cos(t*2*pi*f+s.ph)); s.idle(t)
     def wide(s,k=1.15):
         for e in s.eye: e.scale=(k,1,k)

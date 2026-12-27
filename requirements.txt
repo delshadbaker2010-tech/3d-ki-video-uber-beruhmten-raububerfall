@@ -4,3 +4,4 @@ soundfile
 scipy
 numpy
 opencv-python-headless
+pocketsphinx

@@ -121,3 +121,9 @@ def cockpit():
     [cyl((x,-.81,1.10),.10,.03,mat('dial',(.75,.72,.62),.5,emit=.35),None,(pi/2,0,0),v=24) for x in(-.95,-.65,-.35,.35,.65,.95)];P=[pilot((-.62,.15,-.05),0,0),pilot((.62,.15,-.05),0,1)]
     for c in P: sit(c)
     [tor((x,-.42,1.0),.17,.022,BLK(),None,(1.2,0,0)) for x in(-.62,.62)];return P
+
+def bxs(L,m,p=None):
+    """many plain blocks (x,y,z centre, w,d,h) in one mesh: far faster than single boxes"""
+    V=[];F=[]
+    for x,y,z,w,d,h in L: n=len(V);V+=[(x+a*w/2,y+b*d/2,z+c*h/2) for c in(-1,1) for a,b in((-1,-1),(1,-1),(1,1),(-1,1))];F+=[tuple(n+i for i in f) for f in((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))]
+    me=bpy.data.meshes.new('bl');me.from_pydata(V,[],F);me.materials.append(m);o=bpy.data.objects.new('bl',me);lib.S.collection.objects.link(o);o.parent=p;return o

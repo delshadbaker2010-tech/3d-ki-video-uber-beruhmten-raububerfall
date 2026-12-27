@@ -15,7 +15,7 @@ dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crime
 
 1. [rendering] D. B. Cooper, 1971 (episodes/db_cooper), funny
 2. [rendering] The US accidentally dropped two atomic bombs on itself: Goldsboro, 1961 (episodes/goldsboro), tense + dark humour
-3. [ ] What if an atomic bomb hit Berlin today? Rings, minutes, fallout, what helps (episodes/berlin), serious
+3. [rendering] What if an atomic bomb hit Berlin today? Rings, minutes, fallout, what helps (episodes/berlin), serious
 4. [ ] The man who prevented a nuclear war: Stanislav Petrov, 1983 (episodes/petrov), tense + light humour
 5. [ ] How World War I started: a wrong turn in Sarajevo, 1914 (episodes/sarajevo), and how it ended
 6. [ ] What if Hitler had survived 1945? Capture, trial at Nuremberg (episodes/whatif_survived), serious

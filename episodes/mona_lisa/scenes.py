@@ -258,7 +258,7 @@ def r_stare():
 def p_picasso():
     W_((.03,.035,.06),.5);box((0,3,3),(12,.1,8),mat('pol',(.09,.11,.12),.85,noise=3));floor((.06,.055,.05),.3);wd=mat('wood',(.22,.09,.035),.35,noise=3);box((0,-.25,.78),(2.3,.8,.07),wd);[box((x,-.25,.37),(.12,.6,.74),wd) for x in(-1,1)];c=person('picasso',(0,.45,0),0,'open');g=person('guard',(1.15,.9,0),-.7,'flat');cyl((0,.1,3.55),.32,.22,mat('shd',(.03,.12,.07),.4),r2=.08);cyl((0,.1,4.6),.012,2,mat('iron',(.10,.10,.11),.35,.8));sph((0,.1,3.43),.09,mat('blb',(1,.8,.45),.4,emit=8));L=light((0,-.1,3.4),(0,.2,1),520,.12,(1,.80,.5),'SPOT',1.25);B=beam((0,.1,3.45),(0,.25,.6),1.15,k=.35);light((2.4,2,2.6),(0,.4,1.5),200,.5,COOL);light((-2,-2.4,1.8),(0,.4,1.5),70,.4,WARM)
     pt=emp((-.72,-.35,1.13),None,(-.25,0,.25));plane('land1',.42,.32,pt);frame(.42,.32,pt,.04)
-    n=text('PABLO PICASSO',(.12,-.55,.90),.15,mat('sgt',(1,.62,.18),.3,emit=.8),ext=.006)
+    n=text('PABLO PICASSO',(.02,-.55,.90),.125,mat('sgt',(1,.62,.18),.3,emit=.8),ext=.006)
     def u(p,t):
         s=.05*sin(t*1.7);L.location.x=s*3;B.location.x=s*3;q=t>2.15;c.mouth('open' if not q else 'smirk');sh=sin(t*13)*.28*(0<t-1.9<1.2);c.pose(la=(.85,.35),ra=(.85,.35),le=1.4,re=1.4,browz=.04*(not q),brow=.25*(not q),lid=.0 if not q else .25,look=(.4*sin(t*4)*(not q),0),head=(0,0,sh));c.idle(1.);c.ph=.2;g.pose(ra=(1.5,.2),re=.2+.15*sin(t*10),la=(.2,.1),brow=-.35,lid=.15,head=(.05,0,-.1));g.idle(t);z=ease((t-1.75)*3);camh(mix((-.9,-3.6,1.15),(.05,-2.3,1.5),max(z,.35*ease(t))),(mix(.12,0,z),.4,mix(1.45,1.6,z)),31,t,.012)
     return u

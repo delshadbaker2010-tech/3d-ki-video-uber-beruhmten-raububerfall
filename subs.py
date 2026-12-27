@@ -61,8 +61,8 @@ for ci,c in enumerate(C):
         out+="Dialogue: 0,%s,%s,C,,0,0,0,,%s%s\n"%(ts(w[0]),ts(e),pop,txt)
 # questions for the viewer at the top of the picture: extra.json = [[start, end, text], ...]
 if os.path.exists('extra.json'):
-    for a,b,x in json.load(open('extra.json')):
-        out+="Dialogue: 1,%s,%s,C,,0,0,0,,{\\pos(540,330)\\fs84\\bord10\\c&H00D7FF&\\fscx60\\fscy60\\t(0,140,\\fscx108\\fscy108)\\t(140,220,\\fscx100\\fscy100)\\fad(0,120)}%s\n"%(ts(a),ts(b),x)
+    for a,b,x,*k in json.load(open('extra.json')):
+        out+="Dialogue: 1,%s,%s,C,,0,0,0,,{\\pos(540,330)\\fs84\\bord10\\c%s\\fscx60\\fscy60\\t(0,140,\\fscx108\\fscy108)\\t(140,220,\\fscx100\\fscy100)\\fad(0,120)}%s\n"%(ts(a),ts(b),{"G":"&H6BF04A&","R":"&H4A4AFF&"}.get(k[0] if k else "","&H00D7FF&"),x)
 open('subs.ass','w').write(out)
 bad=[(p[2],q[2]) for p,q in zip(W,W[1:]) if q[0]<p[1]-1e-6 or p[1]-p[0]<.05];print('overlaps/too short:',bad)
 print(len(W));print([(round(w[0],1),w[2]) for w in W if w[2] in('sandwich.','vault,','hairspray!','Gold.','Cash.','DNA','silent.')])

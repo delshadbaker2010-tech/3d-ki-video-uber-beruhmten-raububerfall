@@ -16,9 +16,8 @@ for m in M:
     if K:
         L=[len(p)+2 for p in ph];tot=sum(L);xs=[s0+(s1-s0)*c/tot for c in np.cumsum(L)[:-1]]
         g=[q for q in gaps if q[0]>=4]
-        assert len(g)>=K,(m['text'],gaps)
         from itertools import combinations
-        g=sorted(sorted(g,reverse=True)[:12],key=lambda q:q[1])
+        g=sorted(sorted(g,reverse=True)[:12]+[(0,int(x),int(x)) for x in xs],key=lambda q:q[1])  # fallback: no pause
         def score(cs):
             sp=np.diff([s0]+[v for q in cs for v in (q[1],q[2])]+[s1])[::2]
             return sum(min(q[0],25)-.25*abs((q[1]+q[2])/2-x) for q,x in zip(cs,xs))-sum(20*max(0,4.5*len(p)-d) for p,d in zip(ph,sp))

@@ -24,7 +24,9 @@ dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crime
 9. [rendering] The Emu War, 1932: an army loses to birds (episodes/emu_war), funny (replaces Gardner)
 10. [ ] Fortaleza tunnel, 2005, funny
 11. [ ] Hatton Garden, 2015, funny
-Later ideas (check facts first): Cuban Missile Crisis submarine 1962, Nuremberg trials, fall of the Berlin Wall press conference 1989,
+12. [rendering] A misread note opens the Berlin Wall, 1989 (episodes/wall), funny
+13. [ ] The submarine officer who said no, Cuban Missile Crisis 1962 (episodes/sub), tense
+Later ideas (check facts first): Nuremberg trials,
 Chernobyl 1986
 Dictator rule: never cool, never a hero, no aura points, no party symbols; name the victims' side and the crimes plainly.
 Removed by the owner: Gardner Museum

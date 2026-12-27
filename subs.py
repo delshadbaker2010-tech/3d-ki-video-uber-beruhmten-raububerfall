@@ -12,13 +12,20 @@ for m in M:
             gaps.append((j-i,i,j));i=j
         else:i+=1
     # expected boundary positions, choose best gaps near them
-    L=[len(p)+2 for p in ph];tot=sum(L);cuts=[];c=0;prev=s0
-    for k in range(len(ph)-1):
-        c+=L[k];x=s0+(s1-s0)*c/tot
-        cand=[g for g in gaps if g[1]>prev and g[0]>=6 and abs((g[1]+g[2])/2-x)<70]
-        g=max(cand,key=lambda g:g[0]-.25*abs((g[1]+g[2])/2-x)) if cand else (0,int(x),int(x));cuts.append(g);prev=g[2]
+    K=len(ph)-1;cuts=[]
+    if K:
+        L=[len(p)+2 for p in ph];tot=sum(L);xs=[s0+(s1-s0)*c/tot for c in np.cumsum(L)[:-1]]
+        g=[q for q in gaps if q[0]>=4]
+        assert len(g)>=K,(m['text'],gaps)
+        from itertools import combinations
+        g=sorted(sorted(g,reverse=True)[:12],key=lambda q:q[1])
+        def score(cs):
+            sp=np.diff([s0]+[v for q in cs for v in (q[1],q[2])]+[s1])[::2]
+            return sum(min(q[0],25)-.25*abs((q[1]+q[2])/2-x) for q,x in zip(cs,xs))-sum(20*max(0,4.5*len(p)-d) for p,d in zip(ph,sp))
+        cuts=max(combinations(g,K),key=score)
     st=[s0]+[g[2] for g in cuts];en=[g[1] for g in cuts]+[s1]
     for p,s,f in zip(ph,st,en):
+        print('%6.2f %5.2f %s'%(m['start']+s*.01,(f-s)*.01,p))
         w=p.split();l=[len(x)+1.5 for x in w];T=sum(l);q=s
         for i,(x,y) in enumerate(zip(w,l)):
             d=(f-s)*y/T;W.append([m['start']+q*.01,m['start']+(q+d)*.01,x,i==len(w)-1]);q+=d
@@ -49,4 +56,5 @@ for ci,c in enumerate(C):
         pop=r"{\pos(540,1430)"+(r"\fscx80\fscy80\t(0,80,\fscx100\fscy100)" if i==0 else "")+"}"
         out+="Dialogue: 0,%s,%s,C,,0,0,0,,%s%s\n"%(ts(w[0]),ts(e),pop,txt)
 open('subs.ass','w').write(out)
+bad=[(p[2],q[2]) for p,q in zip(W,W[1:]) if q[0]<p[1]-1e-6 or p[1]-p[0]<.05];print('overlaps/too short:',bad)
 print(len(W));print([(round(w[0],1),w[2]) for w in W if w[2] in('sandwich.','vault,','hairspray!','Gold.','Cash.','DNA','silent.')])

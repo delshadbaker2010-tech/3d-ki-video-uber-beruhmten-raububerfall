@@ -3,7 +3,8 @@ import lib,shots,bpy
 FPS=24;M=json.load(open(ROOT+'/meta.json'));T=[];n=len(M);last=M[-1]['end']+1.3
 for i,L in enumerate(shots.PLAN):
     a=M[i]['start'];b=M[i+1]['start'] if i<n-1 else last
-    for s,w in L: T.append([s,a,a+(b-a)*w]); a+=(b-a)*w
+    t0=a
+    for s,w in L: T.append([s,a,a+(b-t0)*w]); a+=(b-t0)*w
 F=[(s,round(a*FPS),round(b*FPS)) for s,a,b in T]
 if __name__=='__main__':
     mode=sys.argv[1];sel=sys.argv[2:]

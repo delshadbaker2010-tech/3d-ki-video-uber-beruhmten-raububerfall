@@ -1,4 +1,4 @@
-import bpy,math,random
+import bpy,math,random,os
 from math import sin,cos,pi,radians as rad
 from mathutils import Vector
 S=None
@@ -15,6 +15,18 @@ def reset():
     try: S.view_settings.look='AgX - Punchy'
     except Exception as e: print(e)
     S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=95
+    if os.environ.get('GPU'): use_gpu()
+def use_gpu():
+    """GPU=1 in the environment: render on an NVIDIA card (OptiX, else CUDA), fall back to the CPU"""
+    p=bpy.context.preferences.addons['cycles'].preferences
+    for k in('OPTIX','CUDA'):
+        try: p.compute_device_type=k; p.get_devices()
+        except Exception: continue
+        d=[x for x in p.devices if x.type==k]
+        if d:
+            for x in p.devices: x.use=x.type==k
+            S.cycles.device='GPU'; S.cycles.denoising_use_gpu=True; return k
+    print('no usable GPU, using the CPU')
 def world(c1,s=1.,c2=None):
     w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; t=w.node_tree; t.nodes.clear()
     b=t.nodes.new('ShaderNodeBackground'); o=t.nodes.new('ShaderNodeOutputWorld'); t.links.new(b.outputs[0],o.inputs[0])

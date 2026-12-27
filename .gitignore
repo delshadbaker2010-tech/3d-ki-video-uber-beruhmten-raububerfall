@@ -14,3 +14,5 @@ episodes/*/frames/
 episodes/*/prev/
 episodes/*/models
 *.tmp.jpg
+.venv/
+episodes/*/frames

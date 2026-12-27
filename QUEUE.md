@@ -21,7 +21,7 @@ dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crime
 6. [rendering] What if Hitler had been caught alive? Trial at Nuremberg, he is never shown (episodes/dock), serious
 7. [ ] What if Nazi Germany had won the war? What the real plans say, why it was unlikely (episodes/whatif_won), serious
 8. [ ] What if a dictator like Stalin were still alive today? (episodes/whatif_today), serious
-9. [ ] The Emu War, 1932: an army loses to birds (episodes/emu_war), funny (replaces Gardner)
+9. [rendering] The Emu War, 1932: an army loses to birds (episodes/emu_war), funny (replaces Gardner)
 10. [ ] Fortaleza tunnel, 2005, funny
 11. [ ] Hatton Garden, 2015, funny
 Later ideas (check facts first): Cuban Missile Crisis submarine 1962, Nuremberg trials, fall of the Berlin Wall press conference 1989,

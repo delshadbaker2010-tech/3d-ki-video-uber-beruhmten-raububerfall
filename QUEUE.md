@@ -9,9 +9,17 @@ black-and-white freeze, rewind (fx.json), pop-up texts (extra.json with colour G
 Search current memes before writing. No borrowed clips or songs: all sounds are synthesised, so no copyright strikes.
 Workflow: script.json -> voice.py am_puck -> align.py -> scenes.py -> prev.sh -> build.sh -> audio.py -> finish.sh -> check -> send -> push.
 
-1. [rendering] D. B. Cooper, 1971: the hijacker who jumped and vanished (episodes/db_cooper)
-2. [ ] Isabella Stewart Gardner Museum, 1990: two fake policemen, 13 works, empty frames (episodes/gardner)
-3. [ ] Banco Central Fortaleza, 2005: the tunnel under the bank (episodes/fortaleza)
-4. [ ] Hatton Garden, 2015: the pensioners and the vault (episodes/hatton)
+Topic mix (owner's wish, 27 Dec): not only heists. Also accidents with atomic bombs, "what if" scenarios, how wars began and ended,
+dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crimes and real victims get a serious tone, no gags, no gore.
+"What if" videos: say clearly that it is a scenario, use published models and name the assumptions; no instructions for building anything.
+
+1. [rendering] D. B. Cooper, 1971 (episodes/db_cooper), funny
+2. [ ] The US accidentally dropped two atomic bombs on itself: Goldsboro, 1961 (episodes/goldsboro), tense + dark humour
+3. [ ] What if an atomic bomb hit Berlin today? Rings, minutes, fallout, what helps (episodes/berlin), serious
+4. [ ] The man who prevented a nuclear war: Stanislav Petrov, 1983 (episodes/petrov), tense + light humour
+5. [ ] How World War I started: a wrong turn in Sarajevo, 1914 (episodes/sarajevo), and how it ended
+6. [ ] What if Hitler had survived 1945? What historians say, trial at Nuremberg (episodes/whatif_dictator), serious
+7. [ ] Isabella Stewart Gardner Museum, 1990 (episodes/gardner), funny
+8. [ ] Fortaleza tunnel, 2005 / Hatton Garden, 2015, funny
 
 Done: Antwerp, Mona Lisa, Alcatraz

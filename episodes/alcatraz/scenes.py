@@ -162,12 +162,12 @@ def a_fall():
         h.location=(-.56,.10-.35*ease((t-.7)*2),1.36);camh((mix(1.05,1.0,p),mix(1.95,1.72,p),mix(.62,.26,ease(p))),mix((-.55,.45,.95),(.42,.56,.32),ease((t-.2)*2.6)),23,t,.01+.04*math.exp(-abs(f-T)*9)*(f>T))
     return u
 def a_gone():
-    W_((.03,.04,.07),.5);e,v,b=cell(0,bars=False);blanket(e);v.location=(HX-.62,2.30,.36);v.rotation_euler=(-.25,.9,.15);d=Dummy(0);d.e.location=(.15,.75,.34);d.e.rotation_euler=(-.35,.45,.5);d.nose.hide_render=True;box((HX,3.3,.6),(2,.1,2),mat('dkk',(.012,.02,.035),1));vl=light((HX,3.0,.9),(HX,2.0,.2),30,.1,MOON);light((-.9,.2,2.6),(.2,1.3,.4),75,.12,WARM);light((.9,.3,2.4),(.4,2.4,.5),40,.2,WARM)
-    def u(p,t): q=ease((t-.55)/1.2);camh(mix((-.15,-.55,.70),(HX-.05,1.35,.50),q),mix((.15,.8,.36),(HX,2.55,.45),ease((t-.35)/.8)),mix(30,26,q),t,.008,2.5,focus=mix((.15,.5,.36),(HX,2.45,.45),ease((t-.4)/.6)))
+    W_((.03,.04,.07),.5);e,v,b=cell(0,bars=False);blanket(e);v.location=(HX-.62,2.30,.36);v.rotation_euler=(-.25,.9,.15);d=Dummy(0);d.e.location=(.08,1.25,.34);d.e.rotation_euler=(-.35,-.35,.55);d.nose.hide_render=True;box((HX,3.3,.6),(2,.1,2),mat('dkk',(.012,.02,.035),1));vl=light((HX,3.0,.9),(HX,2.0,.2),30,.1,MOON);light((-.9,.2,2.6),(.2,1.3,.4),75,.12,WARM);light((.9,.3,2.4),(.4,2.4,.5),40,.2,WARM)
+    def u(p,t): q=ease((t-.55)/1.2);camh(mix((.80,-.35,.75),(HX+.08,1.35,.52),q),mix((.12,1.2,.38),(HX,2.55,.45),ease((t-.35)/.8)),mix(30,26,q),t,.008,2.5,focus=mix((.1,.95,.36),(HX,2.45,.45),ease((t-.4)/.6)))
     return u
 def a_fake():
     W_((.03,.04,.07),.5);e,v,b=cell(0,bars=False);blanket(e);floor((.09,.09,.085),.15);g=person('guard',(.30,-.55,0),0+pi,'open');g.root.rotation_euler.z=0;g.root.location=(.35,2.0,0);g.root.scale=(.95,)*3;light((-.6,.2,2.4),(.3,1.8,1.5),95,.15,WARM);light((1.0,.9,2.6),(.3,1.9,1.5),60,.2,MOON);d=Dummy(0);d.e.scale=(.95,)*3;d.nose.hide_render=True
-    def u(p,t): a=ease(t/.35);g.wide(1.14);g.mouth('open');g.pose(la=(1.75,-.22),ra=(1.75,-.22),le=.75,re=.75,browz=.05,brow=.3,look=(0,-.6),head=(.16,0,0));g.live(t);d.e.location=(.35,1.40,1.02+.02*sin(t*30)*(1-p));d.e.rotation_euler=(-.10,.05*sin(t*26),.12);camh(mix((.35,-.35,1.2),(.35,.10,1.36),ease(p)),(.35,1.8,1.32),32,t,.012+.01*(1-p))
+    def u(p,t): a=ease(t/.35);g.wide(1.24);g.mouth('open');g.pose(la=(1.75,-.22),ra=(1.75,-.22),le=.75,re=.75,browz=.05,brow=.3,look=(0,-.6),head=(.16,0,0));g.live(t);d.e.location=(.35,1.40,.86+.02*sin(t*30)*(1-p));d.e.rotation_euler=(-.10,.05*sin(t*26),.12);camh(mix((.35,-.35,1.2),(.35,.10,1.36),ease(p)),(.35,1.8,1.32),32,t,.012+.01*(1-p))
     return u
 # ================================================================ THE ROCK
 def b_island():

@@ -4,10 +4,10 @@ from scipy.signal import resample_poly
 from pocketsphinx import Decoder,Config
 v,sr=sf.read('voice.wav');M=json.load(open('meta.json'));W=[];bad=[]
 d=Decoder(samprate=16000,loglevel='FATAL',beam=1e-80,wbeam=1e-60,pbeam=1e-80)
-for w,p in (('peruggia','P ER UW JH AH'),("peruggia's",'P ER UW JH AH Z'),('vincenzo','V IH N CH EH N Z OW'),('louvre','L UW V'),('1911','N AY N T IY N IH L EH V AH N'),('1913','N AY N T IY N TH ER T IY N'),('smock','S M AA K'),('reopens','R IY OW P AH N Z')): d.lookup_word(w) or d.add_word(w,p,True)
+for w,p in (('peruggia','P ER UW JH AH'),("peruggia's",'P ER UW JH AH Z'),('vincenzo','V IH N CH EH N Z OW'),('louvre','L UW V'),('1911','N AY N T IY N IH L EH V AH N'),('1913','N AY N T IY N TH ER T IY N'),('smock','S M AA K'),('reopens','R IY OW P AH N Z'),('1962','N AY N T IY N S IH K S T IY T UW'),('1979','N AY N T IY N S EH V AH N T IY N AY N'),('2013','T W EH N T IY TH ER T IY N'),('u_s','Y UW EH S'),('fbi','EH F B IY AY'),('anglin','AE NG G L IH N'),('alcatraz','AE L K AH T R AE Z'),('raincoats','R EY N K OW T S'),('raft','R AE F T'),('manhunt','M AE N HH AH N T'),('reportedly','R IH P AO R T IH D L IY')): d.lookup_word(w) or d.add_word(w,p,True)
 for m in M:
     a=v[max(0,int((m['start']-.05)*sr)):int((m['end']+.08)*sr)];off=max(0,m['start']-.05);x=(np.clip(resample_poly(a,2,3)*.9/np.abs(a).max(),-1,1)*32767).astype(np.int16).tobytes()
-    ws=m['text'].split();k=[re.sub(r"[^a-z0-9']",'',w.lower()) for w in ws]
+    ws=m['text'].split();k=['u_s' if w=='US' else re.sub(r"[^a-z0-9']",'',w.lower()) for w in ws]
     miss=[w for w in k if d.lookup_word(w) is None]
     if miss: print('NOT IN DICT',miss)
     d.set_align_text(' '.join(k));d.start_utt();d.process_raw(x,full_utt=True);d.end_utt()

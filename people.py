@@ -55,6 +55,21 @@ def person(kind,loc=(0,0,0),rz=0,mood='smirk',scale=1,seed=0):
         tube([(-.33,-.13,.52),(-.18,-.265,.70),(0,-.27,.755),(.18,-.265,.70),(.33,-.13,.52)],.012,mat('veil',(.10,.07,.04),.6),H)
         for q in c.brow: q.scale=(.001,)*3
         sph((0,-.11,1.07),(.17,.10,.13),mat('skin'),c.body); tor((0,-.05,1.03),.20,.02,mat('mtrim',(.40,.25,.06),.5),c.body,(.35,0,0)); return c
+    if kind=='con':      # Alcatraz inmates: 0 Morris, 1 John, 2 Clarence, 3 West, +10 = decades older
+        k=seed%10; b=mat('denim',(.085,.16,.31),.8,noise=30); c=Char(loc,rz,'plain',mood,scale,suit=b); H=c.head
+        hc=[(.012,.009,.010),(.12,.045,.015),(.42,.24,.07),(.36,.10,.025)][k] if seed<10 else (.50,.49,.47); h=mat('conh%d'%(k if seed<10 else 9),hc,.42)
+        if seed==11: [sph((.30*d,.06,.38),(.10,.20,.19),h,H) for d in(-1,1)]
+        else: hair(H,h,(1,-1,1,0)[k])
+        if k==0 and seed<10: tube([(.20,-.17,.71),(.05,-.32,.67),(-.12,-.34,.62),(-.24,-.27,.56)],.05,h,H)
+        if k==2: sph((.05,-.22,.72),(.20,.14,.09),h,H,rot=(.3,.2,0))
+        if k==3: [sph((.315*d,-.09,.33),(.045,.07,.13),h,H,seg=16) for d in(-1,1)]
+        if seed>=10: moustache(H,h,1.1)
+        for q in c.brow:
+            for o in q.children: o.data.materials.clear(); o.data.materials.append(h)
+        tor((0,0,1.185),.115,.034,white,c.body)
+        for d in(-1,1): cap((.05*d,-.225,1.02),(.15*d,-.115,1.15),.032,mat('denim2',(.12,.22,.40),.8),c.body)
+        for z in(.95,.80,.66): sph((0,-.243 if z<.9 else -.23,z),.017,white,c.body,seg=12)
+        text(['1441','1476','1485','1335'][k],(.125,-.232,.93),.075,mat('white'),c.body,ext=.003); tor((0,0,.58),.275,.026,mat('belt',(.15,.09,.04),.5),c.body).scale=(1,.84,1); return c
     # crowd
     f=kind=='lady' or(kind=='crowd' and r.random()<.42); cols=[(.18,.06,.05),(.06,.10,.20),(.20,.15,.09),(.07,.14,.10),(.22,.20,.19),(.15,.06,.16),(.03,.03,.04)]
     if f: cols=[(.45,.10,.13),(.10,.25,.38),(.50,.36,.14),(.14,.32,.22),(.42,.22,.36),(.55,.50,.42)]

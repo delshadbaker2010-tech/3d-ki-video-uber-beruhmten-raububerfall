@@ -13,11 +13,11 @@ Topic mix (owner's wish, 27 Dec): not only heists. Also accidents with atomic bo
 dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crimes and real victims get a serious tone, no gags, no gore.
 "What if" videos: say clearly that it is a scenario, use published models and name the assumptions; no instructions for building anything.
 
-1. [rendering] D. B. Cooper, 1971 (episodes/db_cooper), funny
+1. [x] D. B. Cooper, 1971 (episodes/db_cooper), funny
 2. [rendering] The US accidentally dropped two atomic bombs on itself: Goldsboro, 1961 (episodes/goldsboro), tense + dark humour
 3. [rendering] What if an atomic bomb hit Berlin today? Rings, minutes, fallout, what helps (episodes/berlin), serious
-4. [ ] The man who prevented a nuclear war: Stanislav Petrov, 1983 (episodes/petrov), tense + light humour
-5. [ ] How World War I started: a wrong turn in Sarajevo, 1914 (episodes/sarajevo), and how it ended
+4. [rendering] The man who prevented a nuclear war: Stanislav Petrov, 1983 (episodes/petrov), tense + light humour
+5. [rendering] How World War I started: a wrong turn in Sarajevo, 1914 (episodes/sarajevo), and how it ended
 6. [ ] What if Hitler had survived 1945? Capture, trial at Nuremberg (episodes/whatif_survived), serious
 7. [ ] What if Nazi Germany had won the war? What the real plans say, why it was unlikely (episodes/whatif_won), serious
 8. [ ] What if a dictator like Stalin were still alive today? (episodes/whatif_today), serious

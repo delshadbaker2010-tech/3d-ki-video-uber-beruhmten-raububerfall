@@ -113,7 +113,7 @@ def a_earth():
     return u
 def e_map():
     """Berlin outline, true to scale: 2 km and 5 km around parliament"""
-    lab_();K=.064;box((0,0,-.16),(5,5,.06),mat('mapt',(.10,.13,.17),.8),None,bev=.02);geo.region('Berlin',K,13.376,52.5186,mat('bmap',(.62,.60,.54),.8),.10);a=disc(2*K,RG(),.012,.012);b=disc(5*K,mat('or5',(1,.62,.10),.4,emit=2.6),.012,.012);sph((0,0,.02),.022,RG());e=emp((5*K*.80,-5*K*.60,0));cyl((0,0,.055),.004,.11,WE(),e,r2=.022,v=16);sph((0,0,.125),.036,GG(),e);T=text('YOU',(5*K*.80+.02,-5*K*.60,.18),.10,GG(),ext=.004);L=text('5 KM',(0,5*K+.03,.05),.12,WE(),ext=.004);N=text('BERLIN',(0,.50,.05),.13,WE(),ext=.005)
+    lab_();K=.064;box((0,0,-.16),(5,5,.06),mat('mapt',(.10,.13,.17),.8),None,bev=.02);geo.region('Berlin',K,13.376,52.5186,mat('bmap',(.62,.60,.54),.8),.10);a=disc(2*K,RG(),.012,.012);b=disc(5*K,mat('or5',(1,.62,.10),.4,emit=2.6),.012,.012);sph((0,0,.02),.022,RG());e=emp((5*K*.80,-5*K*.60,0));cyl((0,0,.055),.004,.11,WE(),e,r2=.022,v=16);sph((0,0,.125),.036,GG(),e);T=text('YOU',(5*K*.80+.02,-5*K*.60,.18),.10,GG(),ext=.004);L=text('5 KM',(0,5*K+.03,.05),.12,WE(),ext=.004);N=text('BERLIN',(0,.66,.05),.13,WE(),ext=.005)
     for o in(T,L,N): o.rotation_euler=(.75,0,0)
     def u(p,t): [setattr(o,'scale',(ease((t-x)*7) or .001,)*2+(1,)) for o,x in((a,0),(b,.12))];e.scale=(ease((t-.02)*7) or .001,)*3;[setattr(o,'scale',(ease((t-x)*7) or .001,)*3) for o,x in((T,.08),(L,.18))];camh(mix((.30,-1.9,2.2),(.10,-.98,1.30),ease(p)),(.07,.03,0),25,t,.006)
     return u

@@ -5,7 +5,7 @@ S=None
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     import addon_utils; addon_utils.enable('cycles')
-    global S,_m; S=bpy.context.scene; _m={}
+    global S,_m; S=bpy.context.scene; _m={}; _sm.clear()
     S.render.engine='CYCLES'; S.render.resolution_x=720; S.render.resolution_y=1280
     c=S.cycles; c.samples=5; c.use_adaptive_sampling=False; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'
     c.max_bounces=3; c.diffuse_bounces=1; c.glossy_bounces=2; c.transmission_bounces=3; c.transparent_max_bounces=6; c.use_light_tree=False; c.use_fast_gi=True; c.ao_bounces_render=1
@@ -74,10 +74,20 @@ def cyl(loc,r,h,m,p=None,rot=(0,0,0),v=40,r2=None,bev=.0):
     if bev: b=o.modifiers.new('b','BEVEL'); b.width=bev; b.segments=3; b.limit_method='ANGLE'
     for f in o.data.polygons: f.use_smooth=len(f.vertices)==4
     return o
+_sm={}
 def sph(loc,s,m,p=None,rot=(0,0,0),seg=32):
-    if not hasattr(s,'__len__'): s=(s,)*3
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg,ring_count=seg//2,location=loc,rotation=rot); bpy.context.object.scale=s
-    return fin(m,p)
+    """unit sphere mesh is built once per resolution and copied (bpy.ops takes 35 ms per sphere)"""
+    me=None
+    try: me=_sm[seg].copy()
+    except(KeyError,ReferenceError):
+        q=max(4,seg//2);V=[(0,0,1)]+[(sin(pi*a/q)*cos(2*pi*b/seg),sin(pi*a/q)*sin(2*pi*b/seg),cos(pi*a/q)) for a in range(1,q) for b in range(seg)]+[(0,0,-1)];n=len(V)-1
+        F=[(0,1+b,1+(b+1)%seg) for b in range(seg)]+[(1+a*seg+b,1+(a+1)*seg+b,1+(a+1)*seg+(b+1)%seg,1+a*seg+(b+1)%seg) for a in range(q-2) for b in range(seg)]+[(n,1+(q-2)*seg+(b+1)%seg,1+(q-2)*seg+b) for b in range(seg)]
+        o=bpy.data.meshes.new('sph%d'%seg);o.from_pydata(V,[],F);o.use_fake_user=True
+        for f in o.polygons: f.use_smooth=True
+        _sm[seg]=o;me=o.copy()
+    me.use_fake_user=False
+    if m: me.materials.append(m)
+    o=bpy.data.objects.new('sph',me);S.collection.objects.link(o);o.location=loc;o.rotation_euler=rot;o.scale=(s,)*3 if not hasattr(s,'__len__') else s;o.parent=p;return o
 def tor(loc,R,r,m,p=None,rot=(0,0,0)):
     bpy.ops.mesh.primitive_torus_add(major_radius=R,minor_radius=r,location=loc,rotation=rot,major_segments=48,minor_segments=12); return fin(m,p)
 def tube(pts,r,m,p=None):

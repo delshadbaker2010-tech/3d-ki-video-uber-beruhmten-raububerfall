@@ -18,8 +18,14 @@ dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crime
 3. [ ] What if an atomic bomb hit Berlin today? Rings, minutes, fallout, what helps (episodes/berlin), serious
 4. [ ] The man who prevented a nuclear war: Stanislav Petrov, 1983 (episodes/petrov), tense + light humour
 5. [ ] How World War I started: a wrong turn in Sarajevo, 1914 (episodes/sarajevo), and how it ended
-6. [ ] What if Hitler had survived 1945? What historians say, trial at Nuremberg (episodes/whatif_dictator), serious
-7. [ ] Isabella Stewart Gardner Museum, 1990 (episodes/gardner), funny
-8. [ ] Fortaleza tunnel, 2005 / Hatton Garden, 2015, funny
+6. [ ] What if Hitler had survived 1945? Capture, trial at Nuremberg (episodes/whatif_survived), serious
+7. [ ] What if Nazi Germany had won the war? What the real plans say, why it was unlikely (episodes/whatif_won), serious
+8. [ ] What if a dictator like Stalin were still alive today? (episodes/whatif_today), serious
+9. [ ] Fortaleza tunnel, 2005, funny
+10. [ ] Hatton Garden, 2015, funny
+Later ideas (check facts first): Cuban Missile Crisis submarine 1962, Nuremberg trials, fall of the Berlin Wall press conference 1989,
+Emu War 1932, Chernobyl 1986
+Dictator rule: never cool, never a hero, no aura points, no party symbols; name the victims' side and the crimes plainly.
+Removed by the owner: Gardner Museum
 
 Done: Antwerp, Mona Lisa, Alcatraz

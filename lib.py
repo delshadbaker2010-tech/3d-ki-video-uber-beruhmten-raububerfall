@@ -8,7 +8,7 @@ def reset():
     global S,_m; S=bpy.context.scene; _m={}
     S.render.engine='CYCLES'; S.render.resolution_x=720; S.render.resolution_y=1280
     c=S.cycles; c.samples=5; c.use_adaptive_sampling=False; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='FAST'
-    c.max_bounces=3; c.diffuse_bounces=1; c.glossy_bounces=2; c.transmission_bounces=3; c.use_light_tree=False; c.use_fast_gi=True; c.ao_bounces_render=1
+    c.max_bounces=3; c.diffuse_bounces=1; c.glossy_bounces=2; c.transmission_bounces=3; c.transparent_max_bounces=6; c.use_light_tree=False; c.use_fast_gi=True; c.ao_bounces_render=1
     c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3; c.sample_clamp_direct=8
     S.render.use_persistent_data=True; S.view_settings.view_transform='AgX'
     S.view_settings.exposure=.4
@@ -122,14 +122,46 @@ def cam(loc,tgt,lens=35,dof=None):
         c.sensor_fit='VERTICAL'; c.sensor_height=36
     o=S.camera; o.data.lens=lens; o.location=loc; aim(o,tgt)
     if dof: o.data.dof.use_dof=True; o.data.dof.focus_distance=(Vector(tgt)-Vector(loc)).length; o.data.dof.aperture_fstop=dof
+def camh(loc,tgt,lens=35,t=0,amt=.012,dof=None,roll=0,focus=None):
+    """handheld camera with optional depth of field"""
+    n=lambda k:sin(t*1.7+k)*.6+sin(t*3.1+k*2.3)*.4
+    loc=(loc[0]+amt*n(0),loc[1],loc[2]+amt*n(4)); tgt=(tgt[0]+amt*1.3*n(1),tgt[1],tgt[2]+amt*1.3*n(5)); cam(loc,tgt,lens)
+    S.camera.rotation_euler.rotate_axis('Z',roll+.004*n(2)*(amt>0))
+    d=S.camera.data.dof; d.use_dof=bool(dof)
+    if dof: d.focus_distance=(Vector(focus or tgt)-Vector(loc)).length; d.aperture_fstop=dof
+def dim(w,l):
+    """turn a day-lit set into a low-key one"""
+    for n in S.world.node_tree.nodes:
+        if n.type=='BACKGROUND': n.inputs[1].default_value*=w
+    for o in S.objects:
+        if o.type=='LIGHT': o.data.energy*=l
+def beam(loc,tgt,r2,col=(1,.85,.6),k=.5,r1=.03,p=None):
+    """fake volumetric light cone"""
+    d=Vector(tgt)-Vector(loc); L=d.length
+    m=bpy.data.materials.new('beam'); m.use_nodes=True; n=m.node_tree; n.nodes.clear(); N=n.nodes.new; K=n.links.new
+    out=N('ShaderNodeOutputMaterial'); mx=N('ShaderNodeMixShader'); tr=N('ShaderNodeBsdfTransparent'); em=N('ShaderNodeEmission'); lw=N('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.35
+    em.inputs[0].default_value=(*col,1); em.inputs[1].default_value=1; tc=N('ShaderNodeTexCoord'); sx=N('ShaderNodeSeparateXYZ'); K(tc.outputs['Generated'],sx.inputs[0])
+    a=N('ShaderNodeMath'); a.operation='SUBTRACT'; a.inputs[0].default_value=1; K(lw.outputs['Facing'],a.inputs[1]); a2=N('ShaderNodeMath'); a2.operation='POWER'; a2.inputs[1].default_value=2.2; K(a.outputs[0],a2.inputs[0])
+    z=N('ShaderNodeMath'); z.operation='MULTIPLY'; K(a2.outputs[0],z.inputs[0]); zz=N('ShaderNodeMath'); zz.operation='POWER'; zz.inputs[1].default_value=1.5; K(sx.outputs[2],zz.inputs[0]); K(zz.outputs[0],z.inputs[1])
+    f=N('ShaderNodeMath'); f.operation='MULTIPLY'; f.inputs[1].default_value=k*.5; K(z.outputs[0],f.inputs[0]); K(f.outputs[0],mx.inputs[0]); K(tr.outputs[0],mx.inputs[1]); K(em.outputs[0],mx.inputs[2]); K(mx.outputs[0],out.inputs[0])
+    v=[(r*cos(i*pi/24),r*sin(i*pi/24),zc) for r,zc in((r2,-L),(r1,0)) for i in range(48)]; me=bpy.data.meshes.new('b'); me.from_pydata(v,[],[(i,(i+1)%48,48+(i+1)%48,48+i) for i in range(48)])
+    for q in me.polygons: q.use_smooth=True
+    me.materials.append(m); o=bpy.data.objects.new('beam',me); S.collection.objects.link(o); o.location=loc; aim(o,tgt); o.parent=p; o.visible_shadow=False; o.visible_diffuse=False; o.visible_glossy=False
+    o['k']=f.name; o['base']=k*.5; return o
+def bset(o,x): o.data.materials[0].node_tree.nodes[o['k']].inputs[1].default_value=o['base']*x
 def ease(x): x=max(0,min(1,x)); return x*x*(3-2*x)
 def mix(a,b,x): return tuple(p+(q-p)*x for p,q in zip(a,b)) if hasattr(a,'__len__') else a+(b-a)*x
 
+def key(p,k=1):
+    g=mat('gold',(1,.6,.15),.2,1); e=emp((0,0,0),p); e.scale=(k,)*3
+    tor((0,0,0),.055,.016,g,e,(pi/2,0,0)); cap((0,0,-.06),(0,0,-.23),.014,g,e)
+    for z,w in((-.17,.05),(-.215,.065)): box((w/2,0,z),(w,.02,.024),g,e,bev=.004)
+    return e
 class Char:
     def __init__(s,loc=(0,0,0),rz=0,kind='leo',mood='smirk',scale=1):
         s.k=kind; s.root=emp(loc,None,(0,0,rz)); s.root.scale=(scale,)*3; s.loc=loc; s.ph=random.random()*6
         skin=mat('skin',(.86,.50,.34),.45)
-        dark=kind in('thief','leoheist')
+        dark=kind in('thief','leoheist','king')
         suit={'leo':mat('suit',(.035,.06,.17),.75),'cop':mat('copb',(.02,.07,.28),.6),'jail':mat('jail',(1,.25,.02),.7)}.get(kind) or mat('blackc',(.022,.022,.03),.7)
         shoe=mat('shoe',(.03,.015,.01),.25); white=mat('white',(.9,.9,.9),.5); glove=mat('glove',(.08,.08,.09),.5)
         hand=glove if dark else skin; B=s.body=emp(p=s.root)
@@ -152,26 +184,30 @@ class Char:
         H=s.head=emp((0,0,1.22),B)
         cyl((0,0,.02),.1,.16,skin if not dark else suit,H)
         kn=mat('knit',(.018,.018,.024),.9)
-        masked=kind=='thief'
+        masked=kind in('thief','king')
         sph((0,0,.36),(.35,.32,.37),kn if masked else skin,H,seg=48)
         if not masked: sph((0,-.04,.22),(.265,.26,.2),skin,H)
         if masked: sph((0,-.10,.40),(.30,.255,.14),skin,H)
         else:
             for d in(-1,1): sph((.345*d,.02,.33),(.05,.075,.095),skin,H)
         sph((0,-.35,.29),(.055,.065,.05) if not masked else (.05,.03,.04),skin if not masked else kn,H)
-        s.eye=[];s.brow=[];s.pup=[]
+        s.eye=[];s.brow=[];s.pup=[];s.lids=[];s.mo={};s.lid=0
         for d in(-1,1):
             e=emp((.125*d,-.262,.405),H); s.eye.append(e); sph((0,0,0),(.095,.075,.105),mat('eyew',(.95,.95,.95),.12),e)
             P=emp((0,0,0),e); s.pup.append(P)
-            sph((-.012*d,-.056,0),(.052,.026,.056),mat('iris'+str(masked),(.16,.07,.02) if not masked else (.05,.2,.35),.15),P); sph((-.012*d,-.072,0),(.03,.014,.032),mat('pup',(.004,)*3,.05),P)
+            ld=lathe([(.108*cos(a*pi/20),.108*sin(a*pi/20)) for a in range(0,10)]+[(.004,.108)],skin,e,28,True,.80); ld.data.polygons[0].flip(); s.lids.append(ld)
+            sph((-.012*d,-.056,0),(.055,.026,.059),mat('iris'+str(masked),(.16,.07,.02) if not masked else (.05,.2,.35),.15),P); sph((-.012*d,-.072,0),(.03,.014,.032),mat('pup',(.004,)*3,.05),P)
             sph((-.012*d+.014,-.084,.02),.010,mat('glint',(1,1,1),.2,emit=1.5),P)
             b=emp((.13*d,-.325,.545),H); s.brow.append(b); br=mat('hair',(.018,.01,.007),.5)
             cap((-.065*d,0,-.005),(.06*d,.03,.012),.02,br,b)
         if not masked:
-            y=-.292; mm=mat('mouth',(.25,.04,.03),.5)
-            if mood=='smirk': tube([(-.075,y,.165),(-.02,y-.02,.145),(.05,y-.012,.16),(.105,y+.03,.205)],.013,mm,H)
-            elif mood=='sad': tube([(-.08,y,.13),(-.03,y-.02,.168),(.03,y-.02,.168),(.08,y,.13)],.013,mm,H)
-            else: sph((0,y+.008,.155),(.045,.02,.05),mat('mouthd',(.09,.01,.01),.6),H)
+            y=-.292; mm=mat('mouth',(.25,.04,.03),.5); dk=mat('mouthd',(.09,.01,.01),.6); M=s.mo
+            M['smirk']=[tube([(-.075,y,.165),(-.02,y-.02,.145),(.05,y-.012,.16),(.105,y+.03,.205)],.013,mm,H)]
+            M['sad']=[tube([(-.08,y,.13),(-.03,y-.02,.168),(.03,y-.02,.168),(.08,y,.13)],.013,mm,H)]
+            M['flat']=[tube([(-.075,y,.155),(-.02,y-.02,.153),(.03,y-.02,.153),(.075,y,.155)],.013,mm,H)]
+            M['open']=[sph((0,y+.008,.15),(.05,.022,.065),dk,H)]
+            M['grin']=[tube([(-.12,y+.035,.215),(-.05,y-.02,.145),(.05,y-.02,.145),(.12,y+.035,.215)],.016,mm,H),tube([(-.095,y+.012,.205),(-.045,y-.016,.165),(.045,y-.016,.165),(.095,y+.012,.205)],.022,mat('teeth',(.95,.93,.88),.25),H)]
+            s.mouth(mood or 'smirk')
         if kind in('leo','jail'):
             h=mat('hair',(.018,.01,.007),.5); sph((0,.055,.45),(.36,.315,.32),h,H,seg=40)
             for i in range(5): sph((-.2+.1*i,-.17,.66+.03*sin(i*.8)),(.095,.17,.07),h,H,rot=(.35,0,.25))
@@ -179,17 +215,23 @@ class Char:
             sph((0,.02,.50),(.372,.345,.285),kn,H,seg=40); tor((0,.0,.535),.335,.045,kn,H).scale=(1.03,.97,1)
         if kind=='cop':
             c=mat('copb',(.02,.07,.28),.6); cyl((0,.02,.60),.34,.14,c,H,bev=.03); cyl((0,.02,.70),.42,.09,c,H,r2=.36,bev=.03); sph((0,-.31,.555),(.22,.16,.025),shoe,H); sph((0,-.35,.66),(.05,.025,.06),mat('gold',(1,.6,.15),.2,1),H)
+        if kind in('king','kingjail'): s.key=key(emp((0,-.27,.93),B,(0,0,0)),.8)
         s.pose()
-    def pose(s,la=(0,.12),ra=(0,.12),le=.15,re=.15,head=(0,0,0),lean=0,brow=0,look=(0,0)):
+    def mouth(s,m):
+        for k,v in s.mo.items():
+            for o in v: o.hide_render=k!=m
+    def pose(s,la=(0,.12),ra=(0,.12),le=.15,re=.15,head=(0,0,0),lean=0,brow=0,look=(0,0),lid=0,browz=0):
         """la/ra: (forward swing, out)  le/re: elbow bend. ra = arm at +x"""
         s.arm[0].rotation_euler=(-la[0],la[1],0); s.arm[1].rotation_euler=(-ra[0],-ra[1],0)
         s.elb[0].rotation_euler=(-le,0,0); s.elb[1].rotation_euler=(-re,0,0)
         s.head.rotation_euler=head; s.body.rotation_euler=(lean,0,0)
-        for b,d in zip(s.brow,(-1,1)): b.rotation_euler=(0,brow*d,0)
+        s.lid=lid
+        for b,d in zip(s.brow,(-1,1)): b.rotation_euler=(0,brow*d,0); b.location.z=.545+browz
         for q in s.pup: q.location=(look[0]*.03,0,look[1]*.03)
     def idle(s,t):
-        s.body.location.z=.012*sin(t*3+s.ph); b=(t+s.ph)%2.7; k=.1 if b<.1 else 1
-        for e in s.eye: e.scale=(1,1,k)
+        s.body.location.z=.012*sin(t*3+s.ph); b=(t+s.ph)%2.7; L=1 if b<.11 else s.lid
+        for e in s.eye: e.scale=(1,1,1)
+        for l in s.lids: l.rotation_euler.x=-1.15+L*1.75
     def walk(s,t,f=1.6,amp=.55,**k):
         a=sin(t*2*pi*f+s.ph); s.leg[0].rotation_euler.x=a*amp; s.leg[1].rotation_euler.x=-a*amp
         q=dict(la=(-a*amp,.15),ra=(a*amp,.15),le=.6,re=.6); q.update(k); s.pose(**q); s.root.location.z=s.loc[2]+.04*abs(cos(t*2*pi*f+s.ph)); s.idle(t)

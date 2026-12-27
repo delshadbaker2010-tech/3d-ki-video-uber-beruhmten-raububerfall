@@ -1,102 +1,137 @@
 [
  {
-  "start": 0,
-  "end": 3.1822916666666665,
-  "text": "This gang stole a hundred million dollars in diamonds."
+  "start": 0.15,
+  "end": 3.058375,
+  "text": "This sandwich solved a hundred million dollar crime."
  },
  {
-  "start": 3.3422916666666667,
-  "end": 5.4759166666666665,
-  "text": "And they got caught, because of a sandwich."
+  "start": 3.178375,
+  "end": 5.472166666666666,
+  "text": "But most of the diamonds? Still missing."
  },
  {
-  "start": 5.635916666666667,
-  "end": 8.909333333333333,
+  "start": 5.722166666666666,
+  "end": 8.826333333333332,
   "text": "Antwerp, Belgium. The diamond capital of the world."
  },
  {
-  "start": 9.069333333333333,
-  "end": 15.41875,
-  "text": "Leonardo Notarbartolo rents an office in the Diamond Center, and pretends to be a gem dealer."
+  "start": 8.946333333333333,
+  "end": 13.070708333333332,
+  "text": "This is Leonardo Notarbartolo. Everyone thinks he's a gem dealer."
  },
  {
-  "start": 15.57875,
-  "end": 17.912208333333332,
-  "text": "For more than two years, he studies everything."
+  "start": 13.270708333333333,
+  "end": 14.996708333333334,
+  "text": "But Leonardo, is a thief."
  },
  {
-  "start": 18.072208333333332,
-  "end": 22.782541666666667,
+  "start": 15.246708333333334,
+  "end": 21.747333333333334,
+  "text": "He rents an office inside the Diamond Center. And for more than two years, he watches. He learns. He waits."
+ },
+ {
+  "start": 21.897333333333336,
+  "end": 26.336250000000003,
   "text": "His target? A vault, two floors underground, behind a three ton steel door."
  },
  {
-  "start": 22.942541666666664,
-  "end": 28.20133333333333,
+  "start": 26.456250000000004,
+  "end": 31.209166666666672,
   "text": "Ten layers of security. Heat sensors. Motion detectors. A magnetic alarm."
  },
  {
-  "start": 28.36133333333333,
-  "end": 32.37404166666666,
-  "text": "So the crew reportedly builds a full size replica, and practices."
+  "start": 31.329166666666673,
+  "end": 32.978416666666675,
+  "text": "One mistake, and it's over."
  },
  {
-  "start": 32.53404166666667,
-  "end": 40.26795833333333,
-  "text": "Then, the genius trick. Leonardo walks in like a normal customer, and reportedly blinds the heat sensor, with hairspray!"
+  "start": 33.17841666666667,
+  "end": 37.03695833333334,
+  "text": "So the crew reportedly builds a full size replica, and rehearses."
  },
  {
-  "start": 40.427958333333336,
-  "end": 44.605000000000004,
-  "text": "February, 2003. In the middle of the night, the crew sneaks in."
+  "start": 37.18695833333334,
+  "end": 39.72679166666667,
+  "text": "But one problem remains. The heat sensor."
  },
  {
-  "start": 44.765,
-  "end": 51.071583333333336,
-  "text": "A custom metal plate holds the magnets together. The door swings open, and the alarm stays silent."
+  "start": 39.926791666666674,
+  "end": 44.79466666666667,
+  "text": "So Leonardo walks in like a normal customer, and reportedly blinds it, with hairspray!"
  },
  {
-  "start": 51.23158333333333,
-  "end": 55.566833333333335,
-  "text": "Inside, they work in the dark, and crack open more than a hundred boxes."
+  "start": 44.914666666666676,
+  "end": 45.95304166666668,
+  "text": "But will it hold?"
  },
  {
-  "start": 55.72683333333333,
-  "end": 57.175666666666665,
+  "start": 46.253041666666675,
+  "end": 50.31691666666668,
+  "text": "February, 2003. In the middle of the night, they make their move."
+ },
+ {
+  "start": 50.436916666666676,
+  "end": 54.186291666666676,
+  "text": "A custom metal plate keeps the magnets together. The door opens."
+ },
+ {
+  "start": 54.63629166666668,
+  "end": 56.10720833333335,
+  "text": "Silence. No alarm."
+ },
+ {
+  "start": 56.30720833333334,
+  "end": 59.377708333333345,
+  "text": "In the dark, they crack open more than a hundred boxes."
+ },
+ {
+  "start": 59.49770833333334,
+  "end": 60.946541666666675,
   "text": "Diamonds. Gold. Cash."
  },
  {
-  "start": 57.33566666666667,
-  "end": 59.84279166666667,
+  "start": 61.06654166666667,
+  "end": 63.55770833333334,
   "text": "By sunrise, they're gone. The perfect crime."
  },
  {
-  "start": 60.00279166666667,
-  "end": 63.41008333333333,
-  "text": "Except, on the way home, they dump their trash near the highway."
+  "start": 63.80770833333334,
+  "end": 64.625375,
+  "text": "Almost."
  },
  {
-  "start": 63.570083333333336,
-  "end": 66.92075,
-  "text": "And inside that bag? A half eaten salami sandwich."
+  "start": 64.925375,
+  "end": 69.374375,
+  "text": "On the way home, they make one stupid mistake. They dump their trash near the highway."
  },
  {
-  "start": 67.08075000000001,
-  "end": 70.45129166666668,
-  "text": "Police test it. The DNA leads straight to Leonardo."
+  "start": 69.524375,
+  "end": 73.75666666666667,
+  "text": "Police open the bag. And inside? A half eaten salami sandwich."
  },
  {
-  "start": 70.61129166666667,
-  "end": 71.89087500000001,
+  "start": 73.93666666666667,
+  "end": 76.21404166666667,
+  "text": "The DNA leads straight to Leonardo."
+ },
+ {
+  "start": 76.36404166666667,
+  "end": 77.658875,
   "text": "Ten years in prison."
  },
  {
-  "start": 72.050875,
-  "end": 76.06420833333334,
-  "text": "But here's the crazy part. Most of the diamonds were never found."
+  "start": 77.908875,
+  "end": 80.27333333333333,
+  "text": "But one man was never identified."
  },
  {
-  "start": 76.22420833333334,
-  "end": 77.67450000000001,
-  "text": "So, where do you think they are?"
+  "start": 80.45333333333333,
+  "end": 82.286625,
+  "text": "They call him, the King of Keys."
+ },
+ {
+  "start": 82.486625,
+  "end": 84.91170833333334,
+  "text": "And maybe, he's watching this right now."
  }
 ]

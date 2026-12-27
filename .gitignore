@@ -1,7 +1,8 @@
 # generated
 /frames
+/post
 /prev
-/models
+/models*
 *.wav
 *.mp4
 *.log

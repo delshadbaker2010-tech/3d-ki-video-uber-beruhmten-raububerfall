@@ -34,6 +34,8 @@ C=[];cur=[]
 for w in W:
     cur.append(w)
     if w[3] or len(cur)==3 or sum(len(x[2])+1 for x in cur)>=15: C.append(cur);cur=[]
+from PIL import ImageFont
+_f=ImageFont.truetype('/usr/share/fonts/opentype/inter/Inter-Black.otf',96); wid=lambda s:_f.getlength(s)*.83+30   # libass draws this font smaller than its nominal size
 ts=lambda t:'%d:%02d:%05.2f'%(t//3600,t%3600//60,t%60)
 out="""[Script Info]
 PlayResX: 1080
@@ -56,8 +58,11 @@ for ci,c in enumerate(C):
         e=c[i+1][0] if i+1<len(c) else min(nxt,w[1]+.35)
         parts=[((r"{\c&H3A3AFF&\fscx114\fscy114}%s{\r}" if cl(x[2]) in HOT else r"{\c&H00D7FF&\fscx108\fscy108}%s{\r}") if j==i else "%s")%cl(x[2]) for j,x in enumerate(c)]
         # one line if short, else break
-        n=sum(len(x[2])+1 for x in c); txt=(' '.join(parts) if n<=17 else ' '.join(parts[:-1])+r'\N'+parts[-1])
-        pop=r"{\pos(540,1390)"+(r"\fscx80\fscy80\t(0,80,\fscx100\fscy100)" if i==0 else "")+"}"
+        # stay clear of the buttons on the right (TikTok/Shorts): no line wider than 780 px
+        words=[cl(x[2]) for x in c]; one=len(c)==1 or wid(' '.join(words))<=780
+        txt=' '.join(parts) if one else ' '.join(parts[:-1])+r'\N'+parts[-1]
+        big=max(wid(' '.join(words)) if one else max(wid(' '.join(words[:-1])),wid(words[-1])),1); fs=r'\fs%d'%int(96*min(1,780/big))
+        pop=r"{\pos(540,1390)"+fs+(r"\fscx80\fscy80\t(0,80,\fscx100\fscy100)" if i==0 else "")+"}"
         out+="Dialogue: 0,%s,%s,C,,0,0,0,,%s%s\n"%(ts(w[0]),ts(e),pop,txt)
 # questions for the viewer at the top of the picture: extra.json = [[start, end, text], ...]
 if os.path.exists('extra.json'):

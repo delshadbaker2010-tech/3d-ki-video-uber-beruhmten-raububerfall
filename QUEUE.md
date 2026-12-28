@@ -44,3 +44,12 @@ Done: Antwerp, Mona Lisa, Alcatraz
 - TikTok average watch time: 10.0 / 11.9 / 14.3 / 19.4 s (same order); only 4-6 % watch to the end.
 - Rules for new videos: youth slang from start to end (except serious parts), one cool main character, wildest moment in the first 3 s, something new about every 10 s, length 1:00-1:05.
 - Subtitles must stay clear of the right-hand buttons of TikTok/Shorts (long words were covered): narrower lines.
+
+## Slang + crime list (owner's wish, 28 Dec 2026: lots of youth slang, stay close to crimes)
+16. [rendering] The one million dollar Lego heist, Mojave 2026 (episodes/lego); suspects never named, "innocent until proven guilty"; own bricks and heads, no logo
+17. [ ] The KitKat heist 2026: 413,793 bars (12 t) gone between Italy and Poland, not found in the latest reports seen (July 2026); company launched a tracker. Fake-police detail unconfirmed: leave out
+18. [ ] The man who sold the Eiffel Tower, twice: Victor Lustig 1925 (Smithsonian, Mental Floss); details partly legend, say so
+19. [ ] The lemon juice bank robber: McArthur Wheeler 1995, thought juice made him invisible to cameras; armed robbery, so no jokes about the staff
+20. [ ] The golden toilet, Blenheim Palace 2019: gone in about five and a half minutes, never recovered; two men jailed 2025
+21. [ ] The maple syrup heist, Quebec 2011-12: about 3,000 t, worth almost 18 million dollars, barrels refilled with water; ringleader 8 years
+22. [ ] China vs. USA ("Who would win?" part 3), scenario

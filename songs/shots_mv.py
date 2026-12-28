@@ -84,12 +84,13 @@ def eiffel(loc,s=1.):
         for b in(-1,1): cap((-f(z),b*f(z),z),(f(q),b*f(q),q),.030,m,r);cap((f(z),b*f(z),z),(-f(q),b*f(q),q),.030,m,r)
     for z in(1.4,3.9,8.8): box((0,0,z),(2*f(z)+.3,2*f(z)+.3,.14),m,r,bev=.02);tor((0,0,z),f(z)*1.1+.1,.03,L,r)
     cyl((0,0,9.6),.05,1.6,m,r,v=10);sph((0,0,10.4),.09,L,r);return r
+def sat(c): return tuple(x**1.9 for x in c)
 def cityslam():
-    city(11);m=mat('n069',A.get('codec',TH['neon']),.3,emit=.55);c_=A['code'];n_=len(c_);W=[word(c,(-.45+(i-(n_-1)/2)*(1.3 if n_<4 else 3.75/n_),.6,.95),2.6 if n_<4 else 8.2/n_,m,ext=.18) for i,c in enumerate(c_)];h=star((1.8,-1.0,0),-.12);s=[]
+    city(11);m=mat('n069',A.get('codec',TH['neon']),.3,emit=.55);c_=A['code'];n_=len(c_);S_=BT if n_<4 else BT*.5;W=[word(c,(-.45+(i-(n_-1)/2)*(1.3 if n_<4 else 3.75/n_),.6,.95),2.6 if n_<4 else 8.2/n_,m,ext=.18) for i,c in enumerate(c_)];h=star((1.8,-1.0,0),-.12);s=[]
     landmark(A['land'])
     def u(k,t,T):
-        for i,o in enumerate(W): x=t-i*BT;o.location.z=1.12+3.6*(1-min(1,max(0,x+.22)/.22))**1.0+.10*math.exp(-max(0,x)*8)*sin(max(0,x)*30)*-1;o.rotation_euler.y=.06*math.exp(-max(0,x)*5)*sin(x*22)*(x>0)
-        h.pose(la=(-.42,-.25,.50-.04*pulse(T)),ra=(.42,-.25,.50-.04*pulse(T)),lh='point',rh='point',brow=.1,lt=2.6,rt=-2.6);h.alive(T,BT);rap(h,T);q=sum(math.exp(-(t-i*BT)*9)*(t>i*BT) for i in range(len(W)))*.03
+        for i,o in enumerate(W): x=t-i*S_;o.location.z=1.12+3.6*(1-min(1,max(0,x+.22)/.22))**1.0+.10*math.exp(-max(0,x)*8)*sin(max(0,x)*30)*-1;o.rotation_euler.y=.06*math.exp(-max(0,x)*5)*sin(x*22)*(x>0)
+        h.pose(la=(-.42,-.25,.50-.04*pulse(T)),ra=(.42,-.25,.50-.04*pulse(T)),lh='point',rh='point',brow=.1,lt=2.6,rt=-2.6);h.alive(T,BT);rap(h,T);q=sum(math.exp(-(t-i*S_)*9)*(t>i*S_) for i in range(len(W)))*.03
         C(((-1.3,-5.4,.65),(.10,0,1.32)),((.9,-4.9,1.35),(.15,0,1.28)),k,42,45,T,None,amt=.012+q)
     return u
 def mic1():
@@ -249,7 +250,7 @@ def globe():
     return u
 def stage(b=0):
     world((.012,.006,.022),1.);box((0,1.6,.35),(9,4.4,.7),mat('stg',(.02,.014,.022),.14),bev=.02);cs=(TH['neon'],TH['neon2'],TH['accent'])*2;BM=[beam((-3+1.2*i,2.6,4.6),(-3+1.2*i,0,.7),.65,c,.45,.04) for i,c in enumerate(cs)];LS=[light((-3+1.2*i,2.4,4.5),(-1+.4*i,.3,1),260,.4,c) for i,c in enumerate(cs)]
-    box((0,3.6,2.7),(7.6,.1,4.0),mat('led0',(.03,.006,.012),.4),bev=0);B_=word(A['stage'],(0,3.48,3.75),min(2.1,8.4/len(A['stage'])),mat('ledw',TH['neon'],.4,emit=3),ext=.02);[cyl((0,2.6,z+.3),.05,8,mat('chrom',(.7,.7,.75),.12,1),None,(0,pi/2,0),14) for z in(4.6,4.9)]
+    box((0,3.6,2.7),(7.6,.1,4.0),mat('led0',(.03,.006,.012),.4),bev=0);B_=word(A['stage'],(0,3.48,3.98),min(2.1,8.4/len(A['stage'])),mat('ledw',TH['neon'],.4,emit=3),ext=.02);[cyl((0,2.6,z+.3),.05,8,mat('chrom',(.7,.7,.75),.12,1),None,(0,pi/2,0),14) for z in(4.6,4.9)]
     h=star((0,.2,.7));mc=emp((0,0,0),h.hand[1]);cyl((0,-.02,-.05),.022,.22,mat('mblk',(.02,.02,.025),.4),mc,(pi/2,0,0));sph((0,.13,-.05),.050,mat('chrom'),mc,seg=20);S2=[mat('sil',(.018,.010,.020),.6)];r=random.Random(9);CR=[]
     for i in range(46):
         y=-.9-.52*(i//11);x=-2.9+.58*(i%11)+r.uniform(-.12,.12)+.25*((i//11)%2)
@@ -268,7 +269,7 @@ def stage(b=0):
     return u
 def stage2(): return stage(1)
 def watch():
-    world(tuple(x*.6 for x in TH['sky']),1.2,tuple(x*.7 for x in TH['sky2']));rig(150,420,60,at=(0,0,1.));a=emp((0,0,1.),None,(0,.32,0));J=mat('jk0',(.012,.012,.016),.36);sk=mat('sk0',SK,.48)
+    world(tuple(x*.6 for x in TH['sky']),1.2,tuple(x*.7 for x in TH['sky2']));rig(150,420,60,at=(0,0,1.));a=emp((0,0,1.),None,(0,.32,0));L_=A['look'];J=mat('jkw',L_.get('jacket',(.012,.012,.016)) if L_.get('body')!='tank' else L_['skin'],.36);sk=mat('skw',L_.get('skin',(.58,.33,.20)),.48)
     for i in range(5): sph((-.95-.42*i,.35,0),(.34,.52,.60),J,a,seg=40)
     cap((-.7,.35,0),(1.1,.35,0),.42,sk,a);sph((1.6,.33,0),(.52,.40,.46),sk,a,seg=40);[cap((1.75,.26,.30-.20*i),(2.6,.0,.27-.18*i),.135,sk,a) for i in range(4)];g=gold();[(tor((x,.35,0),.455,.052,g if i%2 else mat('goldd',(.75,.40,.08),.25,1),a,(0,pi/2,0))) for i,x in enumerate((-.18,-.09,0,.09,.18))];F=emp((0,-.12,0),a);cyl((0,.03,0),.56,.16,g,F,(pi/2,0,0),v=64,bev=.03);cyl((0,-.055,0),.485,.03,mat('dial',(.012,.012,.02),.2),F,(pi/2,0,0),v=64);r=random.Random(1);[dia((.525*cos(q*pi/18),-.075,.525*sin(q*pi/18)),.032,F,(pi/2,0,r.random()*6)) for q in range(36)]
     for i in range(12): b=pi*i/6;box((.41*sin(b),-.078,.41*cos(b)),(.022,.012,.085 if i%3==0 else .045),g,F,bev=.004,rot=(0,b,0))
@@ -331,8 +332,8 @@ def sign():
     """big neon sign on a wet wall"""
     world(tuple(x*.5 for x in TH['sky']),1.);bricks((0,1.4,2),(12,.2,6),c=tuple(.10+x*.35 for x in TH['neon']));box((0,-1,-.05),(12,8,.1),mat('asph',(.018,.016,.024),.10,noise=14),bev=0);L=A.get('sign',(A['stage'],));N_=[];cs=(TH['neon'],TH['neon2'])
     for i,x in enumerate(L):
-        m=mat('nsg%d'%i,cs[i%2],.4,emit=8);z=2.62-.80*i+.0;sz=min(1.0,4.6/len(x));N_.append(m);word(x,(.35,1.18,z),sz,m,ext=.012);o=word(x,(.35,1.26,z),sz,mat('nback',(.015,.01,.02),.5),ext=.03);o.data.offset=.03;light((.35,.5,z),(.35,-1.5,.6),260,1.6,cs[i%2])
-    tube([(-2.6,1.2,3.15),(3.3,1.2,3.15)],.022,mat('nsg0'));tube([(-2.6,1.2,2.55-.8*len(L)+.65),(3.3,1.2,2.55-.8*len(L)+.65)],.022,mat('nsg0'))
+        m=mat('nsg%d'%i,cs[i%2],.4,emit=8);z=2.55-.98*i;sz=min(1.5,5.6/len(x));N_.append(m);word(x,(.35,1.18,z),sz,m,ext=.012);o=word(x,(.35,1.26,z),sz,mat('nback',(.015,.01,.02),.5),ext=.03);o.data.offset=.03;light((.35,.5,z),(.35,-1.5,.6),260,1.6,cs[i%2])
+    tube([(-2.6,1.2,3.35),(3.3,1.2,3.35)],.022,mat('nsg0'));tube([(-2.6,1.2,2.80-.98*len(L)),(3.3,1.2,2.80-.98*len(L))],.022,mat('nsg0'))
     h=star((-1.05,-.2,0),.12);ra=rain();rig(190,260,50)
     def u(k,t,T):
         ra(T)
@@ -366,7 +367,7 @@ def cloud(loc,s=1.,seed=1,n=11,p=None):
     for i in range(n): x=(i/(n-1)-.5)*2;sph((x*1.25,r.uniform(-.25,.25),(1-x*x)*.24+r.uniform(-.05,.06)),r.uniform(.30,.46)*(1.12-.45*abs(x)),m,e,seg=28)
     return e
 def clouds():
-    world(TH['peak'][0],1.4,TH['peak'][1]);sph((2.6,30,7.5),3.6,mat('sun',TH['accent'],.9,emit=2.2),seg=48);K=cloud((0,0,.25),1.15,3);h=star((-.62,-.18,.60));r=random.Random(2);CL=[cloud((r.uniform(-9,9),r.uniform(3,14),r.uniform(-2.2,5)),r.uniform(.7,1.9),i+5,8) for i in range(15)];stars(90,45);B_=word(A['big'],(.62,.05,1.42),min(1.35,2.6/len(A['big'])),mat('bigm',TH['neon'],.25,emit=.7),ext=.14)
+    world(TH['peak'][0],1.15,sat(TH['peak'][1]));sph((2.6,30,7.5),3.6,mat('sun',TH['accent'],.9,emit=2.2),seg=48);K=cloud((0,0,.25),1.15,3);h=star((-.62,-.18,.60));r=random.Random(2);CL=[cloud((r.uniform(-9,9),r.uniform(3,14),r.uniform(-2.2,5)),r.uniform(.7,1.9),i+5,8) for i in range(15)];stars(90,45);B_=word(A['big'],(.62,.05,1.42),min(1.35,2.6/len(A['big'])),mat('bigm',sat(TH['neon']),.25,emit=.55),ext=.14)
     light((5,6,5),(0,0,1),1500,3,TH['accent']);rig(260,360,80);light((0,-3,-1),(0,0,1),150,3,TH['neon2'])
     def u(k,t,T):
         a=.05*sin(T*1.7);K.location.z=.25+a;h.sit(1.35);h.r.location.z=.44+a;B_.location.z=1.42+a+.05*pulse(T);B_.rotation_euler.z=.14*sin(T*1.3);h.pose(la=(-.44,-.20,.25),ra=(.38,-.28,.46+.10*pulse(T)),lh='relax',rh='open',browz=.01);h.alive(T,BT);rap(h,T)
@@ -382,7 +383,7 @@ def dunes():
         for i in range(n): a=j*(n+1)+i;F.append((a,a+1,a+n+2,a+n+1))
     mesh(V,F,m,None,True)
 def desert():
-    world(TH['peak'][0],1.4,TH['peak'][1]);dunes();stars(200,45);moon((-6.5,32,12),1.9,(1,.86,.62),2.);W_=mat('pal',(.62,.42,.24),.7);G=gold();L=mat('pwin',(1,.55,.15),.5,emit=5)
+    world(TH['peak'][0],1.15,sat(TH['peak'][1]));dunes();stars(200,45);moon((-6.5,32,12),1.9,(1,.86,.62),2.);W_=mat('pal',(.62,.42,.24),.7);G=gold();L=mat('pwin',(1,.55,.15),.5,emit=5)
     for x,w,h_ in((3.0,1.5,2.6),(5.2,2.0,3.4),(7.4,1.5,2.6)):
         box((x,13,h_/2-.4),(w,1.4,h_),W_,bev=.03);lathe([(w*.40,0),(w*.55,.35),(w*.50,.8),(w*.22,1.25),(.03,1.7)],G,loc=(x,13,h_-.4));cyl((x,13,h_+1.45),.03,.5,G,v=8)
         for i in range(3): box((x+(i-1)*w*.28,12.28,h_*.55-.4),(w*.14,.05,h_*.32),L,bev=.02)
@@ -415,7 +416,7 @@ def tunnel():
     return u
 def letgo():
     """falling through the clouds and enjoying it"""
-    world(TH['peak'][0],1.4,TH['peak'][1]);h=star();r=random.Random(7);CL=[(cloud((0,0,0),r.uniform(.5,1.3),i,8),r.uniform(-5,5),r.uniform(1.8,9),r.uniform(0,12)) for i in range(18)];stars(80,45);W_=[]
+    world(TH['peak'][0],1.15,sat(TH['peak'][1]));h=star();r=random.Random(7);CL=[(cloud((0,0,0),r.uniform(.5,1.3),i,8),r.uniform(-5,5),r.uniform(1.8,9),r.uniform(0,12)) for i in range(18)];stars(80,45);W_=[]
     for i in range(6 if A.pop('rainbow',1) else 0): W_.append(mesh([(0,0,0)]*82,[(2*j,2*j+1,2*j+3,2*j+2) for j in range(40)],mat('rw%d'%i,RB[i],.5,emit=1.5),None,True))
     rig(260,380,110);light((0,-2,-1.5),(0,0,1),200,2,TH['accent'])
     def u(k,t,T):
@@ -448,7 +449,7 @@ def box_dance():
     [box((-2.4+1.2*i,2.13,1.9),(.03,.02,4.2),G,bev=0) for i in range(5)];[box((0,2.13,.9+1.1*i),(6.2,.02,.03),G,bev=0) for i in range(3)];h=star();light((-1.5,-3,3),(0,0,1.2),260,1.8,(1,.95,.9))
     def u(k,t,T):
         q=int(T/BT/2+1e-6)%5;c=cs[q];d=cs[(q-1)%5];e=ease(((T/BT/2)%1)*5);c=mix(d,c,e)
-        for w,s in((m,1.),(m2,.5)): ecol(w,tuple(.08+x*.85 for x in c))
+        for w,s in((m,1.),(m2,.5)): ecol(w,tuple(.02+.8*x**1.5 for x in c))
         a=sin(pi*T/BT);b=sin(pi*T/BT*.5);h.pose(la=(-.36+.16*a,-.34,.18+.16*b),ra=(.36+.16*a,-.34,.18-.16*b),lh='relax',rh='point' if b>0 else 'relax',side=.13*a,turn=.28*b,brow=.02,browz=.015,head=(.04,-.10*a,-.2*b));h.r.location.x=.16*a;h.alive(T,BT,1.2)
         for i in(0,1): h.leg[i].rotation_euler=(-.18*max(0,a*(-1,1)[i]),.10*a,0);h.knee[i].rotation_euler.x=.35*max(0,a*(-1,1)[i])
         rap(h,T);C(((-.9,-4.0,1.1),(0,0,1.18)),((.7,-3.2,1.35),(0,0,1.26)),k,40,42,T,None)
@@ -481,12 +482,12 @@ def palm(x,y,h_=4.,p=None,seed=1):
         mesh(V,F,g,e)
     return e
 def palms():
-    world(TH['peak'][0],1.5,TH['peak'][1]);sph((0,40,4.6),6.0,mat('sun',(1,.42,.14),.9,emit=2.4),seg=64);sm=mat('sst',TH['peak'][1],.9,emit=1.);[box((0,33.5,.2+.85*i),(14,.1,.10+.10*(5-i)),sm,bev=0) for i in range(6)];box((0,14,-.05),(9,50,.1),mat('asph',(.03,.022,.035),.16,noise=14),bev=0);box((0,14,-.10),(60,50,.1),mat('sand2',(.35,.17,.12),.95),bev=0);m=mat('mark',(.9,.75,.3),.5,emit=.5);L=[box((0,i*3.2,.005),(.12,1.5,.01),m,bev=0) for i in range(10)];P=[palm(d*(5.2+(i%2)*.8),i*3.6,4.+(i%3)*.5,None,i*2+(d>0)) for i in range(8) for d in(-1,1)]
-    c=car_();h=star((0,0,0),0,.72);h.r.parent=c;h.r.location=(.32,.10,.62);light((-4,-5,4),(0,-1,.6),900,2.5,TH['key']);light((0,6,4),(0,0,1),900,3,(1,.35,.25));light((3,-4,1.5),(0,-1,.8),400,1.5,TH['neon2'])
+    world(TH['peak'][0],1.2,sat(TH['peak'][1]));sph((0,40,4.6),6.0,mat('sun',(1,.42,.14),.9,emit=2.4),seg=64);sm=mat('sst',TH['peak'][1],.9,emit=1.);[box((0,33.5,.2+.85*i),(14,.1,.10+.10*(5-i)),sm,bev=0) for i in range(6)];box((0,14,-.05),(9,50,.1),mat('asph',(.03,.022,.035),.16,noise=14),bev=0);box((0,14,-.10),(60,50,.1),mat('sand2',(.35,.17,.12),.95),bev=0);m=mat('mark',(.9,.75,.3),.5,emit=.5);L=[box((0,i*3.2,.005),(.12,1.5,.01),m,bev=0) for i in range(10)];P=[palm(d*(5.2+(i%2)*.8),i*3.6,4.+(i%3)*.5,None,i*2+(d>0)) for i in range(8) for d in(-1,1)]
+    c=car_();h=star((0,0,0),0,.72);h.r.parent=c;h.r.location=(.32,.10,.98);light((-4,-5,4),(0,-1,.6),900,2.5,TH['key']);light((0,6,4),(0,0,1),900,3,(1,.35,.25));light((3,-4,1.5),(0,-1,.8),400,1.5,TH['neon2'])
     def u(k,t,T):
         for i,o in enumerate(L): o.location.y=(i*3.2-5*T)%32-3
         for i,o in enumerate(P): o.location.y=((i//2)*3.6-5*T)%28.8-1
-        a=max(0,sin(2*pi*T/BT/2));b=max(0,-sin(2*pi*T/BT/2));c.rotation_euler=(-.11*a+.06*b,.035*(a-b),.12*sin(T*.6));c.location.z=.12*a+.09*b;h.pose(la=(-.36,-.24,.30),ra=(.42,-.10,.62+.06*pulse(T)),lh='grip',rh='open',brow=.04);h.alive(T,BT,1.2);rap(h,T);C(((2.6,-5.4,.7),(0,-.4,1.05)),((-2.0,-4.9,1.3),(0,-.2,1.05)),k,38,41,T,None)
+        a=max(0,sin(2*pi*T/BT/2));b=max(0,-sin(2*pi*T/BT/2));c.rotation_euler=(-.11*a+.06*b,.035*(a-b),.12*sin(T*.6));c.location.z=.12*a+.09*b;h.pose(la=(-.36,-.24,.30),ra=(.42,-.10,.62+.06*pulse(T)),lh='grip',rh='open',brow=.04);h.alive(T,BT,1.2);rap(h,T);C(((2.6,-5.3,1.5),(0,-.3,1.25)),((-2.0,-4.7,1.9),(0,-.2,1.32)),k,38,41,T,None)
     return u
 def letgo_c(): A['rainbow']=0;return letgo()
 def paris():
@@ -500,6 +501,6 @@ def paris():
     return u
 def desert_d():
     """sunny desert highway: palms without the city, the hero on foot"""
-    world(TH['peak'][0],1.5,TH['peak'][1]);dunes();sph((-5,38,8),4.2,mat('sun',(1,.42,.14),.9,emit=2.4),seg=48);[palm(x,y,h_,None,i) for i,(x,y,h_) in enumerate(((-3.4,4,4.),(3.6,3.5,4.6),(-6,8,4.4),(6.5,9,5),(2.4,8,4.)))];h=star((0,-.6,-1.05));light((-5,4,6),(0,0,0),1500,2,(1,.65,.4));rig(280,360,90,at=(0,-.6,.3));T_=word(A['stage'],(1.5,1.2,.1),1.5,mat('wht',(.88,.84,.80),.35),ext=.12)
+    world(TH['peak'][0],1.2,sat(TH['peak'][1]));dunes();sph((-5,38,8),4.2,mat('sun',(1,.42,.14),.9,emit=2.4),seg=48);[palm(x,y,h_,None,i) for i,(x,y,h_) in enumerate(((-3.4,4,4.),(3.6,3.5,4.6),(-6,8,4.4),(6.5,9,5),(2.4,8,4.)))];h=star((0,-.6,-1.05));light((-5,4,6),(0,0,0),1500,2,(1,.65,.4));rig(280,360,90,at=(0,-.6,.3));T_=word(A['stage'],(1.5,1.2,.1),1.5,mat('wht',(.88,.84,.80),.35),ext=.12)
     def u(k,t,T): h.pose(la=(-.38,-.24,.36+.06*pulse(T)),ra=(.40,-.22,.40+.06*pulse(T)),lh='open',rh='fist',brow=.05);h.alive(T,BT,1.3);rap(h,T);C(((-1.4,-4.2,-.2),(.3,0,.25)),((.8,-3.9,.6),(.35,0,.25)),k,40,42,T,None)
     return u

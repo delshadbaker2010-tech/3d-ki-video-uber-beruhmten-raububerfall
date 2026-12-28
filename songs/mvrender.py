@@ -10,7 +10,7 @@ if __name__=='__main__':
     n=sys.argv[1];full=sys.argv[2]=='full';sel=sys.argv[3:];F=plan(n);d=os.path.join(D,'out',n,'frames' if full else 'prev')+'/';os.makedirs(d,exist_ok=True)
     for s,a,b in F:
         if sel and s not in sel: continue
-        N=b-a;todo=[a+int(N*x) for x in(.12,.5,.88)] if not full else [i for i in range(a,b) if not os.path.exists(d+'%05d.jpg'%i)]
+        N=b-a;todo=[a+int(N*x) for x in((.12,.5,.88) if not os.environ.get('ONE') else (.6,))] if not full else [i for i in range(a,b) if not os.path.exists(d+'%05d.jpg'%i)]
         if not todo: continue
         if full:
             try: os.close(os.open(d+s+'_%d.lock'%a,os.O_CREAT|os.O_EXCL))

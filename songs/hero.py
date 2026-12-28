@@ -41,7 +41,7 @@ class Hero:
             sph((0,0,.24),(.278,.232,.36),J,B)
         else:                    # smooth cotton: hoodie, shirt, tank top
             J=s.J=mat('jk'+k,jacket,.8);lathe([(.20,-.09),(.262,-.06),(.272,.05),(.285,.20),(.298,.34),(.275,.46),(.20,.545),(.12,.58)],J,B,sy=.84)
-        if hood: tor((0,0,.575),.155,.062 if body!='tee' else .030,HO,B,(-.10,0,0)).scale=(1.12,1,1)
+        if hood: tor((0,0,.575),.155,.062 if body not in('tee','tank') else .030,HO if body!='tank' else J,B,(-.10,0,0)).scale=(1.12,1,1)
         if body in('puffer','hoodie'): tor((0,0,-.045),.215,.04,DK if body=='puffer' else J,B).scale=(1.08,.92,1)
         if body=='puffer': cap((0,-.236,.05),(0,-.232,.44),.011,mat('zip',(.7,.7,.75),.25,1),B)
         for d in(-1,1) if body in('puffer','hoodie') else (): cap((.075*d,-.20,.54),(.085*d,-.262,.34),.011,HO,B);sph((.085*d,-.263,.33),(.017,.017,.03),mat('zip'),B,seg=12)

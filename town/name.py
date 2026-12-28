@@ -22,10 +22,10 @@ LINES=[('K',"In this town, nobody may say their own name.",.18,1.),
 ('O',"Yes!",.45,1.),
 ('K',"And then we went to the lake.",.18,.97),
 ('K',"To all the ducks nobody had called for years.",.30,.93),
-('K',"Peter! Anna! Mister Miller!",.60,1.),
+('K',"Peter!",.30,1.),('K',"Anna!",.30,1.),('K',"Mister Miller!",.60,1.),
 ('K',"It took us three weeks. But we found every name.",.35,.95),
 ('O',"And what's your real name, Captain?",.40,.97),
 ('K',"I looked around. And I told her.",.95,.92),
 ('O',"Oh no! What was it again?",.50,1.)]
-MUSIC=[(0,'fun'),(9,'soft'),(12,'sad'),(13,'fun'),(15,'warm'),(18,'soft'),(20,'fun'),(22,'soft'),(24,'fun')]
-FX=[(1,7,.0,'poof',1.),(1,7,.22,'quack',1.),(2,5,.0,'quack',.8),(2,5,.35,'quack',.6),(4,2,.25,'poof',1.),(5,1,.30,'quack',1.),(7,0,-.1,'shimmer',.6),(8,0,.15,'poof',1.),(9,0,-.1,'whoosh',.6),(10,0,-.1,'ding',.6),(12,0,-.1,'fade',.6),(14,2,.0,'pop',.7),(14,5,.0,'pop',.7),(14,8,.0,'pop',.7),(15,0,-.1,'shimmer',.8),(17,0,-.05,'shimmer',1.),(18,0,-.1,'waves',.7),(19,3,.0,'quack',.5),(20,0,.10,'poof',.9),(20,1,.10,'poof',.9),(20,3,.10,'poof',.9),(23,6,.15,'poof',1.1),(23,6,.42,'quack',1.1),(24,6,.25,'quack',1.1)]
+MUSIC=[(0,'fun'),(9,'soft'),(12,'sad'),(13,'fun'),(15,'warm'),(18,'soft'),(20,'fun'),(24,'soft'),(26,'fun')]
+FX=[(1,7,.0,'poof',1.),(1,7,.22,'quack',1.),(2,5,.0,'quack',.8),(2,5,.35,'quack',.6),(4,2,.25,'poof',1.),(5,1,.30,'quack',1.),(7,0,-.1,'shimmer',.6),(8,0,.15,'poof',1.),(9,0,-.1,'whoosh',.6),(10,0,-.1,'ding',.6),(12,0,-.1,'fade',.6),(14,2,.0,'pop',.7),(14,5,.0,'pop',.7),(14,8,.0,'pop',.7),(15,0,-.1,'shimmer',.8),(17,0,-.05,'shimmer',1.),(18,0,-.1,'waves',.7),(19,3,.0,'quack',.5),(20,0,.10,'poof',.9),(21,0,.10,'poof',.9),(22,0,.25,'poof',.9),(25,6,.15,'poof',1.1),(25,6,.42,'quack',1.1),(26,6,.25,'quack',1.1)]

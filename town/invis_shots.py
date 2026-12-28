@@ -37,7 +37,7 @@ def clothes():
     def u(k,t,T): [(p.walk(T+i*.23,1.6,.45),setattr(p.r.location,'x',p.x0.x+d[i]*(k-.5)*1.2)) for i,(p,_) in enumerate(X)];c(k,T)
     return u
 def teach():
-    board('2 + 2');p=folk(1,(0,-.1,0),0,glasses=True);Inv(p);st=box((0,-.12,-.75),(.03,.03,.7),mat('stk',(.70,.45,.2),.7),p.arm[1],0);c=S_(((.1,-3.8,1.4),(0,0,1.3)),((0,-3.4,1.4),(0,0,1.32)),38)
+    board('= 4');p=folk(1,(0,-.1,0),0,glasses=True);Inv(p);st=box((0,-.12,-.75),(.03,.03,.7),mat('stk',(.70,.45,.2),.7),p.arm[1],0);c=S_(((.1,-3.8,1.4),(0,0,1.3)),((0,-3.4,1.4),(0,0,1.32)),38)
     def u(k,t,T): p.pose((.3,.5),(.4,2.2+.15*sin(T*8)),head=(0,.10*sin(T*5),.2*sin(T*3)));c(k,T)
     return u
 def gramps():
@@ -75,7 +75,7 @@ def dishes():
     return u
 def plan():
     from truth_shots import nightroom
-    room((.40,.42,.62),(.24,.17,.15),low=(.28,.30,.48),win='day',key=.9);b=box((0,1.9,1.75),(1.7,.05,1.2),mat('envw',(.80,.68,.46),.9),None,.01);T_=['PLAN','1. FLOUR','2. PAINT'];[setattr(word(q,(0,1.86,2.10-.33*i),.24,mat('ktx',INK),None,ext=.004).data,'offset',.006) for i,q in enumerate(T_)];h=captain((-.2,-.1,0),.2);c=S_(((0,-3.8,1.4),(0,0,1.4)),((0,-3.4,1.4),(0,0,1.4)),38)
+    room((.40,.42,.62),(.24,.17,.15),low=(.28,.30,.48),win=None,key=.9);b=box((0,1.9,2.25),(1.7,.05,1.2),mat('envw',(.80,.68,.46),.9),None,.01);T_=['PLAN','1. FLOUR','2. PAINT'];[setattr(word(q,(0,1.86,2.60-.33*i),.24,mat('ktx',INK),None,ext=.004).data,'offset',.006) for i,q in enumerate(T_)];h=captain((-.2,-.1,0),.2);c=S_(((0,-4.0,1.4),(0,0,1.5)),((0,-3.6,1.4),(0,0,1.5)),38)
     def u(k,t,T): h.pose((.9,-.6),(.9,-.6),head=(.06,.04*sin(T*4),0));say(h,'K',T,'angry' if k<.5 else 'happy');h.look(.4*sin(T*3));c(k,T)
     return u
 def flour():
@@ -106,10 +106,10 @@ def gaveup():
     def u(k,t,T): h.pose((.05,.05),(.05,.05),head=(.18,0,0));say(h,'K',T,'sad');h.look(0,-.8);h.tear(T,.8*(k>.4));m.pose((.4,.1),(.8,.0),head=(.10,0,.1));c(k,T)
     return u
 def hugs(v0,v1): 
-    m,i=mk((.24,-.35,0),-.5,'night',.7);h=captain((-.30,-.48,0),.75);light((-.6,-2.2,1.9),(0,0,1.1),20,.4,(1,.75,.45));return m,i,h
+    m,i=mk((.40,-.30,0),-.45,'night',.7);h=captain((-.34,-.52,0),.70);light((-.6,-2.2,1.9),(0,0,1.1),20,.4,(1,.75,.45));return m,i,h
 def hug():
     m,i,h=hugs(0,0);c=S_(((0,-3.6,1.3),(0,0,1.15)),((0,-3.1,1.3),(0,0,1.18)),38)
-    def u(k,t,T): x=ease(t/.4);h.r.location.x=-.95+.65*x;hugpair(m,h,T,x);say(h,'K',T,'cry',eyes='shut');h.tear(T,1);c(k,T)
+    def u(k,t,T): x=ease(t/.4);h.r.location.x=-.99+.65*x;hugpair(m,h,T,x);say(h,'K',T,'cry',eyes='shut');h.tear(T,1);c(k,T)
     return u
 def sawit():
     m,i,h=hugs(0,1);D=Dust((.2,-.4,1.),70,(.7,.4,1.6),(1,.82,.45),6);c=S_(((0,-3.1,1.3),(.05,0,1.25)),((.05,-2.5,1.45),(.10,0,1.42)),38)
@@ -136,7 +136,7 @@ def told():
     def u(k,t,T): h.pose((.5,1.6+.3*sin(T*8)),(.5,1.6-.3*sin(T*8)));say(h,'K',T,'joy',eyes='open');[p.face() for p in X];c(k,T)
     return u
 def cameback():
-    square('dusk',ox=.6);L=[(folk(0,(-.72,.0,0),.3,hat='cap'),captain((-1.12,-.30,0),.9)),(folk(1,(.78,.0,0),-.3),folk(6,(.42,-.30,0),.6)),(folk(2,(.0,1.2,0),0),folk(4,(-.38,.95,0),.6))];V=[Inv(p) for p,_ in L];D=Dust((0,0,1.),90,(2.2,1.,1.8),(1,.82,.45),6);light((0,-2.6,2.2),(0,0,1.),40,.7,(1,.80,.55));c=S_(((.1,-4.8,1.5),(-.05,0,1.2)),((0,-4.3,1.5),(-.05,0,1.22)),38)
+    square('dusk',ox=.6);L=[(folk(0,(-.34,.05,0),-.4),captain((-1.0,-.12,0),.7)),(folk(1,(1.02,.05,0),-.4),folk(5,(.40,-.12,0),.7)),(folk(2,(.40,1.5,0),-.4),folk(4,(-.25,1.3,0),.7))];V=[Inv(p) for p,_ in L];D=Dust((0,0,1.),90,(2.2,1.,1.8),(1,.82,.45),6);light((0,-2.6,2.2),(0,0,1.),40,.7,(1,.80,.55));c=S_(((.1,-4.8,1.5),(-.05,0,1.2)),((0,-4.3,1.5),(-.05,0,1.22)),38)
     def u(k,t,T): D(T,1.4);[v(round(ease(k*2.2-.25*i),2)) for i,v in enumerate(V)];[(hugpair(p,q,T),p.face('happy',0,1,'happy'),q.face('happy',0,1,'happy')) for p,q in L];say(L[0][1],'K',T,'happy',eyes='shut') if 0 else None;c(k,T)
     return u
 def nose():

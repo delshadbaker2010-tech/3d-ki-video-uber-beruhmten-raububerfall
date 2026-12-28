@@ -8,7 +8,7 @@ from secret_shots import cake
 from six_shots import h67
 from future_shots import Run
 from window_shots import mkhat
-SH=[(0,0,'open_'),(1,0,'bobd'),(1,4,'donuts'),(2,0,'homework'),(3,0,'banana1'),(4,0,'notbad'),(5,0,'problem'),(6,0,'shark1'),(7,0,'chase1'),(8,0,'nosleep'),(9,0,'day1'),(10,0,'day2'),(11,0,'day3'),(12,0,'lamp_'),(13,0,'wants'),(14,0,'neverask'),(15,0,'sleep1'),(15,5,'there'),(16,0,'iran'),(16,2,'stopped'),(17,0,'askhim'),(18,0,'losthat'),(19,0,'three'),(20,0,'knock'),(21,0,'hi'),(22,0,'friend'),(22,6,'school'),(23,0,'gregsleep'),(23,5,'more'),(24,0,'hicap'),(25,0,'ohno')]
+SH=[(0,0,'open_'),(1,0,'bobd'),(1,4,'donuts'),(2,0,'homework'),(3,0,'banana1'),(4,0,'notbad'),(5,0,'problem'),(6,0,'shark1'),(7,0,'chase1'),(8,0,'nosleep'),(9,0,'day1'),(10,0,'day2'),(11,0,'day3'),(12,0,'lamp_'),(13,0,'wants'),(14,0,'neverask'),(15,0,'sleep1'),(15,5,'there'),(16,0,'iran'),(16,3,'stopped'),(17,0,'askhim'),(18,0,'losthat'),(19,0,'three'),(20,0,'knock'),(21,0,'hi'),(22,0,'friend'),(22,6,'school'),(23,0,'gregsleep'),(23,5,'more'),(24,0,'hicap'),(25,0,'ohno')]
 def shark(loc=(0,0,0),rz=0,k=1.):
     """friendly-ugly shark on two legs"""
     r=emp(loc,None,(0,0,rz));r.scale=(k,)*3;b=emp((0,0,.42),r);m=mat('shk',(.20,.36,.55),.5);w=mat('shw',(.90,.92,.94),.6);lm=mat('shl',(.92,.62,.15),.6);L=[];A=[]

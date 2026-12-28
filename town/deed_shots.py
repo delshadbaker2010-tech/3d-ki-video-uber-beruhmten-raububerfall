@@ -145,12 +145,12 @@ def told():
     return u
 def nightsq():
     from house_shots import nite,ground,H,CO,RO
-    nite(1.);ground((.22,.26,.32));h=H((0,2.9,0),0,CO[1],RO[2],1.25);[H((x,4.2,0),r_,CO[c],RO[c%3],1.1) for x,r_,c in((-2.6,.2,3),(2.6,-.2,2))];return h
+    nite(1.);ground((.22,.26,.32));[house(x,y,c,w=w_,lit=True,seed=i) for i,(x,y,c,w_) in enumerate(((0,3.6,(.62,.50,.24),2.3),(-2.6,4.6,(.30,.52,.50),2.),(2.6,4.6,(.55,.28,.24),2.)))]
 def nightcame():
-    hh=nightsq();X=[folk(0,(-.9,-.4,0),pi-.3),folk(1,(.9,-.4,0),pi+.3),folk(4,(-.3,-.9,0),pi),folk(5,(.4,-1.0,0),pi),greg((-1.4,-1.1,0),pi),mom((1.4,-1.1,0),pi)];C_=[]
+    nightsq();X=[folk(0,(-.9,-.4,0),pi-.3),folk(1,(.9,-.4,0),pi+.3),folk(4,(-.3,-.9,0),pi),folk(5,(.4,-1.0,0),pi),greg((-1.4,-1.1,0),pi),mom((1.4,-1.1,0),pi)];C_=[]
     for p in X: e=emp((0,-.12,-.55),p.arm[1],(1.3,0,0));cyl((0,0,.08),.035,.2,mat('cdl',(.92,.88,.75),.6),e);sph((0,0,.23),(.035,.035,.07),mat('fla2',(1,.75,.30),.5,emit=6),e,seg=10)
     L=light((0,-1.4,1.7),(0,1,1.),60,1.2,(1,.68,.32));c=S_(((.2,-6.2,2.),(0,0,1.5)),((0,-5.4,2.1),(0,0,1.6)),37)
-    def u(k,t,T): hh.face('happy',0,1,z=-.6);[(p.walk(T+i*.2,1.3,.25),setattr(p.r.location,'y',p.x0.y-.4+.5*k),setattr(p.arm[1],'rotation_euler',(-1.3,0,0)),p.face()) for i,p in enumerate(X)];c(k,T)
+    def u(k,t,T): [(p.walk(T+i*.2,1.3,.25),setattr(p.r.location,'y',p.x0.y-.4+.5*k),setattr(p.arm[1],'rotation_euler',(-1.3,0,0)),p.face()) for i,p in enumerate(X)];c(k,T)
     return u
 def gave1():
     nightsq();g=grandpa((0,.3,0));X=[folk(0,(-.95,-.2,0),.8),folk(1,(.95,-.2,0),-.8),mom((-1.25,.9,0),.6),folk(6,(1.3,.9,0),-.6)];n=Num(1,g,.68,1.2,(1,.35,.25));B_=[sph((0,0,0),.05,mat('orb',(.35,1,.45),.4,emit=4),None,seg=12) for _ in range(16)];L=light((0,-1.8,1.9),(0,0,1.2),46,.7,(1,.72,.40));c=S_(((0,-4.2,1.5),(0,0,1.45)),((0,-3.7,1.5),(0,0,1.5)),38)

@@ -46,7 +46,7 @@ Done: Antwerp, Mona Lisa, Alcatraz
 - Subtitles must stay clear of the right-hand buttons of TikTok/Shorts (long words were covered): narrower lines.
 
 ## Slang + crime list (owner's wish, 28 Dec 2026: lots of youth slang, stay close to crimes)
-16. [rendering] The one million dollar Lego heist, Mojave 2026 (episodes/lego); suspects never named, "innocent until proven guilty"; own bricks and heads, no logo
+16. [x] The one million dollar Lego heist, Mojave 2026 (episodes/lego); suspects never named, "innocent until proven guilty"; own bricks and heads, no logo
 17. [ ] The KitKat heist 2026: 413,793 bars (12 t) gone between Italy and Poland, not found in the latest reports seen (July 2026); company launched a tracker. Fake-police detail unconfirmed: leave out
 18. [ ] The man who sold the Eiffel Tower, twice: Victor Lustig 1925 (Smithsonian, Mental Floss); details partly legend, say so
 19. [ ] The lemon juice bank robber: McArthur Wheeler 1995, thought juice made him invisible to cameras; armed robbery, so no jokes about the staff

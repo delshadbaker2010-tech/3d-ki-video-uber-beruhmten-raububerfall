@@ -38,3 +38,9 @@ Dictator rule: never cool, never a hero, no aura points, no party symbols; name 
 Removed by the owner: Gardner Museum
 
 Done: Antwerp, Mona Lisa, Alcatraz
+
+## Learnings from the channel stats (28 Dec 2026, small numbers, so only a trend)
+- YouTube views: Antwerp 44 (1 day), Mona Lisa 74 (22 h), D. B. Cooper 1133 (6 h), Goldsboro 650 (3 h). The two slang videos are far ahead.
+- TikTok average watch time: 10.0 / 11.9 / 14.3 / 19.4 s (same order); only 4-6 % watch to the end.
+- Rules for new videos: youth slang from start to end (except serious parts), one cool main character, wildest moment in the first 3 s, something new about every 10 s, length 1:00-1:05.
+- Subtitles must stay clear of the right-hand buttons of TikTok/Shorts (long words were covered): narrower lines.

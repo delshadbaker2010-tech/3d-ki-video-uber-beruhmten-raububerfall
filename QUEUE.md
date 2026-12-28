@@ -56,3 +56,6 @@ Done: Antwerp, Mona Lisa, Alcatraz
 
 ## Voice (owner's wish, 28 Dec 2026)
 Emotional, never on one level: whispering, shouting, laughing, dry lines and a few "mhm"/"hmm". Recorded in one take with an expressive speech model (stage directions in [brackets], one or two cents of free credit per episode), then `acted.py` (cuts, tempo) and `align.py`. In `master()` use `comp=.18, duck=.6` so whispers stay quiet and shouts loud. New episodes: record the voice first, then set CUTS from words.json; `warp.json` is only for changing the voice after rendering.
+
+## Comments (owner's wish, 28 Dec 2026)
+Pick topics people argue about. Every episode: one opinion question in the middle, one two-sided question at the end (A or B, no obvious answer), and a pinned comment that takes a side. Never bait with false facts. Best fits, in order: D.B. Cooper style "did he survive?" mysteries; Lustig ("genius or criminal?"); KitKat ("who did it?"); Wheeler ("dumbest robber ever?"); golden toilet ("is it even art?"); China vs. USA.

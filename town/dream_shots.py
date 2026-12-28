@@ -60,7 +60,7 @@ def problem():
     def u(k,t,T): h.sit((1.5,-.35),(1.5,-.35),head=(.04,.02*sin(T*20),0));say(h,'K',T,'sad');h.look(.5*sin(T*3));c(k,T)
     return u
 def deep(): 
-    tone((.05,.10,.28),.8,(.16,.10,.36));sun((.7,.3,-.4),1.6,(.6,.72,1));light((0,-4.4,2.6),(0,0,1.),70,2.5,(.85,.86,1));box((0,20,-.05),(120,80,.1),mat('dsea',(.12,.16,.36),.6),None,0);r=random.Random(7);O=[sph((r.uniform(-4,4),r.uniform(3,12),r.uniform(.3,6)),r.uniform(.05,.18),mat('bubb',(.45,.65,1),.2,emit=.5),None,seg=12) for _ in range(34)];Z=[o.location.z for o in O]
+    tone((.05,.10,.28),.8,(.16,.10,.36));sun((.7,.3,-.4),1.6,(.6,.72,1));light((0,-4.4,2.6),(0,0,1.),120,2.5,(.95,.90,.95));box((0,20,-.05),(120,80,.1),mat('dsea',(.12,.16,.36),.6),None,0);r=random.Random(7);O=[sph((r.uniform(-4,4),r.uniform(3,12),r.uniform(.3,6)),r.uniform(.05,.18),mat('bubb',(.45,.65,1),.2,emit=.5),None,seg=12) for _ in range(34)];Z=[o.location.z for o in O]
     return lambda T:[setattr(o.location,'z',(z+T*.5)%6.5) for o,z in zip(O,Z)]
 def shark1():
     f=deep();q=shark((0,.3,0));c=S_(((.3,-3.0,.35),(0,0,.5)),((0,-4.6,1.3),(0,0,1.25)),38)

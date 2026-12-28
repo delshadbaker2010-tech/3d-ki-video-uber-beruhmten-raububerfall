@@ -116,7 +116,7 @@ def lake():
     def u(k,t,T): [(p.walk(T+i*.2,1.6,.4),setattr(p.r.location,'y',-1.+1.8*k),p.face()) for i,p in enumerate((h,s))];[qk(d,T,float(sin(T*2+i)>.4),i) for i,d in enumerate(Dk)];c(k,T)
     return u
 def lakeducks():
-    lakeset('dusk');Dk=[duck((x,y,-.18),r_,1.0,hair=q) for x,y,r_,q in((-.75,2.9,.2,(.10,.05,.03)),(.05,3.3,0,None),(.85,2.9,-.2,(.62,.42,.14)),(-1.5,4.3,.2,None),(1.6,4.4,-.2,None),(-.3,4.9,0,(.4,.12,.03)),(.7,5.2,0,None))];c=S_(((.2,-1.8,1.1),(0,2.5,.65)),((0,-1.0,1.0),(0,2.5,.65)),37)
+    lakeset();Dk=[duck((x,y,-.18),r_,1.0,hair=q) for x,y,r_,q in((-.75,2.9,.2,(.10,.05,.03)),(.05,3.3,0,None),(.85,2.9,-.2,(.62,.42,.14)),(-1.5,4.3,.2,None),(1.6,4.4,-.2,None),(-.3,4.9,0,(.4,.12,.03)),(.7,5.2,0,None))];c=S_(((.2,-1.8,1.1),(0,2.5,.65)),((0,-1.0,1.0),(0,2.5,.65)),37)
     def u(k,t,T): [(qk(d,T,0,i),setattr(d[0].location,'z',-.20+.03*sin(T*1.6+i)),setattr(d[1],'rotation_euler',(.18,0,.1*sin(T+i)))) for i,d in enumerate(Dk)];c(k,T)
     return u
 def call(mk,hc,side=0):

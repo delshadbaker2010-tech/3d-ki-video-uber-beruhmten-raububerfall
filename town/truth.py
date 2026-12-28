@@ -2,18 +2,18 @@
 TITLE='truth'
 VO={'M':(3,.6,1.0)}
 COL={'M':(255,190,120)}
-SAY={'BEEP!':'Beep!'}
+SAY={'6-7! 6-7!':'six, seven! six, seven!'}
 LINES=[('K',"In this town, nobody may tell the truth.",.18,1.),
 ('K',"If you do, the big alarm goes off.",.70,1.),
 ('K',"So everybody lies. All day long.",.18,1.),
 ('K',"My teacher says two plus two is sixty-seven.",.14,1.),
-('C',"6-7!",.18,1.),
+('C',"6-7! 6-7!",.18,1.),
 ('K',"The weather man says it's sunny.",.30,1.),
 ('K',"And Bob once said: Greg, you smell like fish.",.75,1.),
 ('K',"But every single night, my mom told me the same thing.",.16,.97),
 ('M',"I love you, Captain.",.35,.94),
 ('K',"And I always smiled. Until Bob said this.",.22,.97),
-('K',"Wait. Nobody may tell the truth. So that's a lie too, right?",.45,.98),
+('K',"Wait. Nobody may tell the truth. So she is lying too, right?",.45,.98),
 ('K',"Oh no.",.45,.92),
 ('K',"I couldn't eat. I couldn't sleep. I didn't even laugh about six seven.",.28,.96),
 ('K',"So in the evening, I asked her. Mom, do you love me?",.45,.94),

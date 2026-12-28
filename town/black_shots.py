@@ -10,25 +10,25 @@ def cat(loc,rz=0,c=(.05,.05,.06)):
     e=emp(loc,None,(0,0,rz));b=mat('cat%.2f'%c[0],c,.8);box((0,.12,.26),(.28,.50,.26),b,e,.07);[box((.09*x,.12+.17*y,.08),(.08,.09,.18),b,e,.03) for x in(-1,1) for y in(-1,1)];h=emp((0,-.18,.46),e);box((0,0,.05),(.36,.30,.30),b,h,.07);[cyl((.12*d,0,.24),.075,.14,b,h,v=4,r2=.008) for d in(-1,1)];y=mat('cey',(.85,.95,.20),.3,emit=.8);[(sph((.085*d,-.152,.08),(.045,.015,.050),y,h,seg=16),sph((.085*d,-.166,.08),(.014,.01,.040),mat('ktx',INK),h,seg=10)) for d in(-1,1)];sph((0,-.16,.0),(.022,.02,.016),mat('cno',(.95,.45,.50),.5),h);t=emp((0,.36,.34),e);tube([(0,0,0),(0,.16,.10),(0,.18,.34),(0,.10,.46)],.045,b,t);return e,h,t
 def bhouse(loc=(0,0,0),k=1.,lit=True,rz=0):
     """tall crooked black house; under the fence hides a hull"""
-    e=emp(loc,None,(0,0,rz));e.scale=(k,)*3;m=mat('bh',(.075,.065,.10),.8);r_=mat('bhr',(.16,.06,.24),.7);g=mat('bhg',(1,.62,.15),.4,emit=2.4 if lit else .1);t=mat('bht',(.20,.17,.26),.7)
+    e=emp(loc,None,(0,0,rz));e.scale=(k,)*3;m=mat('bh',(.17,.14,.24),.8);r_=mat('bhr',(.32,.11,.46),.7);g=mat('bhg',(1,.62,.15),.4,emit=2.4 if lit else .1);t=mat('bht',(.20,.17,.26),.7)
     box((0,0,1.1),(1.9,1.4,2.2),m,e,.05);box((.25,0,2.75),(1.2,1.1,1.3),m,e,.05,(0,.06,0));cyl((.28,0,4.0),.98,1.3,r_,e,v=4,r2=.02);e.children[-1].rotation_euler=(0,.06,pi/4);cyl((-.62,0,2.6),.48,.9,r_,e,v=4,r2=.02);e.children[-1].rotation_euler=(0,0,pi/4)
     for x,z,w,h in((-.55,1.45,.42,.55),(.55,1.45,.42,.55),(.27,2.85,.46,.60)): box((x,-.70 if z<2 else -.55,z),(w+.12,.08,h+.12),t,e,.02);box((x,-.72 if z<2 else -.57,z),(w,.08,h),g,e,.01);box((x,-.765 if z<2 else -.615,z),(.04,.02,h),t,e,0);box((x,-.765 if z<2 else -.615,z),(w,.02,.04),t,e,0)
     d=emp((-.27,-.70,0),e);box((.27,0,.50),(.54,.08,1.0),mat('bdr',(.14,.05,.05),.6),d,.03);sph((.44,-.06,.5),.035,mat('gold',(1,.72,.25),.25,1),d,seg=10);return e,d
 def hillset(mood='night'):
-    if mood=='night': tone((.03,.03,.12),1.,(.22,.12,.36));sun((.9,.3,-.5),1.0,(.6,.6,1));light((0,-4.8,3),(0,0,1.),60,2.5,(.8,.78,1));r=random.Random(3);sm=mat('star',(1,.95,.8),.5,emit=4);[box((r.uniform(-12,12),26,r.uniform(6,20)),(.09,)*3,sm,None,0) for _ in range(70)];sph((-3.2,25,14.),1.8,mat('moon',(1,.93,.75),.8,emit=1.8))
+    if mood=='night': tone((.03,.03,.12),1.,(.22,.12,.36));sun((.9,.3,-.5),1.0,(.6,.6,1));light((0,-4.8,3),(0,0,1.),110,2.5,(.8,.78,1));light((-3,-1,5),(0,6,2.5),160,1.5,(.75,.72,1));r=random.Random(3);sm=mat('star',(1,.95,.8),.5,emit=4);[box((r.uniform(-12,12),26,r.uniform(6,20)),(.09,)*3,sm,None,0) for _ in range(70)];sph((-3.2,25,14.),1.8,mat('moon',(1,.93,.75),.8,emit=1.8))
     else: tone((.10,.42,.95),.62,(.62,.85,1));sun(e=4.3,col=(1,.90,.74));light((0,-4.5,2.4),(0,0,1),60,2.5,(1,.86,.72));[cloud(x,24,z,2.) for x,z in((-4,10),(5,12))]
-    n=mood=='night';g=mat('hilb%d'%n,(.12,.16,.16) if n else (.25,.46,.14),.95);box((0,20,-.06),(120,80,.1),g,None,0);sph((0,7,-6.9),(9,7,8.4),g,None,seg=60);f=mat('fen',(.05,.045,.06),.7);[box((x,2.4,.35),(.09,.06,.8),f,None,.01) for x in [-2.4+.3*i for i in range(17)] if abs(x)>.5];[box((1.45*d,2.4,.45),(1.8,.05,.06),f,None,0) for d in(-1,1)]
+    n=mood=='night';g=mat('hilb%d'%n,(.17,.27,.24) if n else (.25,.46,.14),.95);box((0,20,-.06),(120,80,.1),g,None,0);sph((0,7,-6.9),(9,7,8.4),g,None,seg=60);f=mat('fen',(.05,.045,.06),.7);[box((x,2.4,.35),(.09,.06,.8),f,None,.01) for x in [-2.4+.3*i for i in range(17)] if abs(x)>.5];[box((1.45*d,2.4,.45),(1.8,.05,.06),f,None,0) for d in(-1,1)]
     def dead(x,y,s): tube([(x,y,0),(x+.05,y,.8*s),(x-.1,y,1.5*s)],.07*s,mat('trd',(.10,.07,.08),.9));[tube([(x,y,z*s),(x+a*s,y,(z+.45)*s),(x+a*1.5*s,y,(z+.5)*s)],.03*s,mat('trd')) for z,a in((.8,.4),(1.0,-.45),(1.3,.3))]
     dead(-2.0,3.0,1.2);dead(2.3,3.3,1.4)
-def workshop(key=.8):
-    room((.26,.20,.34),(.22,.13,.10),win='night',key=key,wx=1.35);light((-.6,-.6,2.4),(0,.4,.9),40,.5,(1,.70,.35));[box((-1.9+.18*i,1.85,2.3-.05*(i%2)),(.05,.05,.5),mat('tool%d'%(i%2),((.45,.25,.10),(.55,.57,.60))[i%2],.5),None,.01) for i in range(5)]
-def torch(p,i=1): e=emp((0,-.10,-.52),p.arm[i],(-.9,0,0));cyl((0,0,.0),.035,.6,mat('stick',(.45,.22,.08),.8),e);f=[sph((0,0,.36+.09*j),(.10-.025*j,.10-.025*j,.13),mat('fla%d'%j,((1,.35,.05),(1,.65,.12),(1,.90,.45))[j],.5,emit=4),e,seg=14) for j in range(3)];return lambda T:[setattr(o,'scale',((.10-.025*j)*(1+.2*sin(T*17+j*2)),)*2+(.13*(1+.25*sin(T*21+j)),)) for j,o in enumerate(f)]
+def workshop(key=.8,win='night'):
+    room((.26,.20,.34),(.22,.13,.10),win=win,key=key,wx=1.35);light((-.6,-.6,2.4),(0,.4,.9),40,.5,(1,.70,.35));[box((-1.9+.18*i,1.85,2.3-.05*(i%2)),(.05,.05,.5),mat('tool%d'%(i%2),((.45,.25,.10),(.55,.57,.60))[i%2],.5),None,.01) for i in range(5)]
+def torch(p,i=1): e=emp((0,-.10,-.52),p.arm[i],(1.7,0,0));cyl((0,0,.0),.035,.6,mat('stick',(.45,.22,.08),.8),e);f=[sph((0,0,.36+.09*j),(.10-.025*j,.10-.025*j,.13),mat('fla%d'%j,((1,.35,.05),(1,.65,.12),(1,.90,.45))[j],.5,emit=4),e,seg=14) for j in range(3)];return lambda T:[setattr(o,'scale',((.10-.025*j)*(1+.2*sin(T*17+j*2)),)*2+(.13*(1+.25*sin(T*21+j)),)) for j,o in enumerate(f)]
 def open_():
-    square();h=captain();X=crowd_();b=hatdark(mr((.1,3.1,0)));c=S_(((-.5,-3.6,.95),(0,0,1.10)),((.25,-4.5,1.35),(0,0,1.18)),34);c.__class__
+    square();h=captain();X=crowd_();b=hatdark(mr((.62,3.1,0),-.1));c=S_(((-.5,-3.6,.95),(0,0,1.10)),((.25,-4.5,1.35),(0,0,1.18)),34);c.__class__
     def u(k,t,T):
         a=back(t/.35);y=k>.45
-        for i,p in enumerate(X): j=.03*sin(T*38+i)*y;x=p.x0.x;p.r.location.x=x*(1+.25*ease(k*3-1.2));p.pose((.2,.3) if not y else (2.3,-.3),(.2,.3) if not y else (2.3,-.3),head=(0,j,0));p.face('happy' if not y else 'shock',0)
-        b.r.location.y=3.4-1.6*ease(k*2-.6);b.pose((.05,.08),(.05,.08),head=(.08,0,0));b.face('neutral',0,b.idle(T));h.pose((.35,.2+1.75*a+.12*sin(T*9)),(.35,.2+1.75*a-.12*sin(T*9)),z=.05*bounce(T,1.6),head=(0,.06*sin(T*4),.10*sin(T*3)));say(h,'K',T);c(k,T)
+        for i,p in enumerate(X): j=.03*sin(T*38+i)*y;x=p.x0.x;p.r.location.x=x*(1+.45*ease(k*3-1.2));p.pose((.2,.3) if not y else (2.3,-.3),(.2,.3) if not y else (2.3,-.3),head=(0,j,0));p.face('happy' if not y else 'shock',0)
+        b.r.location.y=3.4-2.5*ease(k*2-.6);b.pose((.05,.08),(.05,.08),head=(.08,0,0));b.face('neutral',0,b.idle(T));h.pose((.35,.2+1.75*a+.12*sin(T*9)),(.35,.2+1.75*a-.12*sin(T*9)),z=.05*bounce(T,1.6),head=(0,.06*sin(T*4),.10*sin(T*3)));say(h,'K',T);c(k,T)
     return u
 def wears():
     square('dusk',ox=1.5);b=hatdark(mr());c=S_(((.3,-3.8,.5),(0,0,1.25)),((0,-3.2,.7),(0,0,1.40)),36)
@@ -58,7 +58,7 @@ def monsters():
     def u(k,t,T): b.pose((.6,1.7+.2*sin(T*8)),(.6,1.7-.2*sin(T*8)),head=(-.05,.05*sin(T*5),-.15));b.face('shock',.6*bounce(T,2.6));h.pose((.2,.2),(.2,.2));say(h,'K',T,'shock');h.look(-.8);c(k,T)
     return u
 def pizza():
-    square(ox=-.6);g=greg((0,0,0));e=emp((0,-.55,.55),None,(-.95,0,0));cyl((0,0,0),.40,.04,mat('crust',(.85,.52,.20),.8),e,v=40,bev=.015);cyl((0,0,.025),.35,.02,mat('chs',(1,.78,.25),.6),e);[box((.2*cos(i*1.26),.2*sin(i*1.26),.045),(.12,.10,.03),mat('pine',(1,.95,.15),.5,emit=.2),e,.015,(0,0,i)) for i in range(5)];X=[folk(1,(-1.1,1.0,0)),folk(5,(1.1,1.1,0))];c=S_(((.1,-3.4,1.4),(0,0,1.15)),((0,-2.8,1.4),(0,0,1.18)),38)
+    square(ox=-.6);g=greg((0,0,0));e=emp((0,-.55,.62),None,(.95,0,0));cyl((0,0,0),.40,.04,mat('crust',(.85,.52,.20),.8),e,v=40,bev=.015);cyl((0,0,.025),.35,.02,mat('chs',(1,.78,.25),.6),e);[box((.2*cos(i*1.26),.2*sin(i*1.26),.045),(.12,.10,.03),mat('pine',(1,.95,.15),.5,emit=.2),e,.015,(0,0,i)) for i in range(5)];X=[folk(1,(-1.1,1.0,0)),folk(5,(1.1,1.1,0))];c=S_(((.1,-3.4,1.4),(0,0,1.15)),((0,-2.8,1.4),(0,0,1.18)),38)
     def u(k,t,T): g.pose((1.1,-.1),(1.1,-.1),head=(0,.05*sin(T*8),0));say(g,'R',T,'shock');[(p.pose((2.3,-.3),(2.3,-.3)),p.face('shock',.5)) for p in X];c(k,T)
     return u
 def mkball(k=.24): 
@@ -105,8 +105,8 @@ def uphill():
     def u(k,t,T): [f(T) for f in F];[(p.walk(T+i*.17,1.8,.5),setattr(p.r.location,'y',p.x0.y+1.0*k),setattr(p.arm[1],'rotation_euler',(-2.0-.2*sin(T*8+i),0,0)),p.face()) for i,p in enumerate(X+[h])];c(k,T)
     return u
 def spoon():
-    hillset();g=greg();e=emp((0,-.10,-.52),g.arm[1],(-.6,0,0));cyl((0,0,.1),.025,.5,mat('steel',(.6,.62,.66),.2,1),e);sph((0,0,.42),(.09,.035,.12),mat('steel'),e);light((-.6,-1.8,1.6),(0,0,1.),40,.6,(1,.6,.25));c=S_(((0,-3.0,1.1),(0,0,1.25)),((0,-2.4,1.1),(0,0,1.28)),38)
-    def u(k,t,T): g.pose((.35,.75),(2.3+.1*sin(T*9),.05),head=(-.05,0,0),z=.03*bounce(T,2.5));g.face('angry',0);c(k,T)
+    hillset();g=greg();e=emp((0,-.10,-.52),g.arm[1],(1.25,0,0));cyl((0,0,.16),.03,.5,mat('steel',(.6,.62,.66),.2,1),e);sph((0,0,.50),(.14,.05,.18),mat('steel'),e);light((-.6,-1.8,1.6),(0,0,1.),40,.6,(1,.6,.25));c=S_(((0,-3.0,1.1),(0,0,1.25)),((0,-2.4,1.1),(0,0,1.28)),38)
+    def u(k,t,T): g.pose((.35,.75),(1.25+.12*sin(T*9),.30),head=(-.05,0,0),z=.03*bounce(T,2.5));g.face('angry',0);c(k,T)
     return u
 def kick():
     workshop(.8);D=Dust((0,1.2,0),70,(.6,.4,.8),(.9,.86,.8),5);dw=mat('skirt');box((0,1.98,1.05),(1.3,.08,2.2),mat('nigh',(.10,.10,.30),.9,emit=.5),None,0);[box((.68*s,1.93,1.05),(.12,.1,2.2),dw,None,.02) for s in(-1,1)];d=emp((0,1.85,0));box((0,0,1.0),(1.2,.08,2.0),mat('bdr',(.14,.05,.05),.6),d,.03);h=captain((0,1.45,0));g=greg((.75,1.9,0));L=light((0,2.4,1.8),(0,0,.5),60,.8,(.6,.65,1));c=S_(((.2,-3.6,1.4),(0,0,1.1)),((0,-3.0,1.4),(0,0,1.05)),36)
@@ -117,7 +117,7 @@ def inside():
     def u(k,t,T): b.pose((.4,.3),(.4,.3),head=(.05,0,-.1));b.face('sad',0,b.idle(T));b.look(-.8,-.4);h.pose((.2,.3),(.2,.3),head=(0,0,-.2));say(h,'K',T,'shock');h.look(.8*(k>.5));c(k,T)
     return u
 def mapset():
-    workshop(1.);box((0,1.9,1.75),(1.9,.05,1.5),mat('mapp',(.88,.78,.55),.9),None,.02);w=mat('mps',(.20,.45,.70),.8);l=mat('mpl',(.35,.55,.25),.8);box((0,1.86,1.35),(1.8,.02,.55),w,None,.02);box((-.35,1.855,1.72),(1.0,.02,.42),l,None,.08);
+    workshop(1.,None);box((0,1.9,1.75),(1.9,.05,1.5),mat('mapp',(.88,.78,.55),.9),None,.02);w=mat('mps',(.20,.45,.70),.8);l=mat('mpl',(.35,.55,.25),.8);box((0,1.86,1.35),(1.8,.02,.55),w,None,.02);box((-.35,1.855,1.72),(1.0,.02,.42),l,None,.08);
     for i in range(6): x=-.72+.17*i;z=1.68+.10*(i%2);box((x,1.84,z),(.11,.02,.10),mat('mph%d'%(i%3),((.8,.3,.2),(.9,.7,.3),(.4,.5,.7))[i%3],.8),None,.01);cyl((x,1.84,z+.08),.075,.02,mat('mpr',(.35,.12,.08),.8),None,(pi/2,0,0),v=3)
     W=emp((.55,1.83,1.15));q=mat('mpw',(.06,.18,.55),.7);tube([(-.35,0,0),(-.15,0,.35),(.10,0,.75),(.30,0,.85),(.22,0,.62),(.08,0,.60)],.055,q,W);[tube([(-.25+.12*i,0,-.02),(-.05+.10*i,0,.28),(.12+.07*i,0,.55)],.03,q,W) for i in range(3)];r=mat('ktred',(.80,.05,.10),.6);ar=emp((.18,1.82,1.98));box((0,0,0),(.55,.02,.06),r,ar,0,(0,.3,0));cyl((-.30,0,.10),.10,.02,r,ar,(pi/2,0,0),v=3);word('TONIGHT',(.35,1.82,2.28),.20,r);return W
 def map1():
@@ -137,7 +137,7 @@ def never():
     def u(k,t,T): b.pose((.05,.08),(.05,.08),head=(.14,.03*sin(T*1.5),0));say(b,'B',T,'sad');b.look(0,-.6 if k<.6 else 0);b.tear(T,ease(k*2-.8)*.8);c(k,T)
     return u
 def quake():
-    workshop(.8);X=[captain((-.55,-.1,0)),greg((.25,.0,0)),folk(1,(1.0,.5,0)),folk(0,(-1.2,.6,0))];D=Dust((0,0,1.6),60,(1.2,.8,.8),(.7,.66,.60),5);c=S_(((0,-3.8,1.4),(0,0,1.15)),((0,-3.5,1.4),(0,0,1.15)),37)
+    workshop(.8);X=[captain((-.62,-.1,0)),greg((.42,.0,0)),folk(1,(1.0,.5,0)),folk(0,(-1.2,.6,0))];D=Dust((0,0,1.6),60,(1.2,.8,.8),(.7,.66,.60),5);c=S_(((0,-3.8,1.4),(0,0,1.15)),((0,-3.5,1.4),(0,0,1.15)),37)
     def u(k,t,T): [(p.pose((.4,1.3+.4*sin(T*15+i)),(.4,1.3-.4*sin(T*15+i)),head=(0,.12*sin(T*13+i),0),lean=(0,.10*sin(T*11),0)),p.face('shock',.4)) for i,p in enumerate(X)];say(X[0],'K',T,'shock');D(T*1.2,1.4);c(k,T);cc=lib.S.camera;cc.location.x+=.035*sin(T*61);cc.location.z+=.03*sin(T*47);cc.rotation_euler.rotate_axis('Z',.025*sin(T*13))
     return u
 def shipobj(loc=(0,0,0),k=1.):
@@ -156,7 +156,7 @@ def nohouse():
 class Sea2(Sea): pass
 def ship():
     s=Sea2();e=shipobj((0,4.4,1.75),.95);r=rain(80,c=(.75,.7,1));L=light((0,0,4),(0,4,2.4),240,2.,(1,.8,.6));c=S_(((-1.4,-4.6,1.4),(0,2,2.7)),((.6,-6.0,2.),(0,2,2.8)),32)
-    def u(k,t,T): s(T);r(T);y=s.h(0,4.4,T);e.location=(0,4.4,1.45+.7*ease(k*2)+.6*y);e.rotation_euler=(.03*sin(T*2),.07*sin(T*1.8),.10);c(k,T)
+    def u(k,t,T): s(T);r(T);y=s.h(0,4.4,T);e.location=(0,4.4,1.15+.35*ease(k*2)+.6*y);e.rotation_euler=(.03*sin(T*2),.07*sin(T*1.8),.10);c(k,T)
     return u
 def bunk(x,y,z,c,p=None):
     box((x,y,z),(.92,.80,.10),mat('bkw',(.45,.24,.10),.7),None,.02);box((x,y,z+.11),(.86,.74,.14),mat('bkm%.2f'%c[0],c,.9),None,.05);box((x-.0,y+.22,z+.23),(.5,.28,.12),mat('pil',WHITE,.9),None,.05)
@@ -168,8 +168,8 @@ def beds():
     def u(k,t,T): [(p.sit((.6,.4),(.6,.4) if i%2 else (.4,2.2+.3*sin(T*8+i)),head=(0,.05*sin(T*2+i),0)),p.face('happy' if i%2 else 'joy',.2)) for i,p in enumerate(P_)];h.pose((.35,.8),(.35,.8),head=(-.05,0,.3*sin(T*2)));say(h,'K',T,'happy');c(k,T);lib.S.camera.rotation_euler.rotate_axis('Z',.03*sin(T*1.8))
     return u
 def gregbed():
-    cabin();g=greg((0,-.05,0));b=emp((0,.42,1.95));box((0,0,0),(.95,.06,.34),mat('bkw'),b,.03);word('GREG',(0,-.045,0),.24,mat('gt2',(1,.80,.35),.5,emit=.5),b);e=emp((0,-.10,-.52),g.arm[1],(-.6,0,0));cyl((0,0,.1),.025,.5,mat('steel',(.6,.62,.66),.2,1),e);sph((0,0,.42),(.09,.035,.12),mat('steel'),e);c=S_(((0,-3.0,1.4),(0,0,1.32)),((0,-2.5,1.4),(0,0,1.34)),38)
-    def u(k,t,T): g.pose((.2,.2),(.5,.2),head=(-.05,.10,0));g.face('sad' if k<.4 else 'cry',0,g.idle(T));g.tear(T,1);g.look(0,.5);c(k,T)
+    cabin();g=greg((0,-.05,0));b=emp((0,.42,1.95));box((0,0,0),(.95,.06,.34),mat('bkw'),b,.03);word('GREG',(0,-.045,0),.24,mat('ktx',INK),b);e=emp((0,-.10,-.52),g.arm[1],(1.25,0,0));cyl((0,0,.16),.03,.5,mat('steel',(.6,.62,.66),.2,1),e);sph((0,0,.50),(.14,.05,.18),mat('steel'),e);c=S_(((0,-3.0,1.4),(0,0,1.32)),((0,-2.5,1.4),(0,0,1.34)),38)
+    def u(k,t,T): g.pose((.2,.2),(1.15,.15),head=(-.05,.10,0));g.face('sad' if k<.4 else 'cry',0,g.idle(T));g.tear(T,1);g.look(0,.5);c(k,T)
     return u
 def wave():
     s=Sea2();m=mat('gwav',(.10,.16,.46),.25);W=emp((0,0,0));[box((-5+.62*i,.12*sin(i*1.3),0),(.66,1.6,6.+.5*sin(i*.9)),m,W,.06) for i in range(17)];[box((-5+.62*i,-.7+.1*sin(i*2.),3.0+.25*sin(i*.9)),(.66,1.2,.55),mat('foam2',(.75,.80,1),.6,emit=.25),W,.12) for i in range(17)];e=shipobj((0,3.,1.5),.52);r=rain(90,c=(.75,.7,1));light((0,-3,4),(0,4,3),150,2.,(1,.85,.7));c=S_(((.3,-5.0,1.8),(0,2,2.6)),((0,-5.6,1.7),(0,2,3.0)),32)
@@ -177,7 +177,7 @@ def wave():
     return u
 def carried():
     s=Sea2();e=shipobj((0,3.4,1.5),.72);r=rain(60,c=(.75,.7,1));D=Dust((0,2.4,.4),70,(2.2,.8,.8),(.8,.85,1),5);light((0,-1,4),(0,3,2),180,2.,(1,.85,.65));c=S_(((-.8,-5.0,2.),(0,2,2.4)),((.5,-5.0,2.6),(0,2,2.9)),32)
-    def u(k,t,T): s(T*1.3);r(T);D(T*1.5,1.6);e.location=(0,3.4,1.4+1.2*sin(pi*min(1,k*1.1))+.5*s.h(0,3,T));e.rotation_euler=(.12*sin(T*2.5),.14*sin(T*2.),.1);c(k,T)
+    def u(k,t,T): s(T*1.3);r(T);D(T*1.5,1.6);e.location=(0,3.4,1.05+.55*sin(pi*min(1,k*1.1))+.5*s.h(0,3,T));e.rotation_euler=(.12*sin(T*2.5),.14*sin(T*2.),.1);c(k,T)
     return u
 def sorry_():
     square(ox=.4);b=hatdark(mr((0,.35,0)));X=[folk(0,(-.95,-.2,0),.9),folk(1,(.95,-.2,0),-.9),folk(5,(-1.4,1.0,0),.6),folk(6,(1.4,1.0,0),-.6)];w=[word('SORRY',(x,-.1,z),.22,mat('awt2',(.10,.35,.85),.5),ext=.02) for x,z in((-.85,2.0),(.85,2.1),(0,2.75))];c=S_(((.1,-4.6,1.4),(0,0,1.4)),((0,-3.9,1.4),(0,0,1.45)),37)

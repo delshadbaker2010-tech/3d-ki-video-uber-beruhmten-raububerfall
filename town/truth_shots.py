@@ -12,11 +12,11 @@ class Al:
         g=mat('algr',(.20,.21,.25),.5);cyl((0,0,.05),.36,.14,g,b,bev=.03);s.m=mat('alr%d'%Al.n,(.80,.03,.02),.3,emit=.2);cyl((0,0,.30),.28,.36,s.m,b,v=40);sph((0,0,.48),(.28,.28,.20),s.m,b);[(sph((.11*d,-.27,.36),(.075,.03,.09),mat('ktwe',(.95,.95,.95),.4,emit=.4),b,seg=16),sph((.11*d,-.295,.35),(.035,.02,.045),mat('ktx',INK),b,seg=12)) for d in(-1,1)]
         s.br=[box((.11*d,-.29,.48),(.15,.03,.035),mat('ktx'),b,.01,(0,.35*d,0)) for d in(-1,1)];s.mo=sph((0,-.275,.20),(.07,.02,.03),mat('ktx'),b,seg=16)
         for d in(-1,1): cyl((.44*d,0,.12),.07,.22,g,b,(0,pi/2,0));cyl((.62*d,0,.12),.08,.24,mat('alh',(.95,.72,.10),.4,.6),b,(0,(pi/2)*d,0),r2=.24)
-        s.L=light((loc[0],loc[1]-.7,loc[2]+pole*k+.5),(loc[0],loc[1]-3,0),0,.4,(1,.10,.05));s.w=[word('BEEP!',(.95*d,-.1,.62+.30*j),.30,mat('beept',(1,.80,.10),.5,emit=1.),b,ext=.03) for d,j in((-1,0),(1,.6))]
+        s.L=light((loc[0],loc[1]-.7,loc[2]+pole*k+.5),(loc[0],loc[1]-3,0),0,.4,(1,.10,.05));s.w=[word('BEEP!',(.42*d,-.1,.88+.42*j),.27,mat('beept',(1,.80,.10),.5,emit=1.),b,ext=.03) for d,j in((-1,0),(1,.6))]
     def __call__(s,on,T,pw=260):
         q=on*(.5+.5*(1 if sin(T*2*pi*3)>0 else 0));bs(s.m)['Emission Color'].default_value=(1,.06,.03,1);bs(s.m)['Emission Strength'].default_value=.15+3.2*q;s.L.data.energy=pw*q;s.b.rotation_euler=(0,.10*on*sin(T*50),0);s.b.scale=(1+.08*on*sin(T*38),)*2+(1+.10*on*sin(T*38+1),);s.mo.scale=(.07+.05*on,.02,.03+.07*on)
         for i,w in enumerate(s.w): w.hide_render=on<.5;w.rotation_euler=(pi/2,(.2 if i else -.2)+.1*sin(T*30+i),0);w.scale=(1+.15*sin(T*2*pi*3),)*3
-def bub(t,x,z,w=1.5,h=.5,sz=.24,y=.2): b=mat('bubl',(.88,.88,.90),.9);e=emp((x,y,z));box((0,.03,0),(w,.05,h),b,e,.10);cyl((.0,.03,-h/2-.05),.09,.05,b,e,(pi/2,0,0),v=3);setattr(word(t,(0,-.01,0),sz,mat('ktx',INK),e).data,'offset',.006);return e
+def bub(t,x,z,w=1.5,h=.5,sz=.24,y=.2): b=mat('bubt',(.88,.88,.90),.9,emit=.22);e=emp((x,y,z));box((0,.03,0),(w,.05,h),b,e,.10);cyl((.0,.03,-h/2-.05),.09,.05,b,e,(pi/2,0,0),v=3);setattr(word(t,(0,-.01,0),sz,mat('ktx',INK),e).data,'offset',.006 if sz>=.2 else .0025);return e
 def nightroom(x=0):
     room((.20,.24,.44),(.24,.17,.15),low=(.14,.17,.34),win='night',key=.8);box((x,.55,.30),(1.25,1.9,.42),mat('bed',(.55,.28,.10),.6),None,.05);box((x,1.2,.75),(.95,.45,.25),mat('pil',WHITE,.9),None,.09);box((x,-.22,.78),(1.1,.75,.50),mat('blk',(.90,.30,.12),.9),None,.14);light((-.9,-1.2,1.9),(0,0,1.1),16,.4,(1,.70,.35))
 def open_():
@@ -43,8 +43,8 @@ def kids():
     def u(k,t,T): [(h67(p,T,1.,0),p.face('joy',max(.3,tk('C',T)),eyes='open')) for p in X];c(k,T)
     return u
 def weather():
-    square('day',ox=.5);tone((.30,.34,.42),.7,(.45,.50,.58));p=folk(6,(0,0,0),top=(.12,.14,.30),hat=None,cut='side',hair=(.5,.3,.1));r=rain(140);D=Dust((0,0,.6),80,(1.2,.6,1.6),(.75,.85,1),3);um=emp((0,-.1,-.45),p.arm[1],(-2.3,0,0));cyl((0,0,.35),.02,.8,mat('steel',(.6,.62,.66),.2,1),um);cyl((0,0,.62),.10,.34,mat('umb',(.85,.12,.10),.6),um,v=8,r2=.02);b=bub("SUNNY!",0,2.35,1.1,.42,.26);c=S_(((.1,-3.9,1.3),(0,0,1.35)),((0,-3.3,1.3),(0,0,1.38)),38)
-    def u(k,t,T): r(T);D(T*2,.8);j=.05*sin(T*13);p.pose((.6,.9+.3*sin(T*11)),(2.3,.4),head=(0,j,0),lean=(.05,-.14+j,0));p.face('joy',.5*bounce(T,3),eyes='open');c(k,T)
+    square('day',ox=.5);tone((.30,.34,.42),.7,(.45,.50,.58));p=folk(6,(0,0,0),top=(.12,.14,.30),hat=None,cut='side',hair=(.5,.3,.1));r=rain(140);D=Dust((0,0,.6),80,(1.2,.6,1.6),(.75,.85,1),3);um=emp((.66,-.12,1.35),None,(0,.12,0));cyl((0,0,.35),.02,.8,mat('steel',(.6,.62,.66),.2,1),um);cyl((0,0,.62),.10,.34,mat('umb',(.85,.12,.10),.6),um,v=8,r2=.02);b=bub("SUNNY!",0,2.35,1.1,.42,.26);c=S_(((.1,-3.9,1.3),(0,0,1.35)),((0,-3.3,1.3),(0,0,1.38)),38)
+    def u(k,t,T): r(T);D(T*2,.8);j=.05*sin(T*13);um.rotation_euler=(0,.12+j*2,0);p.pose((.6,.9+.3*sin(T*11)),(2.2,.45),head=(0,j,0),lean=(.05,-.14+j,0));p.face('joy',.5*bounce(T,3),eyes='open');c(k,T)
     return u
 def bobgreg():
     square(ox=-.6);b=folk(0,(-.52,-.1,0),.35);g=greg((.55,0,0),-.3);G=[sph((0,0,0),.05,mat('stk',(.45,.75,.15),.6,emit=.3,alpha=.6),None,seg=12) for _ in range(9)];f=fishtoy(g.h,(0,-.05,.62),.6,(.35,.55,.75));c=S_(((.1,-3.9,1.35),(0,0,1.25)),((0,-3.3,1.35),(0,0,1.28)),38)
@@ -59,7 +59,7 @@ def bedtime():
     def u(k,t,T): h.sit((.9,-.2),(.9,-.2),head=(0,.05,-.35));h.face('happy',0,h.idle(T));h.look(-.7);m.pose((.2,.2),(1.3,-.2),head=(.08,.05*sin(T*2),0));m.face('happy',0,m.idle(T));m.look(.6);c(k,T)
     return u
 def mlove():
-    nightroom();h=captain((.30,-.12,.50),-.3,hat=False);m=mom((-.42,-.45,0),.40);D=Dust((0,-.3,1.),40,(.7,.3,.8),(1,.45,.45),7);c=S_(((-.2,-3.0,1.5),(-.08,0,1.38)),((-.2,-2.4,1.5),(-.10,0,1.42)),39)
+    nightroom();h=captain((.30,-.12,.50),-.3,hat=False);m=mom((-.62,-.40,0),.45);D=Dust((0,-.3,1.),40,(.7,.3,.8),(1,.45,.45),7);c=S_(((-.2,-3.7,1.5),(-.10,0,1.34)),((-.2,-3.1,1.5),(-.12,0,1.38)),39)
     def u(k,t,T): D(T,1);h.sit((.8,-.2),(.8,-.2),head=(0,-.05,-.45));h.face('happy',0,1,'happy');m.pose((.2,.2),(1.2,-.3),head=(.06,.05*sin(T*2),0));say(m,'M',T,'happy');m.look(.5);c(k,T)
     return u
 def smiled():
@@ -67,7 +67,7 @@ def smiled():
     def u(k,t,T): h.pose((.3,.5),(.3,.5),z=.03*bounce(T,2)*(k<.5));say(h,'K',T,'joy' if k<.5 else 'neutral');b.pose((.1,.1),(2.2*ease(k*3-1),-.2),head=(0,.12*ease(k*3-1),0));b.face('neutral',0,b.idle(T));b.look(.3,.8);c(k,T)
     return u
 def bobwait():
-    square(ox=.9);b=folk(0,(.32,.0,0),-.15);h=captain((-.75,.1,0),.5);q=word('?',(.95,.1,2.0),.5,mat('qm',(.95,.06,.03),.5,emit=.5),ext=.03);c=S_(((.1,-3.6,1.35),(.02,0,1.32)),((.2,-2.6,1.35),(.18,0,1.35)),38)
+    square(ox=.9);b=folk(0,(.32,.0,0),-.15);h=captain((-.75,.1,0),.5);q=word('?',(.80,.1,2.2),.5,mat('qm',(.95,.06,.03),.5,emit=.5),ext=.03);c=S_(((.1,-3.6,1.35),(.02,0,1.32)),((.2,-2.6,1.35),(.18,0,1.35)),38)
     def u(k,t,T): b.pose((.4,.3+.3*sin(T*6)),(1.5,.0+.2*sin(T*5)),head=(0,.08*sin(T*3),0));b.face('neutral',.7*bounce(T,3.3)*(k<.92));q.rotation_euler=(pi/2,.25*sin(T*4),0);h.pose((.1,.1),(.1,.1),head=(0,0,.2));say(h,'K',T,'neutral' if k<.6 else 'shock');h.face('neutral' if k<.6 else 'shock',0);h.look(.7);c(k,T)
     return u
 def ohno():
@@ -104,7 +104,7 @@ def runs():
     square('dusk',ox=.6);m=pj((0,0,0));sl=[box((0,-.12,-.28),(.26,.36,.14),mat('slp',(.95,.45,.60),.9),q,.05) for q in m.leg] if hasattr(m,'leg') else 0;D=Dust((0,.5,.1),40,(.6,.4,.3),(.95,.85,.75),6);c=S_(((.6,-4.0,.9),(0,0,1.2)),((.2,-3.4,1.0),(0,0,1.25)),36)
     def u(k,t,T): q=sin(T*2*pi*2.4);D(T*1.5,1.2);m.r.location.y=1.8-1.7*k;m.pose((1.3*q,.2),(-1.3*q,.2),-1.*q,1.*q,lean=(.25,0,0),z=.09*abs(cos(T*2*pi*2.4)));m.face('angry',0);c(k,T)
     return u
-def stage(x=0,y=0): box((x,y,.14),(1.6,1.1,.28),mat('stg',(.55,.28,.10),.7),None,.03);cyl((x,y-.38,.74),.02,.95,mat('steel',(.6,.62,.66),.2,1));return sph((x,y-.40,1.24),(.07,.07,.085),mat('micb',(.05,.05,.06),.4))
+def stage(x=0,y=0): box((x,y,.14),(1.6,1.1,.28),mat('stg',(.55,.28,.10),.7),None,.03);cyl((x,y-.38,.68),.02,.83,mat('steel',(.6,.62,.66),.2,1));return sph((x,y-.40,1.10),(.06,.06,.075),mat('micb',(.05,.05,.06),.4))
 def square_():
     square('dusk',ox=.6);stage(0,.4);m=pj((0,.6,.28));a_=Al((1.0,1.9,0),1.05);X=[folk(0,(-1.2,-.6,0),pi-.5),folk(1,(1.2,-.7,0),pi+.5)];c=S_(((-.6,-5.6,1.6),(0,0,1.5)),((.2,-4.8,1.5),(0,0,1.55)),36)
     def u(k,t,T): a_(0,T);m.r.location=(-1.6+1.6*ease(k*1.6),.6,.28*(k>.32));m.walk(T,2.4,.6);m.face('angry',0);[p.face() for p in X];c(k,T)
@@ -114,8 +114,8 @@ def mic():
     def u(k,t,T): m.pose((1.1,-.25),(1.1,-.25),head=(-.04,0,0));m.face('neutral' if k<.6 else 'angry',0,m.idle(T));c(k,T)
     return u
 def loves():
-    square('dusk',ox=.6);stage(0,.0);m=pj((0,.15,.28));a_=Al((.95,1.5,0),1.15,pole=2.0);W=word('I LOVE MY SON!',(0,.9,2.95),.30,mat('lvs',(1,.30,.35),.5,emit=.8),ext=.04);W.data.offset=.01;L=light((0,-1.6,2.4),(0,0,1.6),30,.5,(1,.8,.55));H_=[P for P in()];c=S_(((0,-3.6,1.3),(0,0,1.75)),((0,-4.4,1.4),(0,0,1.85)),38)
-    def u(k,t,T): on=float(t>1.15);a_(on,T);m.pose((.4,2.0),(.4,2.0),head=(-.10,.05*sin(T*8),0),z=.05*bounce(T,3));say(m,'M',T,'joy',eyes='open');W.scale=(max(.001,back(k*6)),)*3;c(k,T);lib.S.camera.location.x+=.04*on*sin(T*60);lib.S.camera.location.z+=.03*on*sin(T*47)
+    square('dusk',ox=.6);stage(0,.0);m=pj((0,.15,.28));a_=Al((1.15,2.2,0),1.15,pole=2.0);W=word('I LOVE MY SON!',(0,.3,2.75),.30,mat('lvs',(1,.30,.35),.5,emit=.8),ext=.04);W.data.offset=.01;L=light((0,-1.6,2.4),(0,0,1.6),30,.5,(1,.8,.55));H_=[P for P in()];c=S_(((0,-3.6,1.3),(0,0,1.75)),((0,-4.4,1.4),(0,0,1.85)),38)
+    def u(k,t,T): on=float(t>1.15);a_(on,T);m.pose((.4,2.0),(.4,2.0),head=(-.10,.05*sin(T*8),0),z=.05*bounce(T,3));say(m,'M',T,'joy',eyes='open');W.scale=(max(.001,back(k*6)),)*3;W.hide_render=on>0;c(k,T);lib.S.camera.location.x+=.04*on*sin(T*60);lib.S.camera.location.z+=.03*on*sin(T*47)
     return u
 def loud():
     square('dusk',ox=.6);a_=Al((0,.3,0),1.7,pole=.9);X=[folk(0,(-1.0,-.1,0)),folk(5,(1.0,-.1,0))];D=Dust((0,.2,1.2),70,(1.4,.6,1.4),(1,.75,.4),7);c=S_(((0,-4.4,1.2),(0,0,1.65)),((0,-3.6,1.2),(0,0,1.75)),36)
@@ -140,7 +140,7 @@ def fridge():
     def u(k,t,T): h.pose((.1,.1),(2.2,-.15),head=(0,.10,.1));say(h,'K',T,'neutral' if k<.6 else 'sad');h.look(.8*(k<.5),.4);q.rotation_euler=(pi/2,.12*sin(T*9),0);c(k,T)
     return u
 def truther(mk,sgn,face,pose_,at=1.1):
-    square('dusk',ox=.6);stage(0,.0);p=mk((0,.15,.28));a_=Al((.95,1.4,0),1.05,pole=2.0);b=bub(sgn,-.12,2.72,1.75,.42,.20,.5);L=light((0,-1.6,2.4),(0,0,1.6),24,.5,(1,.8,.55));c=S_(((0,-3.9,1.4),(.05,0,1.62)),((0,-3.3,1.4),(.05,0,1.68)),38)
+    square('dusk',ox=.6);stage(0,.0);p=mk((0,.15,.28));a_=Al((.95,1.4,0),1.05,pole=2.0);b=bub(sgn,-.12,2.78,1.62,.36,.145,.5);L=light((0,-1.6,2.4),(0,0,1.6),24,.5,(1,.8,.55));c=S_(((0,-3.9,1.4),(.05,0,1.62)),((0,-3.3,1.4),(.05,0,1.68)),38)
     def u(k,t,T): on=float(k>at);a_(on,T);pose_(p,T,on);p.face(face if not on else 'shock' if at<1 else face,.6*bounce(T,3)*(not on));b.scale=(max(.001,back((k-.25)*6)),)*3;c(k,T);lib.S.camera.location.x+=.025*on*sin(T*60)
     return u
 def gpjoke(): return truther(grandpa,'MY JOKES ARE TERRIBLE!','sad',lambda p,T,o:p.pose((.9,-.1),(2.3,.1),head=(0,.05*sin(T*5),0)),.78)
@@ -154,11 +154,11 @@ def silent():
     def u(k,t,T): a_(0,T);a_.b.rotation_euler=(0,.18*ease(k*2),0);[setattr(o,'location',(.7*sin(i*2+T*.6),-.2,1.3+.4*sin(i+T))) for i,o in enumerate(cr)];c(k,T)
     return u
 def aww():
-    square('dusk',ox=.6);g=bgreg((0,.1,0));X=[folk(0,(-.75,.15,0),.5),folk(1,(.75,.15,0),-.5)];h=captain((-.30,-.60,0),.3);D=Dust((0,0,.6),50,(1.,.3,1.4),(1,.45,.45),7);c=S_(((0,-3.8,1.35),(0,0,1.2)),((0,-3.2,1.35),(0,0,1.22)),38)
+    square('dusk',ox=.6);g=bgreg((.12,-.1,0));X=[folk(0,(-.65,.45,0),.5),folk(1,(.85,.35,0),-.5)];light((0,-2.2,2.),(0,0,1.),30,.6,(1,.85,.65));h=captain((-.78,-.60,0),.4);D=Dust((0,0,.6),50,(1.,.3,1.4),(1,.45,.45),7);c=S_(((0,-3.8,1.35),(0,0,1.2)),((0,-3.2,1.35),(0,0,1.22)),38)
     def u(k,t,T): D(T,1);g.pose((.2,.2),(.2,.2),head=(0,.06*sin(T*3),0));g.face('cry',0,1,'happy');g.tear(T,1);[(p.pose((1.2,-.2),(1.2,-.2),lean=(0,.12*(1 if p.x0.x<0 else -1),0)),p.face('happy',0,1,'happy')) for p in X];h.pose((.3,.4),(.3,.4),head=(0,.1,0));say(h,'K',T,'happy');c(k,T)
     return u
 def allnight():
-    square('dusk',ox=.6);a_=Al((0,1.6,0),1.3,pole=1.7);X=[folk(0,(-1.0,.1,0)),folk(1,(1.0,.1,0)),folk(5,(-.45,.5,0)),folk(2,(.55,.6,0)),grandpa((-.6,-.7,0)),greg((.7,-.7,0))];B_=[bub(s,x,z,w,.30,.14,-.2) for s,x,z,w in(('I like onions',-.62,1.95,.95),("I'm scared of ducks",.45,2.2,1.30))];c=S_(((0,-4.6,1.5),(0,0,1.65)),((0,-4.2,1.5),(0,0,1.7)),37)
+    square('dusk',ox=.6);a_=Al((0,1.6,0),1.3,pole=1.7);X=[folk(0,(-1.0,.1,0)),folk(1,(1.0,.1,0)),folk(5,(-.45,.5,0)),folk(2,(.55,.6,0)),grandpa((-1.35,1.0,0)),greg((1.4,1.0,0))];B_=[bub(s,x,z,w,.30,.14,-.2) for s,x,z,w in(('I LIKE ONIONS',-.52,1.98,1.05),("I'M SCARED OF DUCKS",.32,2.32,1.5))];c=S_(((0,-4.6,1.5),(0,0,1.65)),((0,-4.2,1.5),(0,0,1.7)),37)
     def u(k,t,T): a_(1,T);cheer(X,T,'joy',.8);[setattr(b,'scale',(max(.001,back((k-.3*i)*5)),)*3) for i,b in enumerate(B_)];c(k,T)
     return u
 def broken():

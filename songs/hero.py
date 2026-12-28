@@ -143,7 +143,7 @@ class Hero:
             g=emp(loc,s.h);G=mat('goldc',(1,.62,.16),.18,1);L=mat('shc',TH['round'],.08,emit=.15)
             for d in(-1,1): cyl((.135*d,-.395,.430),.105,.018,L,g,(pi/2,0,0));tor((.135*d,-.40,.430),.108,.010,G,g,(pi/2,0,0));cap((.24*d,-.385,.455),(.385*d,-.02,.45),.010,G,g)
             cap((-.035,-.402,.44),(.035,-.402,.44),.010,G,g);return g
-        g=emp(loc,s.h);bk=mat('shd',(.004,.004,.006),.06);G=mat('goldc',(1,.62,.16),.18,1)
+        g=emp(loc,s.h);bk=mat('shd',(.004,.004,.006),.06);bk.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=.10;G=mat('goldc',(1,.62,.16),.18,1)
         for d in(-1,1): box((.135*d,-.40,.425),(.225,.035,.205),bk,g,bev=.07);cap((.24*d,-.385,.455),(.385*d,-.02,.45),.012,G,g)
         cap((-.05,-.402,.465),(.05,-.402,.465),.013,G,g);return g
     def _hood(s,H,m,h0):

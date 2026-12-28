@@ -16,3 +16,4 @@ episodes/*/models
 *.tmp.jpg
 .venv/
 episodes/*/frames
+songs/out/

@@ -8,7 +8,10 @@ def _tex(name,W,b,hot=(),states=False):
     """paints lon0,lon1,lat0,lat1 as a flat map; big render, small file"""
     x0,x1,y0,y1=b;k=W/(x1-x0);H=int((y1-y0)*k);im=Image.new('RGB',(W,H),SEA);d=ImageDraw.Draw(im);P=lambda r:[((x-x0)*k,(y1-y)*k) for x,y in r];src=GEO['world'] if x1-x0>100 else GEO['europe'];lw=max(2,int(k*(.28 if x1-x0>100 else .07)))
     def col(n,r):
-        if n in hot: return HOT
+        if isinstance(hot,dict):
+            if n in hot: return hot[n]
+            if '*' in hot: return hot['*']
+        elif n in hot: return HOT
         la=sum(p[1] for p in r)/len(r)
         if n in('Antarctica','Greenland'): return ICE
         if 12<la<34 and n not in('India','Bangladesh','Myanmar','Vietnam','Laos','Thailand','Taiwan','Cuba','Haiti','Dominican Republic') or n=='Australia': return SAND
@@ -48,3 +51,10 @@ def region(name,k,lon0,lat0,m,h=.10,p=None):
         s=c.splines.new('POLY');s.points.add(len(r)-1);s.use_cyclic_u=True
         for q,(x,y) in zip(s.points,r): q.co=((x-lon0)*111.32*cos(math.radians(lat0))*k,(y-lat0)*110.6*k,0,1)
     c.materials.append(m);o=bpy.data.objects.new('rg',c);lib.S.collection.objects.link(o);o.location=(0,0,-h/2-.008);o.parent=p;return o
+
+def world_map(name,hot,em=.35,w=3.6,W=3000,b=(-180,180,-58,82),p=None):
+    """flat political map standing upright in the xz plane, facing -y, centred on 0; pos(lon,lat) gives points on it"""
+    m=_tmat('wm'+name,_tex(name,W,b,hot),em);h=w*(b[3]-b[2])/(b[1]-b[0]);me=bpy.data.meshes.new('wm');me.from_pydata([(-w/2,0,-h/2),(w/2,0,-h/2),(w/2,0,h/2),(-w/2,0,h/2)],[],[(0,1,2,3)]);me.materials.append(m);u=me.uv_layers.new()
+    for i,c in enumerate(((0,0),(1,0),(1,1),(0,1))): u.data[i].uv=c
+    o=bpy.data.objects.new('wm',me);lib.S.collection.objects.link(o);o.parent=p
+    return o,lambda lo,la,y=-.02:((lo-b[0])/(b[1]-b[0])*w-w/2,y,(la-b[2])/(b[3]-b[2])*h-h/2)

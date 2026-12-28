@@ -17,3 +17,4 @@ episodes/*/models
 .venv/
 episodes/*/frames
 songs/out/
+town/out/

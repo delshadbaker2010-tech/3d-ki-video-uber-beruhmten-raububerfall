@@ -1,4 +1,6 @@
 # Episode queue
+
+Length rule: every video is at least 1:00 and at most 1:40. New episodes aim for 65 to 80 seconds; if a topic needs more, pick another topic.
 Rules: English voice, 3D cartoon style, ~1:30 min, 9:16, facts checked with at least two sources, nothing invented as fact.
 Checklist from the Alcatraz review: action in the first second, faces never hidden, a guess question for viewers,
 near-silence before reveals, no cropped text, open ending with an A/B question, last line spoken on screen.

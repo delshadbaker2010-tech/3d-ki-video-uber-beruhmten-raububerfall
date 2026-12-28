@@ -58,6 +58,7 @@ def arrow(a,b,m,r=.016,up=.25):
     q=[(a[0]+(b[0]-a[0])*s,a[1]-.05-up*sin(pi*s),a[2]+(b[2]-a[2])*s+.10*sin(pi*s)) for s in[j/10 for j in range(11)]];T=tube(q,r,m);T.data.bevel_factor_mapping_end='SPLINE';h=cyl(b,r*3.2,r*7,m,None,(pi/2,0,0),v=16,r2=0.);h.location=(b[0],b[1]-.03,b[2]);return T,h
 def fly(T,h,t,d,k=.45): f=ease((t-d)/k);T.data.bevel_factor_end=max(.001,f);T.hide_render=t<d;h.scale=(pops(t,d+k*.85,9),)*3
 def grow(o,t,d,k=1.,f=9): o.scale=(k*pops(t,d,f)*(1+.35*max(0,1-abs(t-d-.12)*7)*(t>d)),)*3
+NV=lambda:mat('nvt',(.012,.02,.09),.5)
 BL=lambda:mat('bll',(.35,.62,1),.4,emit=2.2)
 # ================================================================ HOOK
 def a_hook():
@@ -71,11 +72,11 @@ def a_zoom():
 # ================================================================ CAUSE
 NA=(-172,-8,12,80)
 def c_canada():
-    M=Map([(0,{U_:US,'*':GY}),(1.45,{U_:US,'Canada':GD,'*':GY})],NA,4.2,3000);c=mini(M,-98,31,.34,0,'smirk');T=M.lab('CANADA',-108,57,.26);Q=M.lab('51?',-100,66,.52,RG(),-.14,.03)
+    M=Map([(0,{U_:US,'*':GY}),(1.45,{U_:US,'Canada':GD,'*':GY})],NA,4.2,3000);c=mini(M,-98,31,.34,0,'smirk');T=M.lab('CANADA',-108,56,.24,NV());Q=M.lab('51?',-100,65,.62,NV(),-.14,.03)
     def u(p,t): M.set(t);c.pose(ra=(2.55+.12*sin(t*9),.20),re=.1,la=(.3,.1),lid=.25,look=(0,.8));c.idle(1.);c.talk(t,'smirk');grow(T,t,.9);grow(Q,t,2.55);Q.rotation_euler=(pi/2,.12*sin(t*5),0);x,_,z=M.P(-100,50);camh(mix((x-.2,-2.3,z-.4),(x,-2.75,z+.05),ease(p)),(x,0,mix(z-.1,z+.05,p)),25,t,.008+.03*M.bump(t))
     return u
 def c_green():
-    M=Map([(0,{U_:US,'Canada':GD,'*':GY}),(.42,{U_:US,'Canada':GD,'Greenland':GD,'*':GY})],NA,4.2,3000);T=M.lab('GREENLAND',-41,72.5,.17);Q=M.lab('?',-41,76.0,.40,RG(),-.12,.03);c=mini(M,-98,31,.34,-.3)
+    M=Map([(0,{U_:US,'Canada':GD,'*':GY}),(.42,{U_:US,'Canada':GD,'Greenland':GD,'*':GY})],NA,4.2,3000);T=M.lab('GREENLAND',-41,70.5,.15,NV());Q=M.lab('?',-41,75.6,.55,NV(),-.12,.03);c=mini(M,-98,31,.34,-.3)
     def u(p,t): M.set(t);c.pose(ra=(1.9,.55),re=.1,la=(.3,.1),lid=.25,look=(1,.8));c.idle(1.);grow(T,t,.45);grow(Q,t,.8);a=M.P(-90,52);b=M.P(-52,68);k=ease(t/.55);camh(mix((a[0],-2.7,a[2]),(b[0],-2.4,b[2]),k),mix((a[0],0,a[2]),(b[0],0,b[2]),k),25,t,.008)
     return u
 def c_war():
@@ -113,7 +114,7 @@ def f_money():
 BAS=[(10,50),(8,49.4),(11.5,49.6),(12.5,42),(15,37.4),(-1,52.4),(-4.6,55.5),(-6.3,36.6),(35,37),(27,39),(23.5,45),(20,52),(139.4,35.7),(127.8,26.4),(132,34),(141.4,40.7),(127,37),(128.6,35.9),(121,15),(130.9,-12.4),(133.9,-23.8),(43.1,11.5),(51.3,25.1),(50.6,26.1),(48,29.2),(54.6,24.3),(36.6,31.8),(-75.1,19.9),(-79.8,14),(-68.8,76.5),(-22.6,64),(18,59),(26,60),(145,13.5),(72.4,-7.3),(9,56),(5,52),(46,24),(-87.6,14.4),(103.8,1.3)]
 def f_bases():
     M=Map([(0,{U_:US,'*':(120,52,44)}),(2.32,{U_:US,'*':RD})]);Q=[(pin(M.P(lo,la,0),BL(),1.25),.10+.035*i) for i,(lo,la) in enumerate(BAS)];rg=[(tor(M.P(lo,la,-.05),.11,.014,RG(),None,(pi/2,0,0)),i) for i,(lo,la) in enumerate(BAS[::2])];T=big('750 BASES',(.1,-.12,M.h/2+.34),.60,BL());X=big('SURROUNDED',(.1,-.12,-M.h/2-.44),.48,RG())
-    def u(p,t): M.set(t);[grow(e,t,d,1.25,8) for e,d in Q];[setattr(o,'scale',((pops(t,2.32+.01*i,8)*(1.0+.18*sin(t*16)) if t>2.32 else .001),)*3) for o,i in rg];grow(T,t,1.15);grow(X,t,2.34);k=ease(t/1.7);a=M.P(24,44);camh(mix((a[0],-2.0,a[2]),(.1,-6.3,.0),k),mix((a[0],0,a[2]),(.1,0,.0),k),25,t,.008+.04*M.bump(t))
+    def u(p,t): M.set(t);[grow(e,t,d,1.25,8) for e,d in Q];[setattr(o,'scale',((pops(t,2.32+.01*i,8)*(1.0+.18*sin(t*16)) if t>2.32 else .001),)*3) for o,i in rg];grow(T,t,1.15);X.scale=(.001,)*3;k=ease(t/1.7);a=M.P(24,44);camh(mix((a[0],-2.0,a[2]),(.1,-6.3,.0),k),mix((a[0],0,a[2]),(.1,0,.0),k),25,t,.008+.04*M.bump(t))
     return u
 # ================================================================ STRATEGY
 def g_plan():
@@ -217,7 +218,7 @@ def p_pass():
         B.location=(0,.15,.12+2.2*(1-k));B.rotation_euler=(0,0,.5*(1-k));camh(mix((.2,-1.5,1.9),(0,-1.25,1.75),p),(0,.18,.05),27,t,.004+.05*math.exp(-abs(t-.32)*12))
     return u
 def p_free():
-    daysky();lawn();N=[('can',-.95,.9),('jpn',-.33,.6),('nga',.33,.6),('bra',.95,.9),('ger',-1.3,1.9),('ind',0,1.8),('mex',1.35,1.9)];A=[nat(n,(x,y,0),0,'grin') for n,x,y in N];F=Conf(60,3,.6);po=[(cap((x,2.7,0),(x,2.7,1.0),.05,WHT()),) for x in(-2.4,-1.6,1.6,2.4)];T=big('NO BORDERS',(0,.6,2.66),.36,GG());T2=big('NO MORE WARS',(0,.6,2.66),.31,GG())
+    daysky();lawn();N=[('can',-.95,.9),('jpn',-.33,.6),('nga',.33,.6),('bra',.95,.9),('ger',-1.3,1.9),('ind',0,1.8),('mex',1.35,1.9)];A=[nat(n,(x,y,0),0,'grin') for n,x,y in N];F=Conf(60,3,.6);po=[(cap((x,2.7,0),(x,2.7,1.0),.05,WHT()),) for x in(-2.4,-1.6,1.6,2.4)];g_=mat('dgr',(.01,.13,.03),.5);T=big('NO BORDERS',(0,.6,2.66),.36,g_);T2=big('NO MORE WARS',(0,.6,2.66),.31,g_)
     def u(p,t): F(t);[(a.pose(la=(2.8+.15*sin(t*8),.42),ra=(2.8-.15*sin(t*8),.42),le=.3,re=.3,head=(0,.1*sin(t*8+i),0)),a.idle(1.),setattr(a.root.location,'z',.09*abs(sin(t*8+i*.8)))) for i,a in enumerate(A)];(grow(T,t,.02),setattr(T2,'scale',(.001,)*3)) if t<.75 else (grow(T2,t,.78),setattr(T,'scale',(.001,)*3));camh(mix((.6,-2.4,1.2),(-.2,-2.55,1.5),ease(p)),(0,.9,1.42),25,t,.010)
     return u
 def q_evil():

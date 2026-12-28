@@ -3,6 +3,8 @@ import json,os,math
 from PIL import Image,ImageDraw
 from sets import *
 _d=os.path.dirname(os.path.abspath(__file__));GEO=json.load(open(_d+'/geo.json'))
+for _k in('world','europe'):                      # Crimea as recognised by the UN: part of Ukraine
+    GEO[_k]=[('Ukraine' if n=='Russia' and max(p[0] for p in r)<37.2 and max(p[1] for p in r)<46.6 else n,r) for n,r in GEO[_k]]
 SEA=(12,58,120);LAND=(66,124,44);SAND=(188,160,96);ICE=(226,234,238);EDGE=(238,232,206);HOT=(214,22,14)
 def _tex(name,W,b,hot=(),states=False):
     """paints lon0,lon1,lat0,lat1 as a flat map; big render, small file"""

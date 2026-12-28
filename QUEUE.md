@@ -29,8 +29,9 @@ dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crime
 12. [x] A misread note opens the Berlin Wall, 1989 (episodes/wall), funny
 13. [x] The submarine officer who said no, Cuban Missile Crisis 1962 (episodes/sub), tense
 14. [x] "Who would win?" series, part 1: America vs. the entire world, no nukes (episodes/us_world), funny
+14b. [rendering] New version of 14 with the world map as main stage (episodes/us_world2): cause, who joins, strategy, final boss, deaths, one-country world. Trump as a cartoon caricature (asked for by the owner; no invented quotes)
 15. [ ] "Who would win?" part 2: Russia attacks the USA (NATO Article 5, allies, no winner), facts already checked
-Series rule: always say it is a scenario, countries are cartoon characters, no leaders, no ongoing-war jokes, nukes part serious.
+Series rule: always say it is a scenario, world map as overview (who is against whom, step by step), cause, strategy, losses, winner; leaders only as friendly cartoon caricatures without invented quotes, no ongoing-war jokes, nukes part serious.
 Later ideas (check facts first): Nuremberg trials,
 Chernobyl 1986
 Dictator rule: never cool, never a hero, no aura points, no party symbols; name the victims' side and the crimes plainly.

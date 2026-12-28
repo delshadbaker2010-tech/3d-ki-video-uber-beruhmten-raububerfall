@@ -1,0 +1,30 @@
+"""story 5: every morning one house is gone"""
+TITLE='house'
+LINES=[('K',"In this town, every morning, one house is gone.",.18,1.),
+('K',"First the bakery. Then the school. Nobody cried about the school.",.20,1.),
+('K',"Then Greg's house.",.12,1.),
+('R',"I was still in the shower!",.26,1.),
+('K',"So the police put up a camera. The next morning, the police station was gone.",.26,1.),
+('K',"So I stayed awake. All night. With nine hot chocolates.",.26,1.),
+('K',"And at midnight, I saw it.",.45,.95),
+('K',"The house next door stood up. It had legs!",.24,1.),
+('K',"And it walked away. On its tiptoes.",.26,1.),
+('K',"I followed it. Over the hill. Through the forest. Down to the sea.",.30,1.),
+('K',"And there they were. All of them.",.30,.95),
+('K',"They were sitting around one tiny, broken, old house.",.26,.95),
+('K',"Nobody had lived there for fifty years.",.24,.94),
+('K',"It was crying.",.50,.90),
+('K',"And then I understood. They were not running away.",.26,.95),
+('K',"They just didn't want it to be alone.",.50,.94),
+('K',"So I knocked on its door. Nobody had knocked in fifty years.",.24,.97),
+('K',"I swept the floor. I fixed the roof. And I turned on the light.",.35,.97),
+('K',"And the little house smiled.",.55,.93),
+('K',"The next morning, every house was back.",.20,1.),
+('K',"Plus one.",.40,.95),
+('K',"Now my grandpa lives in it. It never cries anymore.",.22,.97),
+('K',"It only hiccups. When he tells his jokes.",.20,.97),
+('G',"It's a fish!",.40,1.),
+('K',"Oh, and the school came back too.",.24,1.),
+('K',"Come on!",.25,1.)]
+MUSIC=[(0,'fun'),(5,'soft'),(7,'fun'),(10,'sad'),(16,'warm'),(19,'fun')]
+FX=[(0,7,.1,'poof',1.),(1,2,.1,'poof',1.),(1,5,.1,'poof',1.),(1,6,-.1,'shimmer',.7),(2,1,.3,'poof',1.),(3,0,-.05,'rain',.8),(4,0,-.1,'whoosh',.7),(4,7,-.1,'whoosh',.7),(4,12,.1,'poof',1.1),(5,0,-.1,'whoosh',.5),(5,5,.0,'pop',.8),(6,1,.0,'heart',1.4),(7,4,-.1,'crash',.8),(7,6,.0,'boing',1.),(8,1,-.1,'pop',.9),(8,1,.35,'pop',.9),(8,1,.7,'pop',.9),(8,4,.0,'pop',.6),(8,4,.3,'pop',.6),(8,4,.6,'pop',.6),(9,0,-.1,'whoosh',.8),(9,3,-.1,'whoosh',.8),(9,6,-.1,'whoosh',.8),(9,9,-.1,'waves',1.),(10,0,-.1,'waves',.8),(12,0,-.1,'whoosh',.3),(13,0,-.1,'waves',.6),(16,2,.0,'crash',.35),(16,2,.25,'crash',.35),(17,0,-.1,'whoosh',.8),(17,4,.1,'crash',.4),(17,12,.0,'shimmer',1.2),(18,4,.0,'shimmer',1.),(19,0,-.1,'whoosh',.8),(20,0,.0,'boing',.9),(21,0,-.1,'whoosh',.5),(22,2,.0,'boing',1.),(23,0,.6,'boing',1.),(24,0,-.1,'whoosh',.7),(24,3,.1,'crash',.9),(25,0,-.05,'pop',1.)]

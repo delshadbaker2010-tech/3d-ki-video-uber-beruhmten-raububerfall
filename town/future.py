@@ -1,0 +1,33 @@
+"""story 6: everybody gets one message from the future"""
+TITLE='future'
+LINES=[('K',"In this town, everybody gets one message from their future.",.20,1.),
+('K',"Only one. On your tenth birthday.",.18,1.),
+('K',"Bob's message said: buy more socks.",.18,1.),
+('K',"My teacher's message said: don't eat the fish.",.10,1.),
+('K',"She ate the fish.",.26,.96),
+('K',"And Greg's message said: don't open this message.",.14,1.),
+('R',"Oops.",.30,1.),
+('K',"Then it was my turn.",.14,1.),
+('K',"Maybe I go to space. Maybe I get rich. Maybe I get a dog!",.26,1.),
+('K',"But my message only had four words.",.35,.95),
+('K',"Hug Grandpa. Right now.",.55,.88),
+('K',"I didn't understand. Grandpa was fine. He was just making soup.",.22,.97),
+('K',"But I ran.",.14,.97),
+('K',"Huss! Huss! Huss!",.20,.92),
+('K',"Through the rain. Past the school. Up the hill.",.20,1.),
+('K',"And I hugged him. Really tight.",.45,.95),
+('G',"Captain! What's wrong?",.25,.98),
+('K',"Nothing. I just missed you.",.45,.94),
+('K',"We sat there all night. And he told me every story he knew.",.30,.95),
+('K',"But nothing bad happened. Not the next day. Not the next year.",.24,.97),
+('K',"So I thought my message was broken.",.45,.95),
+('K',"Then I got old.",.30,.92),
+('K',"And one evening, a letter came. You may send one message to your past.",.30,.94),
+('K',"I could send the lottery numbers. I could warn myself about Greg.",.35,.96),
+('K',"But then I looked at his empty chair.",.55,.90),
+('K',"And I only wanted one thing. One more evening with him.",.50,.90),
+('K',"So I wrote four words.",.75,.88),
+('K',"If you still can, go and hug somebody.",.20,.92),
+('K',"Right now.",.45,.90)]
+MUSIC=[(0,'fun'),(9,'soft'),(12,'fun'),(15,'warm'),(19,'soft'),(21,'sad'),(27,'warm')]
+FX=[(0,5,-.05,'pop',1.),(1,0,-.1,'ding',.8),(2,0,-.1,'whoosh',.7),(2,4,.0,'boing',.8),(3,0,-.1,'whoosh',.7),(4,1,.0,'pop',1.),(5,0,-.1,'whoosh',.7),(6,0,.05,'crash',1.),(7,0,-.1,'shimmer',.7),(8,0,-.05,'pop',.9),(8,5,-.05,'pop',.9),(8,9,-.05,'pop',.9),(9,0,-.1,'whoosh',.5),(10,0,-.05,'heart',1.4),(10,2,-.05,'heart',1.4),(11,0,-.1,'whoosh',.5),(12,0,-.1,'whoosh',1.1),(13,0,.05,'poof',.5),(13,1,.05,'poof',.5),(13,2,.05,'poof',.5),(14,0,-.2,'rain',1.2),(14,3,-.1,'whoosh',1.),(14,6,-.1,'whoosh',1.),(15,0,-.1,'crash',.35),(15,3,.0,'shimmer',.8),(18,0,-.1,'whoosh',.4),(19,0,-.1,'whoosh',.5),(20,0,-.1,'pop',.6),(21,0,-.2,'fade',1.),(22,3,-.05,'pop',.8),(23,0,-.05,'pop',.7),(23,5,-.05,'pop',.7),(24,0,-.1,'whoosh',.3),(26,0,-.1,'ding',.5),(26,4,.2,'shimmer',.7),(27,0,-.1,'shimmer',.8)]

@@ -27,12 +27,12 @@ def words(x,text):
 if __name__=='__main__':
     t=.12;X=np.zeros(SR*200);J=[];FP=24;E={k:np.zeros(FP*200) for k in V}
     for i,(k,txt,ps,sp) in enumerate(ST.LINES):
+        tx=txt
+        for a,b in SAY.items(): tx=tx.replace(a,b)
         if k=='C':
-            q=[say(a,b,.95,txt,sp) for a,b in((2,0),(16,0),(4,3),(15,2))];m_=int(np.median([len(y) for y in q]));q=[np.interp(np.linspace(0,len(y)-1,m_),np.arange(len(y)),y) for y in q];d=m_+1500;x=np.zeros(d);r=np.random.default_rng(1)
+            q=[say(a,b,.95,tx,sp) for a,b in((2,0),(16,0),(4,3),(15,2))];m_=int(np.median([len(y) for y in q]));q=[np.interp(np.linspace(0,len(y)-1,m_),np.arange(len(y)),y) for y in q];d=m_+1500;x=np.zeros(d);r=np.random.default_rng(1)
             for y in q: o=r.integers(0,900);x[o:o+len(y)]+=y*.5
         else:
-            tx=txt
-            for a,b in SAY.items(): tx=tx.replace(a,b)
             x=say(*V[k],tx,sp)
         w,d,h,rec=words(x,txt);a=int(t*SR);X[a:a+len(x)]+=x
         e=np.sqrt(np.convolve(x**2,np.ones(1600)/1600,'same'))[::SR//FP]/.16;f=round(t*FP);E[k][f:f+len(e)]=np.maximum(E[k][f:f+len(e)],np.clip(e,0,1.2))

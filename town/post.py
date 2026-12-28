@@ -32,7 +32,7 @@ Q=importlib.import_module(n+'_shots');CUTS=[a for _,a,_ in render.plan(n,Q)]
 if __name__=='__main__':
     if len(sys.argv)>2: cv2.imwrite(O+'post.jpg',cv2.resize(np.hstack([np.frombuffer(frame(int(k)),np.uint8).reshape(H,W,3) for k in sys.argv[2:]]),None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA));sys.exit()
     r=subprocess.run(['ffmpeg','-hide_banner','-i',O+'mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;g=-14-float(re.findall(r'I:\s+(-[\d.]+) LUFS',r)[-1])
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','%dx%d'%(W,H),'-r','24','-i','-','-i',O+'mix.wav','-c:v','libx264','-preset','medium','-crf','18','-maxrate','12M','-bufsize','24M','-pix_fmt','yuv420p','-af','volume=%.2fdB,alimiter=limit=0.80:level=0,aresample=48000'%g,'-c:a','aac','-b:a','192k','-movflags','+faststart','-t','%.4f'%(N/24),D+'/out/%s.mp4'%n],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','%dx%d'%(W,H),'-r','24','-i','-','-i',O+'mix.wav','-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-pix_fmt','yuv420p','-af','volume=%.2fdB,alimiter=limit=0.80:level=0,aresample=48000'%g,'-c:a','aac','-b:a','192k','-movflags','+faststart','-t','%.4f'%(N/24),D+'/out/%s.mp4'%n],stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for f in pool.imap(frame,range(N),chunksize=4): p.stdin.write(f)
     p.stdin.close();sys.exit(p.wait())

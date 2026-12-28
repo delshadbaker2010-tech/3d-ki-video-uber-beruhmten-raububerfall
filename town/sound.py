@@ -28,6 +28,7 @@ FXS=dict(
  whoosh=lambda:(lambda k:fl(fl(nz(.4),3200),300,'high')*np.sin(np.pi*k/.4)**2*1.3)(q(.4)),
  laugh=lambda:sum(np.r_[np.zeros(int(r_*sr)),(lambda k:(2*((f*(1+.05*np.sin(k*9)))*k%1)-1)*np.maximum(0,np.sin(tau*5.2*k))**2*np.exp(-k*1.6))(q(1.3)),np.zeros(int((.3-r_)*sr))][:int(1.55*sr)] for f,r_ in((170,.0),(235,.08),(310,.15),(205,.22)))*0,
  ding=lambda:bell(88,1.2),
+ alarm=lambda:(lambda k:np.tanh(3*np.sin(tau*(740+190*(np.sin(tau*3*k)>0))*k))*np.minimum(1,k*80)*np.minimum(1,(1.1-k)*14)*.22)(q(1.1)),
  crash=lambda:sum(np.exp(-q(.7)*a)*np.sin(tau*f*q(.7)) for f,a in((2310,9),(3170,12),(4630,15),(1520,11)))*.4+fl(nz(.7),3500,'high')*np.exp(-q(.7)*22),
  heart=lambda:np.r_[np.sin(tau*52*q(.16))*np.exp(-q(.16)*16),np.zeros(int(.12*sr)),np.sin(tau*46*q(.3))*np.exp(-q(.3)*13)]*1.5,
  rain=lambda:fl(nz(1.),5000)*np.minimum(1,q(1.)*8)*np.minimum(1,(1-q(1.))*8)*.35,

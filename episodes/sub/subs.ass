@@ -252,7 +252,7 @@ Dialogue: 0,0:01:18.61,0:01:18.69,C,,0,0,0,,{\pos(540,1390)}WOULD {\c&H00D7FF&\f
 Dialogue: 0,0:01:18.69,0:01:18.80,C,,0,0,0,,{\pos(540,1390)}WOULD YOU {\c&H00D7FF&\fscx108\fscy108}HAVE{\r}
 Dialogue: 0,0:01:18.80,0:01:19.04,C,,0,0,0,,{\pos(540,1390)\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}SAID{\r} NO?
 Dialogue: 0,0:01:19.04,0:01:19.72,C,,0,0,0,,{\pos(540,1390)}SAID {\c&H3A3AFF&\fscx114\fscy114}NO?{\r}
-Dialogue: 1,0:00:00.05,0:00:01.15,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}TRUE STORY
+Dialogue: 1,0:00:00.05,0:00:00.76,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}TRUE STORY
 Dialogue: 1,0:00:14.00,0:00:15.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H4A4AFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}BUSTED
 Dialogue: 1,0:00:17.30,0:00:19.50,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H4A4AFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}THAT'S NOT GOOD
 Dialogue: 1,0:00:22.70,0:00:23.55,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H4A4AFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}NO A/C. NO WIFI.

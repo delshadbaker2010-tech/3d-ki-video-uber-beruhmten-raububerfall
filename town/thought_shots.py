@@ -43,8 +43,8 @@ def cat1():
     def u(k,t,T): b.scale=(max(.001,.75*back(k*4-1.)),)*3;tl.rotation_euler=(0,.5*sin(T*3),0);h.rotation_euler=(-.05,.06*sin(T*1.5),0);c(k,T)
     return u
 def greg1():
-    square(ox=-.6);g=greg((0,0,0));h=captain((-.85,-.2,0),.7);c=S_(((0,-3.6,1.3),(0,0,1.25)),((.05,-2.4,1.4),(.02,0,1.45)),38)
-    def u(k,t,T): g.pose((.1,.1),(.1,.1));g.face('neutral',0,g.idle(T));h.pose((.1,.1),(1.9,-.6),head=(0,.15,0));say(h,'K',T,'neutral');h.look(.8);c(k,T)
+    square(ox=-.6);g=greg((0,0,0));h=captain((-1.0,-.05,0),.7);c=S_(((-.1,-3.8,1.3),(-.12,0,1.25)),((0,-2.7,1.4),(-.05,0,1.40)),38)
+    def u(k,t,T): g.pose((.1,.1),(.1,.1));g.face('neutral',0,g.idle(T));h.pose((.1,.1),(1.5,-.2),head=(0,.15,0));say(h,'K',T,'neutral');h.look(.8);c(k,T)
     return u
 def gregin():
     room((.96,.72,.55),(.88,.60,.45),win=None,key=1.1);w=mat('ktw',WHITE,.6);tw=emp((.9,1.2,.35),None,(0,.2,.5));tor((0,0,0),.32,.13,mat('tyre',(.08,.08,.09),.9),tw);N=[(lambda e:(sph((0,0,0),(.13,.09,.10),mat('ktx',INK),e,seg=16),cyl((.11,0,.28),.022,.55,mat('ktx'),e),e)[-1])(emp((0,0,0))) for _ in range(3)];g=greg((0,.2,0));g.r.scale=(.5,)*3;c=S_(((0,-4.2,1.5),(0,0,1.1)),((0,-3.8,1.4),(0,0,1.05)),38)
@@ -142,10 +142,10 @@ def okay():
     def u(k,t,T): h.pose((.1,.1),(.1,.1),head=(0,.12*ease(k*2),0));say(h,'K',T,'happy');c(k,T)
     return u
 def hungry():
-    square('dusk',ox=.6);h=captain((-.45,-.2,0),.1);g=greg((.35,.0,0),-.1);light((0,-2.,2.),(0,0,1.),26,.5,(1,.85,.65));c=S_(((.1,-3.0,1.3),(.05,0,1.22)),((.15,-2.7,1.3),(.08,0,1.24)),39)
+    square('dusk',ox=.6);h=captain((-.45,-.2,0),.1);g=greg((.35,.0,0),-.1);light((0,-2.,2.),(0,0,1.),26,.5,(1,.85,.65));c=S_(((.1,-3.7,1.3),(.0,0,1.2)),((.1,-3.4,1.3),(.0,0,1.2)),39)
     def u(k,t,T): x=ease(k*4);g.r.location.x=1.3-.9*x;g.pose((.1,.1),(.9,-.4),head=(0,.05,0));say(g,'R',T,'sad');h.pose(head=(0,0,.35));h.face('neutral',0,h.idle(T));h.look(.9);c(k,T)
     return u
 def notgreg():
-    square('dusk',ox=.6);h=captain((-.45,-.2,0),.1);g=greg((.40,.0,0),-.1);light((0,-2.,2.),(0,0,1.),26,.5,(1,.85,.65));c=S_(((.0,-2.9,1.3),(0,0,1.22)),((-.1,-2.5,1.3),(-.08,0,1.24)),39)
+    square('dusk',ox=.6);h=captain((-.45,-.2,0),.1);g=greg((.40,.0,0),-.1);light((0,-2.,2.),(0,0,1.),26,.5,(1,.85,.65));c=S_(((.0,-3.5,1.3),(0,0,1.2)),((0,-3.1,1.3),(0,0,1.22)),39)
     def u(k,t,T): g.pose((.1,.1),(.1,.1),head=(.1,0,.1));g.face('sad',0,g.idle(T));g.look(-.6);h.pose((.1,.1),(2.1,-.35),head=(.06,.04,0));say(h,'K',T,'neutral','shut' if k>.5 else None);h.look(.5);c(k,T)
     return u

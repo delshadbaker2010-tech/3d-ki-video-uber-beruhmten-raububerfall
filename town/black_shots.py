@@ -180,7 +180,7 @@ def carried():
     def u(k,t,T): s(T*1.3);r(T);D(T*1.5,1.6);e.location=(0,3.4,1.05+.55*sin(pi*min(1,k*1.1))+.5*s.h(0,3,T));e.rotation_euler=(.12*sin(T*2.5),.14*sin(T*2.),.1);c(k,T)
     return u
 def sorry_():
-    square(ox=.4);b=hatdark(mr((0,.35,0)));X=[folk(0,(-.95,-.2,0),.9),folk(1,(.95,-.2,0),-.9),folk(5,(-1.4,1.0,0),.6),folk(6,(1.4,1.0,0),-.6)];w=[word('SORRY',(x,-.1,z),.22,mat('awt2',(.10,.35,.85),.5),ext=.02) for x,z in((-.85,2.0),(.85,2.1),(0,2.75))];c=S_(((.1,-4.6,1.4),(0,0,1.4)),((0,-3.9,1.4),(0,0,1.45)),37)
+    square(ox=.4);b=hatdark(mr((0,.35,0)));X=[folk(0,(-.95,-.2,0),.9),folk(1,(.95,-.2,0),-.9),folk(5,(-1.4,1.0,0),.6),folk(6,(1.4,1.0,0),-.6)];w=[word('SORRY',(x,-.1,z),.22,mat('awt2',(1,.72,.08),.5,emit=.6),ext=.02) for x,z in((-.85,2.0),(.85,2.1),(0,2.75))];c=S_(((.1,-4.6,1.4),(0,0,1.4)),((0,-3.9,1.4),(0,0,1.45)),37)
     def u(k,t,T): b.pose((.05,.1),(.05,.1),head=(.05,0,.2*sin(T*2)));b.face('shock' if k<.5 else 'neutral',0,b.idle(T));[(p.pose((.9,-.3),(.9,-.3),head=(.35,0,0),lean=(.25,0,0)),p.face('sad',0,1,'shut')) for p in X];[setattr(o,'rotation_euler',(pi/2,.1*sin(T*4+i),0)) for i,o in enumerate(w)];c(k,T)
     return u
 def smiles():

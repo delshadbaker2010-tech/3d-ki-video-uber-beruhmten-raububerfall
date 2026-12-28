@@ -6,6 +6,20 @@ Senkrechte Kurzgeschichten (1080x1920) mit fester Hauptfigur: **Captain**, der J
 |---|---|---|
 | 1 | `forget.py` | Wer vergessen wird, verschwindet |
 | 2 | `gta.py` | Alle spielen GTA 6, außer Captain |
+| 3 | `power.py` | Alle bekommen Superkräfte, außer Captain |
+| 4 | `six.py` | Niemand darf 6-7 sagen |
+| 5 | `house.py` | Jeden Morgen verschwindet ein Haus |
+| 6 | `future.py` | Jeder bekommt eine Nachricht aus der Zukunft |
+| 7 | `truth.py` | Niemand darf die Wahrheit sagen |
+| 8 | `black.py` | Der Bösewicht rettet die Stadt |
+| 9 | `window.py` | Niemand darf nachts aus dem Fenster sehen |
+| 10 | `secret.py` | Alle kennen ein Geheimnis, nur Captain nicht |
+| 11 | `thought.py` | Captain hört Gedanken |
+| 12 | `name.py` | Niemand darf seinen Namen sagen |
+| 13 | `deed.py` | Jede gute Tat schenkt einen Tag |
+| 14 | `invis.py` | Mit 18 wird man unsichtbar |
+| 15 | `dream.py` | Jeder Traum wird am Morgen wahr |
+| 16 | `task.py` | Jeder bekommt eine geheime Aufgabe |
 
 Je Folge: `<name>.py` (Text, Musikstimmung, Geräusche) und `<name>_shots.py` (Szenen).
 
@@ -14,5 +28,7 @@ Je Folge: `<name>.py` (Text, Musikstimmung, Geräusche) und `<name>_shots.py` (S
 3. `bash queue.sh <name>` – alle Bilder rechnen (kann fortgesetzt werden)
 4. `python3 sound.py <name>` – eigene Musik und Geräusche
 5. `python3 post.py <name>` – Farben, Untertitel, `out/<name>.mp4`
+
+Mehrere Folgen: Namen in `out/list.txt`, dann `bash chain.sh`. Einen Satz neu sprechen: `patchline.py`. Fertiges Video prüfen: `check.py`.
 
 `town.py`: Figuren und Orte. Schrift: Fredoka (OFL).

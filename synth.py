@@ -57,7 +57,8 @@ def cutfx():
         if k=='zoom': add(fx,riser(.7),a-.7,.16);add(fx,boom(1.2),a,.55)
         if k=='flash': add(fx,riser(.9),a-.9,.18);add(fx,boom(),a,.75);add(fx,metal(.6,.8),a,.12)
         if k=='black': add(fx,boom(1.5),a,.55);add(fx,whoosh(.6)[::-1],a-.45,.2)
-def master(end_at,mutes=()):
+def master(end_at,mutes=(),comp=.45,duck=0.):
+    """comp: how much the voice is evened out (.45 flat narrator, .2 keeps whispers quiet and shouts loud); duck: extra dip of the music under quiet speech"""
     global mus,fx
     e=end_at
     # ---------- space
@@ -66,9 +67,10 @@ def master(end_at,mutes=()):
     # ---------- voice: warmth, presence, compression, a touch of room
     v,_=sf.read('voice.wav');v=resample_poly(v,2,1);vo=np.zeros(N);vo[:min(N,len(v))]=v[:N];vo=fl(vo,70,'high')
     bp=lambda x,a,b:sosfiltfilt(butter(1,(a,b),'band',fs=sr,output='sos'),x)
-    vo=vo+.45*bp(vo,95,230)+.30*bp(vo,2600,5200);en=np.sqrt(np.maximum(1e-9,sosfiltfilt(butter(1,18,fs=sr,output='sos'),vo**2)));vo*=np.minimum(3.,(np.maximum(en,.02)/.12)**-.45);vo/=np.abs(vo).max()
+    vo=vo+.45*bp(vo,95,230)+.30*bp(vo,2600,5200);en=np.sqrt(np.maximum(1e-9,sosfiltfilt(butter(1,18,fs=sr,output='sos'),vo**2)));vo*=np.minimum(3.,(np.maximum(en,.02)/.12)**-comp);vo/=np.abs(vo).max()
     va=np.clip(sosfiltfilt(butter(1,5,fs=sr,output='sos'),np.abs(vo))/.06,0,1)[:,None]
-    mus=rv(mus,.10)*(1-.68*va);fx=rv(fx,.16)*(1-.55*va);sil=np.ones(N)
+    lv=np.clip(sosfiltfilt(butter(1,1.2,fs=sr,output='sos'),np.abs(vo))/.12,.0,1)[:,None];dk=1-duck*va*(1-lv)
+    mus=rv(mus,.10)*(1-.68*va)*dk;fx=rv(fx,.16)*(1-.55*va)*dk;sil=np.ones(N)
     def mute(a,b,to): i=(t>=a)&(t<b);sil[i]=to
     for z in mutes: mute(*z)
     sil=np.convolve(sil,np.ones(960)/960,'same');sil*=np.clip((e+.02-t)/.03,0,1)   # hard cut to silence on the last frame

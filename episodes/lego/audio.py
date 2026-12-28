@@ -1,7 +1,17 @@
 """score + comedy sound design -> mix.wav"""
 from gags import *
+import gags
+# the sounds are written on the clock of the first voice; W() moves them to the timing of the acted voice (warp.json)
+WP=json.load(open('warp.json'));_a=[x[0] for x in WP['map']];_b=[x[1] for x in WP['map']];W=lambda t:float(np.interp(t,_a,_b));S={n:t for t,n in WP['cuts']}
+raw=gags.add
+def add(b,x,at,g=1.,pan=0.): raw(b,x,W(at),g,pan)
+_ph,_bd,_bw=phonk,bed,bass_walk
+phonk=lambda a,b,*k:_ph(W(a),W(b),*k)
+bed=lambda a,b,*k:_bd(W(a),W(b),*k)
+bass_walk=lambda a,b,*k:_bw(W(a),W(b),*k)
+def long(f): return lambda a,b,*k:f(a,a+W(b)-W(a),*k)
 st=60/112/4;C=[c[0] for c in CUTS]
-def swell(at,d=1.2,g=.22): add(fx,riser(d),at-d,g)
+def swell(at,d=1.2,g=.22): raw(fx,riser(d),W(at)-d,g)
 def wind(a,b,g=.3): k=q(b-a);add(fx,env(noise(b-a,200,1100)*(.65+.35*np.sin(tau*.8*k)),.08,.12),a,g)
 thud=lambda:(np.sin(tau*(95-40*q(.25))*q(.25))+.35*fl(nz(.25),500))*np.exp(-q(.25)*17)
 def stampede(a,b,g=.5):
@@ -17,6 +27,7 @@ def slam(at,g=1.): add(fx,metal(.35,1.6),at,.35*g);add(fx,thud(),at,1.5*g)
 def jetfly(a,b,g=.4): k=q(b-a);add(fx,noise(b-a,120,2600)*np.sin(np.pi*k/(b-a))**1.3,a,g)
 def sob(at,g=.12): k=q(.55);add(fx,np.sin(tau*np.cumsum(520-240*k/.55+26*np.sin(tau*8*k))/sr)*np.sin(np.pi*k/.55)**.7,at,g)
 def horn(at,g=.2): k=q(1.4);add(fx,env(fl(sum(np.sign(np.sin(tau*f*k)) for f in(87,110)),420),.08,.4),at,g)
+wind,murmur,cheer,jetfly=map(long,(wind,murmur,cheer,jetfly))
 # ---- music
 for a,b,r,g in((0,10.0,(33,34),1.),(16.4,20.1,(33,36),1.),(23.2,30.1,(38,36),.95),(33.7,43.2,(33,36),.95),(54.95,56.1,(33,34),.8),(58.6,63.0,(33,34),1.)): phonk(a,b,st,r,g)
 for a,b,n,g,c in((10.06,16.35,(33,40,45),.55,800),(20.1,23.0,(33,34,40),.5,600),(30.2,33.6,(41,48,53,57),.5,1200),(43.3,53.3,(33,34,40),.6,520),(56.6,58.5,(38,45,50,53),.55,900)): bed(a,b,n,g,c)
@@ -31,6 +42,7 @@ def siren(a,b,g=.1): k=q(b-a);add(fx,env(fl(np.sign(np.sin(tau*np.cumsum(760+330
 def engine(a,b,g=.2,f0=55): k=q(b-a);add(fx,env(fl(np.sign(np.sin(tau*np.cumsum(f0+14*np.sin(tau*1.3*k))/sr))+.6*nz(b-a),320),.08,.15),a,g)
 def skid(at,d=.5,g=.12): k=q(d);add(fx,env((np.sin(tau*np.cumsum(1150-260*k/d+40*np.sin(tau*31*k))/sr)+.5*noise(d,900,3500)),.02,.18),at,g)
 def boo(at,g=.14): k=q(1.);add(fx,env(np.sin(tau*np.cumsum(420+170*np.sin(np.pi*k)+16*np.sin(tau*6*k))/sr),.12,.35),at,g)
+siren,engine=map(long,(siren,engine))
 s=S['a_loot'];stampede(s,s+1.7,.5);clatter(s,s+1.76,40,.22);add(fx,braam(33,1.),s+.02,.3)
 s=S['a_face'];add(fx,kaching(),s+.02,.3);add(fx,thump(),s+.24,1.1);clatter(s,s+.9,14,.15)
 s=S['b_cap'];add(fx,scratch(),s+.10,.28);add(fx,thud(),s+.32,1.9);add(fx,bonk(),s+.32,.35);add(fx,thump(),s+.74,.8)
@@ -61,4 +73,4 @@ s=S['m_step'];add(fx,slide(1.05,1700,380),s+.15,.10);clack(s+1.22,.7);add(fx,thu
 s=S['m_dmg'];add(fx,noise(1.9,900,5000),s,.10);add(fx,boom(1.3),s+.02,.5);[add(fx,thump(),s+x,1.2) for x in(.64,1.08)];sob(s+.15,.12)
 s=S['n_q'];[add(fx,tick(),s+.2+i*.25,.28) for i in range(17)];add(fx,pop(),s+.82,.4,-.5);add(fx,kaching(),s+1.0,.12);add(fx,pop(),s+1.87,.4,.5);clatter(s+1.9,s+2.5,12,.2);ding(s+3.2,.22)
 fx*=.58;mus*=.62
-master(63.0,[(22.95,23.15,.03),(47.75,47.93,.05),(54.70,54.92,.05),(56.10,56.16,.1)])
+master(END-.2,[(W(a),W(b),v) for a,b,v in((22.95,23.15,.03),(47.75,47.93,.05),(54.70,54.92,.05),(56.10,56.16,.1))],comp=.18,duck=.6)

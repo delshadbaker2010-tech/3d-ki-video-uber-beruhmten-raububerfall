@@ -53,3 +53,6 @@ Done: Antwerp, Mona Lisa, Alcatraz
 20. [ ] The golden toilet, Blenheim Palace 2019: gone in about five and a half minutes, never recovered; two men jailed 2025
 21. [ ] The maple syrup heist, Quebec 2011-12: about 3,000 t, worth almost 18 million dollars, barrels refilled with water; ringleader 8 years
 22. [ ] China vs. USA ("Who would win?" part 3), scenario
+
+## Voice (owner's wish, 28 Dec 2026)
+Emotional, never on one level: whispering, shouting, laughing, dry lines and a few "mhm"/"hmm". Recorded in one take with an expressive speech model (stage directions in [brackets], one or two cents of free credit per episode), then `acted.py` (cuts, tempo) and `align.py`. In `master()` use `comp=.18, duck=.6` so whispers stay quiet and shouts loud. New episodes: record the voice first, then set CUTS from words.json; `warp.json` is only for changing the voice after rendering.

@@ -228,6 +228,6 @@ Dialogue: 0,0:01:13.29,0:01:13.51,C,,0,0,0,,{\pos(540,1390)}YOU {\c&H00D7FF&\fsc
 Dialogue: 0,0:01:13.51,0:01:14.14,C,,0,0,0,,{\pos(540,1390)}YOU TELL {\c&H00D7FF&\fscx108\fscy108}ME{\r}
 Dialogue: 1,0:00:05.10,0:00:06.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}FUN FACT
 Dialogue: 1,0:00:09.40,0:00:10.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}THE CAUSE
-Dialogue: 1,0:00:15.80,0:00:17.30,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}DAY 1
+Dialogue: 1,0:00:15.80,0:00:16.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}DAY 1
 Dialogue: 1,0:00:20.50,0:00:21.90,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}BIG PROBLEM
 Dialogue: 1,0:00:53.60,0:00:55.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}TAKE A GUESS!

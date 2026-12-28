@@ -93,8 +93,8 @@ def g_bel():
     def u(p,t): M.set(t);grow(L[0],t,.1);grow(L[1],t,1.45);grow(q,t,.15);x,_,z=M.P(32,54);camh(mix((x+.3,-3.3,z+.2),(x-.1,-2.5,z+.22),ease(p)),(x,0,z+.22),25,t,.008+.03*M.bump(t))
     return u
 def g_nk():
-    M=Map([(0,{RU:RD,U_:US,'*':DK}),(.25,{RU:RD,'North Korea':OR,'*':DK})],(108,148,30,54),4.4,3000);L=[M.lab('NORTH KOREA',118.2,38.4,.125),M.lab('RUSSIA',134,49.5,.22)];x,_,z=M.P(127,40);e=emp((x,-.45,z+.68));box((0,0,0),(1.10,.02,.58),PAP(),e,bev=0,rot=(0,0,0));[text(s,(0,-.02,h),k,m,e,ext=.003) for s,h,k,m in(('DEAL 2024',.17,.12,BLK()),('ONLY IF RUSSIA',.0,.095,RED()),('IS ATTACKED',-.14,.095,RED()))]
-    def u(p,t): M.set(t);[grow(o,t,d) for o,d in zip(L,(.3,.1))];e.scale=(pops(t,1.0,7),)*3;e.rotation_euler=(0,.05*sin(t*3),0);camh(mix((x,-3.0,z+.3),(x,-2.3,z+.22),ease(p)),(x,0,mix(z+.25,z+.22,p)),25,t,.008+.03*M.bump(t))
+    M=Map([(0,{RU:RD,U_:US,'*':DK}),(.25,{RU:RD,'North Korea':OR,'*':DK})],(108,148,30,54),4.4,3000);L=[M.lab('RUSSIA',131.5,49.8,.16)];x,_,z=M.P(127,40);e=emp((x,-.45,z+.68));box((0,0,0),(1.10,.02,.58),PAP(),e,bev=0,rot=(0,0,0));[text(s,(0,-.02,h),k,m,e,ext=.003) for s,h,k,m in(('NORTH KOREA',.17,.12,BLK()),('ONLY IF RUSSIA',.0,.095,RED()),('IS ATTACKED',-.14,.095,RED()))]
+    def u(p,t): M.set(t);[grow(o,t,d) for o,d in zip(L,(.1,))];e.scale=(pops(t,.35,7),)*3;e.rotation_euler=(0,.05*sin(t*3),0);camh(mix((x,-3.0,z+.3),(x,-2.3,z+.22),ease(p)),(x,0,mix(z+.25,z+.22,p)),25,t,.008+.03*M.bump(t))
     return u
 def g_chn():
     W_((.05,.07,.13),.8);floor((.18,.13,.10),.6);c=nat('chn',(0,1.15,0),0,'grin');G_=shades(c.head);k=emp((0,.45,0));box((0,0,.42),(1.9,.55,.84),OAK(),k,bev=.03);[box((-.95+.27*i+.135,-.12,2.02),(.27,.95,.05),mat('aw%d'%(i%2),(.75,.04,.03) if i%2 else (.92,.90,.86),.7),k,bev=.01,rot=(.28,0,0)) for i in range(7)];[cap((d*.92,.15,.8),(d*.92,.15,2.1),.03,OAK(),k) for d in(-1,1)];text('SALE',(0,-.30,.42),.30,WE(1.6),k,ext=.006);r=random.Random(3);[box((x,-.05,.94),(.22,.22,.2),mat('gd%d'%i,cc,.5),k,bev=.03) for i,(x,cc) in enumerate(((-.72,(.1,.3,.7)),(-.45,(.8,.5,.1)),(.48,(.1,.5,.25)),(.74,(.6,.1,.4))))]

@@ -130,7 +130,7 @@ def nomoon():
 def catwall():
     dark();ground((.20,.24,.30));light((0,-2.2,1.6),(0,0,.5),26,.4,(.75,.8,1));box((1.05,0,1.),(.5,2.4,2.4),mat('wal2',(.62,.36,.26),.9),None,.03);e,h,tl=cat((0,0,0),pi/2,(.92,.91,.88));st=[word('*',(0,0,0),.3,mat('mmt2',(1,.8,.2),.5,emit=.8)) for _ in range(3)];c=S_(((.1,-3.9,1.),(.1,0,.66)),((.15,-3.5,1.),(.15,0,.66)),38)
     def u(k,t,T):
-        x=min(1,k/.72);hit=k>.72;e.location.x=-1.05+1.30*x-(.18*sin(pi*min(1,(k-.72)*5)) if hit else 0);e.location.z=.04*abs(sin(T*12))*(not hit);h.rotation_euler=(0,.3*sin(T*9)*hit,0);[(setattr(o,'hide_render',not hit),setattr(o,'location',(e.location.x+.45+.35*sin(T*6+i*2.1),-.35*cos(T*6+i*2.1),.95))) for i,o in enumerate(st)];c(k,T)
+        x=min(1,k/.72);hit=k>.72;e.location.x=-1.05+1.46*x-(.18*sin(pi*min(1,(k-.72)*5)) if hit else 0);e.location.z=.04*abs(sin(T*12))*(not hit);h.rotation_euler=(0,.3*sin(T*9)*hit,0);[(setattr(o,'hide_render',not hit),setattr(o,'location',(e.location.x+.45+.35*sin(T*6+i*2.1),-.35*cos(T*6+i*2.1),.95))) for i,o in enumerate(st)];c(k,T)
     return u
 def teachcat():
     dark();ground((.20,.24,.30));light((0,-2.4,1.8),(0,0,.8),34,.4,(.75,.8,1));e,h,tl=cat((.25,-.1,0),pi/2,(.92,.91,.88));p=folk(1,(-1.2,.1,0),pi/2,glasses=True);c=S_(((0,-3.9,1.2),(0,0,.95)),((0,-3.5,1.2),(0,0,.95)),38)
@@ -175,7 +175,7 @@ def mkhat(s=1.):
     for r_ in h.r.children_recursive: r_.hide_render=True
     return e
 def capped(cam,**k):
-    m,h,c=cl_(cam,cap=False,hat=False,**k);hh=mkhat(1.75);hh.parent=m.h;hh.scale=(2.45,)*3;hh.location=(0,-.02,.80);return m,h,c,hh
+    m,h,c=cl_(cam,cap=False,hat=False,**k);hh=mkhat(1.75);hh.parent=m.h;hh.scale=(2.75,3.3,2.7);hh.location=(0,-.02,.80);return m,h,c,hh
 def nobodysee():
     m,h,c,hh=capped((((-.2,-5.4,1.6),(-.12,0,1.50)),((-.15,-4.9,1.6),(-.12,0,1.52))))
     def u(k,t,T): x=ease(k*2-.6);hh.location=(0,-.10*x,.80-.62*x);m.face('open' if k<.5 else 'sleep',0,-.5,.8);h.pose((.2,.2),(1.4,-.1),head=(-.10,0,-.15));say(h,'K',T,'happy');h.look(.8,.6);c(k,T)
@@ -189,11 +189,11 @@ def lookup():
     def u(k,t,T): q=.35*ease(k*2-.3);[(p.pose((.1,.1),(.1,.1),head=(-q,0,0)),p.face('neutral',0,p.idle(T)),p.look(0,1)) for p in X];h.pose((.1,.1),(1.2,.6+.6*ease(k*2)),head=(-.6*q,0,0));say(h,'K',T,'happy');h.look(0,.8);c(k,T)
     return u
 def justsleep():
-    dark();cloudfloor();m=Moon((0,.6,.45),1.0,False,40);hh=mkhat(1.);hh.parent=m.h;hh.scale=(2.3,)*3;hh.location=(0,-.08,.34);bl=box((0,.05,.62),(1.9,1.2,.75),mat('blk',(.90,.30,.12),.9),None,.2);z=zz((.95,.3,2.4));c=S_(((.3,-5.2,1.9),(0,0,1.35)),((0,-4.4,1.8),(0,0,1.45)),37)
+    dark();cloudfloor();m=Moon((0,.6,.45),1.0,False,40);hh=mkhat(1.);hh.parent=m.h;hh.scale=(2.7,3.2,2.6);hh.location=(0,-.08,.34);bl=box((0,.05,.62),(1.9,1.2,.75),mat('blk',(.90,.30,.12),.9),None,.2);z=zz((.95,.3,2.4));c=S_(((.3,-5.2,1.9),(0,0,1.35)),((0,-4.4,1.8),(0,0,1.45)),37)
     def u(k,t,T): m.breathe(T);m.face('sleep',.3*max(0,sin(T*2)));z(T);bl.scale=(1,1,1+.03*sin(T*2)) if 0 else bl.scale;c(k,T)
     return u
 def goodnight():
-    dark();cloudfloor();m=Moon((0,.6,.45),1.0,False,46);hh=mkhat(1.);hh.parent=m.h;hh.scale=(2.3,)*3;hh.location=(0,-.08,.42);bl=box((0,.05,.62),(1.9,1.2,.75),mat('blk',(.90,.30,.12),.9),None,.2);c=S_(((0,-3.6,1.9),(0,0,1.75)),((0,-3.0,1.9),(0,0,1.82)),37)
+    dark();cloudfloor();m=Moon((0,.6,.45),1.0,False,46);hh=mkhat(1.);hh.parent=m.h;hh.scale=(2.7,3.2,2.6);hh.location=(0,-.08,.42);bl=box((0,.05,.62),(1.9,1.2,.75),mat('blk',(.90,.30,.12),.9),None,.2);c=S_(((0,-3.6,1.9),(0,0,1.75)),((0,-3.0,1.9),(0,0,1.82)),37)
     def u(k,t,T): m.face('one' if k<.75 else 'sleep',tk('O',T),0,0);m.h.rotation_euler=(0,.05*sin(T*2),0);c(k,T)
     return u
 def close_():

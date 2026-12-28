@@ -52,7 +52,7 @@ def bucket():
     return u
 def cakesit():
     p=living(g=False);g=grandpa((.35,-.05,0),-.1);e=cake(None,(.35,.42,.52),.85);D=Dust((.35,.3,.7),40,(.4,.3,.5),(.98,.60,.62),5);c=S_(((-.1,-3.9,1.4),(.2,0,1.12)),((.1,-3.4,1.4),(.25,0,1.12)),38)
-    def u(k,t,T): x=ease(k*3.4-1.5);g.r.location.y=-.05+.40*x;(g.pose((.3,.4),(.3,.4),head=(0,0,.5*sin(T*7))) if x<.6 else (g.sit((.7,.1),(.7,.1)),setattr(g.r.location,'z',.36)));x>=.6 or setattr(g.r.location,'z',0);e.scale=(.85*(1+.3*x),.85*(1+.3*x),.85*(1-.85*x));D(T*1.5,1.6*(x>.6)*(1-k));g.face('shock' if x<.6 else 'neutral',0,g.idle(T));g.look(-.8);c(k,T)
+    def u(k,t,T): x=ease(k*3.4-1.5);g.r.location.y=-.05+.40*x;g.r.location.x=-.55+.90*ease(k*3.4-.6);(g.pose((.3,.4),(.3,.4),head=(0,0,.5*sin(T*7))) if x<.6 else (g.sit((.7,.1),(.7,.1)),setattr(g.r.location,'z',.36)));x>=.6 or setattr(g.r.location,'z',0);e.scale=(.85*(1+.3*x),.85*(1+.3*x),.85*(1-.85*x));D(T*1.5,1.6*(x>.6)*(1-k));g.face('shock' if x<.6 else 'neutral',0,g.idle(T));g.look(-.8);c(k,T)
     return u
 def whatcake():
     p=living();h=captain((-.80,-.25,0),.55);e=cake(None,(.35,.34,.44),1.35,.25);c=S_(((0,-3.6,1.4),(.12,0,1.15)),((.2,-2.7,1.4),(.28,0,1.22)),38)
@@ -63,7 +63,7 @@ def bday():
     def u(k,t,T): f(T);[setattr(o.location,'z',o.location.z+.004*sin(T*3+i)) for i,o in enumerate(b)];h.pose((.3,2.),(.3,2.),z=.07*bounce(T,2.4));say(h,'K',T,'joy',eyes='open');c(k,T)
     return u
 def july():
-    square('day',ox=.8);tone((.52,.62,.78),.85,(.82,.88,.96));s=rain(90,(.95,.97,1),snow=True);h=captain((0,-.1,0),hat=False);cyl((0,0,.72),.22,.45,mat('pty',(1,.75,.05),.6),h.h,(0,.35,0),v=24,r2=.02);box((0,6,-.02),(60,40,.1),mat('snw',(.88,.92,.98),.9),None,0);c=S_(((0,-3.5,1.3),(0,0,1.2)),((0,-3.0,1.3),(0,0,1.2)),38)
+    square('day',ox=.8);tone((.52,.62,.78),.85,(.82,.88,.96));s=rain(90,(.95,.97,1),snow=True);h=captain((0,-.1,0),hat=False);cyl((0,0,.72),.22,.45,mat('pty',(1,.75,.05),.6),h.h,(0,.35,0),v=24,r2=.02);box((0,30,.005),(160,90,.1),mat('snw',(.88,.92,.98),.9),None,0);c=S_(((0,-3.5,1.3),(0,0,1.2)),((0,-3.0,1.3),(0,0,1.2)),38)
     def u(k,t,T): s(T);h.pose((1.,-.35),(1.,-.35),head=(.05,.03*sin(T*45),0));say(h,'K',T,'neutral');c(k,T)
     return u
 def listen():
@@ -71,7 +71,7 @@ def listen():
     def u(k,t,T): h.pose((.1,.1),(1.6,.2),head=(0,.18,.25),lean=(0,.10,0));say(h,'K',T,'neutral');h.look(.8);c(k,T)
     return u
 def momsays():
-    room((.95,.60,.30),(.46,.22,.09),low=(.30,.46,.36),win='night',key=.75);table(0,-.2,1.5,.7,.66);m=mom((0,.40,0));A=folk(0,(-.85,.35,0),.4);G=grandpa((.85,.38,0),-.4);box((0,-.2,.67),(.12,.12,.2),mat('lampg1',(1,.80,.45),.4,emit=6),None,.03);light((0,-.4,1.3),(0,.4,1.2),30,.3,(1,.70,.35));c=S_(((0,-3.8,1.5),(0,0,1.30)),((0,-3.1,1.5),(0,0,1.35)),38)
+    room((.95,.60,.30),(.46,.22,.09),low=(.30,.46,.36),win='night',key=.75);table(0,-.2,1.5,.7,.66);m=mom((0,.40,0));A=folk(0,(-.85,.35,0),.4);G=grandpa((.85,.38,0),-.4);box((0,-.2,.67),(.12,.12,.2),mat('lampg1',(1,.80,.45),.4,emit=6),None,.03);light((0,-.4,1.3),(0,.4,1.2),9,.4,(1,.70,.35));c=S_(((0,-3.8,1.5),(0,0,1.30)),((0,-3.1,1.5),(0,0,1.35)),38)
     def u(k,t,T): m.pose((.9,-.1),(1.9,-.3),head=(.08,.04*sin(T*4),0));say(m,'M',T,'neutral');m.look(.7*sin(T*2));[(p.pose((.8,-.1),(.8,-.1),head=(.08+.10*bounce(T,1.5)*(k>.6),0,0)),p.face('neutral',0,p.idle(T))) for p in(A,G)];c(k,T)
     return u
 def sendaway():
@@ -114,7 +114,7 @@ def lights_():
     def u(k,t,T): f(T);cheer(X,T,'joy',.6);c(k,T)
     return u
 def shrimp():
-    pier('dusk');bulbs(1.3,2.9);g=greg((0,0,0),skin=(.90,.62,.46),top=(.98,.42,.30));s=mat('shrm',(.98,.42,.30),.6);sd=mat('shrm2',(.85,.28,.18),.6);box((0,.05,.56),(.78,.70,.18),s,g.h,.08);[box((.38*d,.05,.28),(.10,.66,.55),s,g.h,.04) for d in(-1,1)];[tube([(.15*d,-.25,.64),(.35*d,-.45,.95),(.60*d,-.35,1.15)],.022,sd,g.h) for d in(-1,1)];[box((0,.02,.02+.14*i),(.62-.02*i,.52,.10),sd if i%2 else s,g.t,.04) for i in range(3)];[tube([(.30*d,-.15,.05+.13*i),(.48*d,-.28,-.02+.13*i)],.03,sd,g.t) for d in(-1,1) for i in range(3)];L=light((0,-2.,2.2),(0,0,1.),40,.6,(1,.85,.65));c=S_(((0,-3.6,1.3),(0,0,1.3)),((0,-3.0,1.3),(0,0,1.32)),38)
+    pier('dusk');bulbs(1.3,2.9);g=greg((0,0,0),skin=(.90,.62,.46),top=(.95,.24,.12));s=mat('shrm',(.95,.24,.12),.6);sd=mat('shrm2',(.75,.13,.07),.6);box((0,.05,.56),(.78,.70,.18),s,g.h,.08);[box((.38*d,.05,.28),(.10,.66,.55),s,g.h,.04) for d in(-1,1)];[tube([(.15*d,-.25,.64),(.35*d,-.45,.95),(.60*d,-.35,1.15)],.022,sd,g.h) for d in(-1,1)];[box((0,.02,.02+.14*i),(.62-.02*i,.52,.10),sd if i%2 else s,g.t,.04) for i in range(3)];[tube([(.30*d,-.15,.05+.13*i),(.48*d,-.28,-.02+.13*i)],.03,sd,g.t) for d in(-1,1) for i in range(3)];L=light((0,-2.,2.2),(0,0,1.),12,.6,(1,.85,.65));c=S_(((0,-3.6,1.3),(0,0,1.3)),((0,-3.0,1.3),(0,0,1.32)),38)
     def u(k,t,T): g.pose((.3,1.4+.4*sin(T*8)),(.3,1.4-.4*sin(T*8)),z=.05*bounce(T,2.6),lean=(0,.08*sin(T*8),0));g.face('neutral' if k<.7 else 'joy',0,g.idle(T));c(k,T)
     return u
 def momcry():
@@ -126,7 +126,7 @@ def turnar():
     def u(k,t,T): x=t>1.35;m.pose((.2,.2),(1.4*ease(k*3-.3),-.1),head=(.08,.04,0));say(m,'M',T,'happy');m.tear(T,1);m.look(-.7,-.5);h.pose((.1,.1),(.1,.1),head=(-.06,0,-.2 if not x else .1));h.face('sad' if not x else 'shock',0,h.idle(T));h.look(.7 if not x else 0,.6);c(k,T)
     return u
 def thatship():
-    pier('dusk');s=ship2((0,13,-1.),1.1);h=captain((-.7,-.9,0),pi-.3);X=[mom((.75,-.7,0),pi+.2)];gl=light((0,8,6),(0,13,2),500,2.,(1,.80,.55));c=S_(((.1,-4.8,1.6),(0,3,2.4)),((0,-4.4,1.7),(0,3,2.5)),36)
+    pier('dusk');s=ship2((0,13,-1.),1.1);h=captain((-.85,-.6,0),pi-.3);X=[mom((.95,-.4,0),pi+.2)];gl=light((0,8,6),(0,13,2),500,2.,(1,.80,.55));c=S_(((.1,-4.8,1.6),(0,3,2.4)),((0,-4.4,1.7),(0,3,2.5)),36)
     def u(k,t,T): s.location=(-1.2+1.2*ease(k),17-5.0*ease(k),-1.0+.08*sin(T*2));s.rotation_euler=(0,.03*sin(T*1.7),0);[(p.pose((.1,.1),(.1,.1),head=(-.1,0,0)),p.face()) for p in X+[h]];c(k,T)
     return u
 def deck():
@@ -158,17 +158,17 @@ def justran(): return prun()
 def hussrun(): return prun(1)
 def hugdad():
     pier('dusk');d=dad((.26,0,0),-.5);h=captain((-.30,-.12,0),.75);f=confetti(60);c=S_(((.1,-4.0,1.3),(0,0,1.18)),((0,-3.1,1.35),(0,0,1.25)),38);D=Dust((0,0,.3),60,(.9,.4,1.6),(1,.82,.45),8)
-    def u(k,t,T): x=ease(t/.35);D(T,1);f(T);h.r.location.x=-1.3+1.02*x;hugpair(d,h,T,x);h.face('cry' if k<.5 else 'happy',0,1,'open' if k<.4 else 'shut');h.tear(T,1);d.face('happy',0,1,'happy');d.tear(T,1);c(k,T)
+    def u(k,t,T): x=ease(t/.35);D(T,1);f(T);h.r.location.x=-.95+.67*x;hugpair(d,h,T,x);h.face('cry' if k<.5 else 'happy',0,1,'open' if k<.4 else 'shut');h.tear(T,1);d.face('happy',0,1,'happy');d.tear(T,1);c(k,T)
     return u
 def wassec():
     pier('dusk');bulbs(2.2,3.2);f=flags(2.4,2.8);d=dad((.42,.1,0),-.15);h=captain((-.40,-.1,0),.1);m=mom((-1.05,.45,0),.4);g=grandpa((1.15,.6,0),-.3);light((0,-2.,2.2),(0,0,1.3),30,.6,(1,.85,.65));c=S_(((0,-4.2,1.4),(0,0,1.25)),((0,-3.8,1.4),(0,0,1.28)),38)
-    def u(k,t,T): f(T);d.pose((.9,.25),(.1,.1),head=(.06,-.05,.2));d.face('happy',0,d.idle(T));d.look(-.6,-.4);h.pose((.2,.2),(.3,.5),head=(-.03,.08,0));say(h,'K',T,'happy');[(p.pose((.9,-.2),(.9,-.2)),p.face('joy',.2)) for p in(m,g)];c(k,T)
+    def u(k,t,T): f(T);d.pose((.45,.02),(.1,.1),head=(.06,-.05,.2));d.face('happy',0,d.idle(T));d.look(-.6,-.4);h.pose((.2,.2),(.3,.5),head=(-.03,.08,0));say(h,'K',T,'happy');[(p.pose((.9,-.2),(.9,-.2)),p.face('joy',.2)) for p in(m,g)];c(k,T)
     return u
 def flat():
     p=living('dusk',ch=False,g=False);table(0,-.3,1.3,.7,.62);e=cake(None,(0,-.35,.64),1.25,.16);g=grandpa((.42,.45,0),-.1);h=captain((-.48,.35,0),.1);c=S_(((0,-3.4,2.0),(0,0,1.0)),((0,-2.8,1.9),(0,0,.98)),38)
     def u(k,t,T): g.pose((.1,.1),(2.3,.0),head=(.10,.05,0));g.face('sad' if k<.5 else 'joy',0,g.idle(T));g.look(-.5,-.8);h.pose((.1,.1),(1.,-.1),head=(.12,-.06,0));say(h,'K',T,'happy');h.look(.2,-1);c(k,T)
     return u
 def best():
-    p=living('dusk',ch=False,g=False);bulbs(1.6,2.75,1.8);table(0,-.45,1.7,.6,.60);[cake(None,(x,-.5,.62),.5,.4) for x in(-.55,0,.55)];d=dad((.02,.55,0));g=grandpa((.78,.35,0),-.2);m=mom((-.76,.35,0),.2);h=captain((-.02,.0,.10));c=S_(((0,-4.2,1.5),(0,0,1.28)),((0,-3.6,1.5),(0,0,1.28)),38)
+    p=living('dusk',ch=False,g=False);bulbs(1.6,2.75,1.8);table(0,-.45,1.7,.6,.60);[cake(None,(x,-.5,.62),.5,.4) for x in(-.55,0,.55)];d=dad((.30,.45,0));g=grandpa((1.02,.55,0),-.2);m=mom((-1.02,.45,0),.2);h=captain((-.36,.05,.0));c=S_(((0,-4.2,1.5),(0,0,1.28)),((0,-3.6,1.5),(0,0,1.28)),38)
     def u(k,t,T): [(p_.pose((.5,.1),(.5,.1),head=(0,.06*sin(T*3+i),0)),p_.face('joy',.3*bounce(T+i*.2,2.4))) for i,p_ in enumerate((d,g,m))];h.pose((.3,1.9),(.3,1.9),z=.03*bounce(T,2.4));say(h,'K',T,'joy',eyes='open');c(k,T)
     return u

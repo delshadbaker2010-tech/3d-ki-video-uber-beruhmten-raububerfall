@@ -14,3 +14,4 @@ puts p ˈ ʊ t s
 curtains k ˈ ɜ ɹ t ᵊ n z
 aah ˈ ɑ ː
 shh ʃ ʃ ː
+grandmas ɡ ɹ ˈ æ n d m ˌ ɑ z

@@ -26,7 +26,7 @@ dictators, war crimes. Tone rule: comedy only where nobody was harmed; war crime
 9. [x] The Emu War, 1932: an army loses to birds (episodes/emu_war), funny (replaces Gardner)
 10. [rendering] Fortaleza tunnel, 2005, funny -> episodes/tunnel
 11. [ ] Hatton Garden, 2015, funny
-12. [rendering] A misread note opens the Berlin Wall, 1989 (episodes/wall), funny
+12. [x] A misread note opens the Berlin Wall, 1989 (episodes/wall), funny
 13. [rendering] The submarine officer who said no, Cuban Missile Crisis 1962 (episodes/sub), tense
 Later ideas (check facts first): Nuremberg trials,
 Chernobyl 1986

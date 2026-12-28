@@ -17,3 +17,4 @@ episodes/*/models
 .venv/
 episodes/*/frames
 episodes/*/frames_old/
+*.mp3

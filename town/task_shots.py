@@ -38,7 +38,7 @@ def same():
     def u(k,t,T): h.pose((1.4,-.40),(1.4,-.40),head=(.12,.03,0));say(h,'K',T,'neutral');h.look(0,-.8);c(k,T)
     return u
 def redb():
-    kitchen(ch=False);h=captain((0,-.1,0));p=paper(None,['SIT ON THE','RED BENCH.',"AT 4 O'CLOCK."],(0,-.75,.86),(0,0,0),1.05);[box((.50*d,-.74,.80),(.15,.16,.16),mat('hndc',(.86,.52,.33),.55),None,.05) for d in(-1,1)];c=S_(((0,-3.6,1.35),(0,0,1.15)),((0,-3.1,1.35),(0,0,1.12)),38)
+    kitchen(ch=False);h=captain((0,-.1,0));p=paper(None,['SIT ON THE','RED BENCH.',"AT 4 O'CLOCK."],(0,-.75,.74),(0,0,0),1.05);[box((.50*d,-.74,.68),(.15,.16,.16),mat('hndc',(.86,.52,.33),.55),None,.05) for d in(-1,1)];c=S_(((0,-3.6,1.35),(0,0,1.15)),((0,-3.1,1.35),(0,0,1.12)),38)
     def u(k,t,T): h.pose((1.35,.0),(1.35,.0),head=(.08,0,0));h.face('neutral',tk('K',T),h.idle(T));h.look(.5*sin(T*3),-.8);c(k,T)
     return u
 def clock4():
@@ -82,7 +82,7 @@ def letter():
     def u(k,t,T): h.pose((1.4,-.40),(1.4,-.40),head=(.12,.0,0));say(h,'K',T,'neutral');h.look(0,-.8);c(k,T)
     return u
 def alone():
-    lakeset('dusk');h=captain((0,-.1,0));p=paper(None,["DON'T BE",'ALONE','TODAY.'],(0,-.75,.86),(0,0,0),1.05);[box((.50*d,-.74,.80),(.15,.16,.16),mat('hndc',(.86,.52,.33),.55),None,.05) for d in(-1,1)];light((0,-3.,2.),(0,-.7,1.3),14,.5,(1,.85,.65));c=S_(((0,-3.6,1.35),(0,0,1.15)),((0,-2.9,1.35),(0,0,1.10)),38)
+    lakeset('dusk');h=captain((0,-.1,0));p=paper(None,["DON'T BE",'ALONE','TODAY.'],(0,-.75,.74),(0,0,0),1.05);[box((.50*d,-.74,.68),(.15,.16,.16),mat('hndc',(.86,.52,.33),.55),None,.05) for d in(-1,1)];light((0,-3.,2.),(0,-.7,1.3),14,.5,(1,.85,.65));c=S_(((0,-3.6,1.35),(0,0,1.15)),((0,-2.9,1.35),(0,0,1.10)),38)
     def u(k,t,T): h.pose((1.35,.0),(1.35,.0),head=(.08,0,0));h.face('sad' if k>.4 else 'neutral',0,h.idle(T));h.look(.3*sin(T*2),-.8);c(k,T)
     return u
 def sameday():

@@ -94,7 +94,7 @@ class Run:
     def __call__(s,T,v=6.5):
         s.s(T*v);h=s.h;q=sin(T*2*pi*2.3);h.pose((1.3*q,.15),(-1.3*q,.15),-1.0*q,1.0*q,head=(-.05,.05*q,0),lean=(.28,.05*q,0),z=.10*abs(cos(T*2*pi*2.3)));s.D(T*1.6,1.3)
 def runner(mood='day',cam=None,rn=0,face='neutral',txt=False,mk=None,note=True):
-    r_=Run(mood);note or [setattr(o,'hide_render',True) for o in r_.e.children_recursive];ra=rain(110) if mood=='rain' else None;x=mk() if mk else None;W=[word('HUSS!',(x_,.2,z),.25,mat('hs%d'%i,(1,.80,.15),.5,emit=.9)) for i,(x_,z) in enumerate(((-.46,1.98),(.05,2.25),(.48,1.95)))] if txt else [];c=S_(*(cam or (((.3,-4.0,1.1),(0,0,1.0)),((-.1,-3.4,1.1),(0,0,1.05)),36)))
+    r_=Run(mood);mood=='dusk' and light((0,-3.4,2.2),(0,0,1.),42,.8,(1,.84,.66));note or [setattr(o,'hide_render',True) for o in r_.e.children_recursive];ra=rain(110) if mood=='rain' else None;x=mk() if mk else None;W=[word('HUSS!',(x_,.2,z),.25,mat('hs%d'%i,(1,.80,.15),.5,emit=.9)) for i,(x_,z) in enumerate(((-.46,1.98),(.05,2.25),(.48,1.95)))] if txt else [];c=S_(*(cam or (((.3,-4.0,1.1),(0,0,1.0)),((-.1,-3.4,1.1),(0,0,1.05)),36)))
     def u(k,t,T):
         r_(T);say(r_.h,'K',T,face)
         if ra: ra(T)

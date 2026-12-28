@@ -75,7 +75,7 @@ def dishes():
     return u
 def plan():
     from truth_shots import nightroom
-    room((.40,.42,.62),(.24,.17,.15),low=(.28,.30,.48),win=None,key=.9);b=box((0,1.9,2.25),(1.7,.05,1.2),mat('envw',(.80,.68,.46),.9),None,.01);T_=['PLAN','1. FLOUR','2. PAINT'];[setattr(word(q,(0,1.86,2.60-.33*i),.24,mat('ktx',INK),None,ext=.004).data,'offset',.006) for i,q in enumerate(T_)];h=captain((-.2,-.1,0),.2);c=S_(((0,-4.0,1.4),(0,0,1.5)),((0,-3.6,1.4),(0,0,1.5)),38)
+    room((.40,.42,.62),(.24,.17,.15),low=(.28,.30,.48),win=None,key=.9);b=box((0,1.9,2.55),(1.7,.05,1.2),mat('envw',(.80,.68,.46),.9),None,.01);T_=['PLAN','1. FLOUR','2. PAINT'];[setattr(word(q,(0,1.86,2.90-.33*i),.24,mat('ktx',INK),None,ext=.004).data,'offset',.006) for i,q in enumerate(T_)];h=captain((-.2,-.1,0),.2);c=S_(((0,-4.0,1.4),(0,0,1.5)),((0,-3.6,1.4),(0,0,1.5)),38)
     def u(k,t,T): h.pose((.9,-.6),(.9,-.6),head=(.06,.04*sin(T*4),0));say(h,'K',T,'angry' if k<.5 else 'happy');h.look(.4*sin(T*3));c(k,T)
     return u
 def flour():

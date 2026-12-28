@@ -93,8 +93,8 @@ def g_bel():
     def u(p,t): M.set(t);grow(L[0],t,.1);grow(L[1],t,1.45);grow(q,t,.15);x,_,z=M.P(32,54);camh(mix((x+.3,-3.3,z+.2),(x-.1,-2.5,z+.22),ease(p)),(x,0,z+.22),25,t,.008+.03*M.bump(t))
     return u
 def g_nk():
-    M=Map([(0,{RU:RD,U_:US,'*':DK}),(.25,{RU:RD,'North Korea':OR,'*':DK})],(108,148,30,54),4.4,3000);L=[M.lab('NORTH KOREA',127,42.6,.13),M.lab('RUSSIA',134,49.5,.22)];x,_,z=M.P(127,40);e=emp((x,-.45,z-.58));box((0,0,0),(1.10,.02,.58),PAP(),e,bev=0,rot=(0,0,0));[text(s,(0,-.02,h),k,m,e,ext=.003) for s,h,k,m in(('DEAL 2024',.17,.12,BLK()),('ONLY IF RUSSIA',.0,.095,RED()),('IS ATTACKED',-.14,.095,RED()))]
-    def u(p,t): M.set(t);[grow(o,t,d) for o,d in zip(L,(.3,.1))];e.scale=(pops(t,1.0,7),)*3;e.rotation_euler=(0,.05*sin(t*3),0);camh(mix((x,-3.0,z+.3),(x,-2.2,z+.02),ease(p)),(x,0,mix(z+.2,z+.05,p)),25,t,.008+.03*M.bump(t))
+    M=Map([(0,{RU:RD,U_:US,'*':DK}),(.25,{RU:RD,'North Korea':OR,'*':DK})],(108,148,30,54),4.4,3000);L=[M.lab('NORTH KOREA',118.2,38.4,.125),M.lab('RUSSIA',134,49.5,.22)];x,_,z=M.P(127,40);e=emp((x,-.45,z+.68));box((0,0,0),(1.10,.02,.58),PAP(),e,bev=0,rot=(0,0,0));[text(s,(0,-.02,h),k,m,e,ext=.003) for s,h,k,m in(('DEAL 2024',.17,.12,BLK()),('ONLY IF RUSSIA',.0,.095,RED()),('IS ATTACKED',-.14,.095,RED()))]
+    def u(p,t): M.set(t);[grow(o,t,d) for o,d in zip(L,(.3,.1))];e.scale=(pops(t,1.0,7),)*3;e.rotation_euler=(0,.05*sin(t*3),0);camh(mix((x,-3.0,z+.3),(x,-2.3,z+.22),ease(p)),(x,0,mix(z+.25,z+.22,p)),25,t,.008+.03*M.bump(t))
     return u
 def g_chn():
     W_((.05,.07,.13),.8);floor((.18,.13,.10),.6);c=nat('chn',(0,1.15,0),0,'grin');G_=shades(c.head);k=emp((0,.45,0));box((0,0,.42),(1.9,.55,.84),OAK(),k,bev=.03);[box((-.95+.27*i+.135,-.12,2.02),(.27,.95,.05),mat('aw%d'%(i%2),(.75,.04,.03) if i%2 else (.92,.90,.86),.7),k,bev=.01,rot=(.28,0,0)) for i in range(7)];[cap((d*.92,.15,.8),(d*.92,.15,2.1),.03,OAK(),k) for d in(-1,1)];text('SALE',(0,-.30,.42),.30,WE(1.6),k,ext=.006);r=random.Random(3);[box((x,-.05,.94),(.22,.22,.2),mat('gd%d'%i,cc,.5),k,bev=.03) for i,(x,cc) in enumerate(((-.72,(.1,.3,.7)),(-.45,(.8,.5,.1)),(.48,(.1,.5,.25)),(.74,(.6,.1,.4))))]
@@ -120,11 +120,11 @@ def h_money():
     return u
 def i_car(): return w2.old.e_carrier()
 def i_broken():
-    W_((.30,.33,.38),1.,(.72,.68,.62));w=Sea(cy=9,w=40,d=40,amp=.06);clouds(26,7,5,(.6,.6,.62));e=carrier(None,1.05,(.30,.27,.24),False,False);k=mat('smk2',(.03,.03,.032),1,alpha=.55);P_=[(sph((0,0,0),(1,)*3,k,None,seg=12),i/22) for i in range(22)];w_=mat('bdg',(.88,.80,.66),.8);[box((-1.2+d*.0,-.80,.40),(.50,.03,.14),w_,e,bev=.01,rot=(0,a,0)) for d,a in((0,.7),(0,-.7))];T=[big('1',(0,.2,2.72),.62,RG(),.03),big('BROKEN SINCE 2017',(0,.2,2.36),.235,RG())];light((-5,-5,7),(0,3,1),800,.8,(1,.90,.78));light((4,-3,3),(0,3,1),200,1,(.6,.7,1))
+    W_((.30,.33,.38),1.,(.72,.68,.62));w=Sea(cy=9,w=40,d=40,amp=.06);clouds(26,7,5,(.6,.6,.62));e=carrier(None,1.05,(.30,.27,.24),False,False);k=mat('smk2',(.03,.03,.032),1,alpha=.55);P_=[(sph((0,0,0),(1,)*3,k,None,seg=12),i/22) for i in range(22)];bx=box((0,.26,2.60),(1.86,.02,.92),mat('brd',(.93,.90,.82),.8),None,bev=.03);w_=mat('bdg',(.88,.80,.66),.8);[box((-1.2+d*.0,-.80,.40),(.50,.03,.14),w_,e,bev=.01,rot=(0,a,0)) for d,a in((0,.7),(0,-.7))];T=[big('1',(0,.2,2.78),.62,mat('dkr2',(.60,.006,.006),.5,emit=.25),.03),big('BROKEN SINCE 2017',(0,.2,2.40),.205,mat('dkr2'))];light((-5,-5,7),(0,3,1),800,.8,(1,.90,.78));light((4,-3,3),(0,3,1),200,1,(.6,.7,1))
     def u(p,t):
         w.set(t);e.location=(.0,3.1,-.10+.03*sin(t*1.6));e.rotation_euler=(.10+.02*sin(t*1.7),.055,-.62)
         for o,f in P_: a=(f+t*.30)%1;o.location=(-.05+.9*a+.12*sin(f*40),3.5,1.5+2.1*a);o.scale=(.10+.42*a,)*3
-        grow(T[0],t,.62);grow(T[1],t,1.45);camh(mix((1.4,-2.4,1.1),(.1,-3.2,2.0),ease(p)),(0,3.,1.50),25,t,.015)
+        grow(T[0],t,.62);grow(T[1],t,1.45);bx.scale=(pops(t,.55,9),1,pops(t,.55,9));camh(mix((1.4,-2.4,1.1),(.1,-3.2,2.0),ease(p)),(0,3.,1.50),25,t,.015)
     return u
 def i_bruh():
     W_((.02,.03,.055),.7);floor((.12,.14,.20),.5);b=bear((0,.4,0),0,'flat');T=big('BRUH.',(0,.5,2.60),.46,Y_(2.2));light((-1.6,-2.4,3),(0,.4,1.5),210,.4,WARM);light((2,-1.8,2.4),(0,.4,1.5),110,.4,(.5,.7,1))

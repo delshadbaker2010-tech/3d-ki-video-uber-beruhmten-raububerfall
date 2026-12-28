@@ -8,8 +8,8 @@ from future_shots import kitchen,hugpair
 SH=[(0,0,'open_'),(1,0,'number'),(2,0,'nice'),(3,0,'bob'),(4,0,'bob2'),(5,0,'greg1'),(6,0,'greg2'),(7,0,'onlyone'),(7,8,'just1'),(8,0,'please'),(9,0,'fine_'),(10,0,'scared'),(10,4,'follow'),(11,0,'cats'),(11,4,'bikes'),(11,8,'helped'),(12,0,'hundred'),(13,0,'why'),(14,0,'sawit'),(15,0,'gaves'),(15,5,'hospital'),(16,0,'oldman'),(17,0,'mirror'),(18,0,'never'),(19,0,'told'),(19,4,'nightcame'),(20,0,'gave1'),(21,0,'upup'),(22,0,'stops'),(23,0,'six7'),(24,0,'again'),(25,0,'grandpa_')]
 class Num:
     """glowing number with a little heart; follows a person"""
-    def __init__(s,v,p=None,h=.62,k=1.,c=(.35,1,.45)):
-        s.e=emp((0,0,0));s.p=p;s.h=h;s.k=k;s.m=mat('num%.2f'%c[0],c,.5,emit=1.1);s.b=mat('numb',(.05,.12,.08),.6);s.w={};s.v=None;s.set(v)
+    def __init__(s,v,p=None,h=.62,k=1.,c=(.10,.80,.22)):
+        s.e=emp((0,0,0));s.p=p;s.h=h;s.k=k;s.m=mat('num%.2f'%c[0],c,.5,emit=.45);s.b=mat('numb',(.05,.12,.08),.6);s.w={};s.v=None;s.set(v)
     def set(s,v):
         if v==s.v: return
         t='{:,}'.format(v) if isinstance(v,int) else v
@@ -36,8 +36,8 @@ def nice():
 def granny(loc=(0,0,0),rz=0,i=0): return P(loc,rz,.88,**dict(dict(skin=(.88,.62,.46),top=((.60,.40,.70),(.35,.60,.65),(.85,.50,.50))[i%3],skirt=((.45,.28,.55),(.22,.42,.48),(.60,.30,.32))[i%3],pants=(.88,.62,.46),shoes=(.2,.15,.15),hair=(.80,.80,.84),cut='bun',glasses=True)))
 def bob():
     import gta_shots as G
-    st=G.Street('day');b=folk(0,(0,0,0));GG=[granny((0,0,0),0,i) for i in range(3)];n=Num('40',b,2.6,.8);c=S_(((.4,-4.8,1.2),(0,0,1.75)),((0,-4.4,1.2),(0,0,1.8)),37)
-    def u(k,t,T): st(0);b.walk(T,2.,.5);b.arm[0].rotation_euler=(-2.9,0,0);b.arm[1].rotation_euler=(-2.9,0,0);b.r.location.x=-1.2+2.0*k;b.r.rotation_euler=(0,0,.5);b.face('joy',.3,eyes='open');[(setattr(g.r,'location',(b.r.location.x+.05*sin(T*7+i),.0,1.75+.62*i)),g.sit((2.2,-.2),(2.2,-.2),head=(0,.08*sin(T*9+i),0)),g.face('shock',.4)) for i,g in enumerate(GG)];c(k,T)
+    st=G.Street('day');b=folk(0,(0,0,0));GG=[granny((0,0,0),0,i) for i in range(3)];c=S_(((.4,-7.0,1.4),(0,0,2.0)),((0,-6.6,1.4),(0,0,2.05)),37)
+    def u(k,t,T): st(0);b.walk(T,2.,.5);b.arm[0].rotation_euler=(-2.9,0,0);b.arm[1].rotation_euler=(-2.9,0,0);b.r.location.x=-.9+1.7*k;b.r.rotation_euler=(0,0,.5);b.face('joy',.3,eyes='open');[(setattr(g.r,'location',(b.r.location.x+.05*sin(T*7+i),.0,1.75+.62*i)),g.sit((2.2,-.2),(2.2,-.2),head=(0,.08*sin(T*9+i),0)),g.face('shock',.4)) for i,g in enumerate(GG)];c(k,T)
     return u
 def bob2():
     import gta_shots as G
@@ -53,19 +53,19 @@ def greg2():
     def u(k,t,T): q=sin(T*14);g.pose((.6,2.+.4*q),(.6,2.-.4*q),.5*max(0,q),.5*max(0,-q),head=(0,.12*q,0),z=.05*abs(q));g.face('shock',.6);d[0].location=(g.r.location.x+.06*q,-.02,1.52+.05*abs(q));d[0].rotation_euler=(0,.15*q,.4*sin(T*5));qk(d,T,1);n(T);c(k,T)
     return u
 def onlyone():
-    p=living();h=captain((-.80,-.25,0),.55);n=Num(1,p,.68,1.25,(1,.35,.25));m=Num(366,h,1.0,.7);c=S_(((-.1,-4.0,1.4),(.05,0,1.35)),((.15,-3.2,1.45),(.25,0,1.5)),38)
+    p=living();h=captain((-.80,-.25,0),.55);n=Num(1,p,.68,1.25,(.95,.10,.05));m=Num(366,h,1.0,.7);c=S_(((-.1,-4.0,1.4),(.05,0,1.35)),((.15,-3.2,1.45),(.25,0,1.5)),38)
     def u(k,t,T): p.sit((.8,.05),(1.2,-.1),head=(.03,.05*sin(T*2),0));p.face('joy',.0,eyes='open');h.pose(head=(-.05,0,0));say(h,'K',T,'neutral' if k<.5 else 'sad');h.look(.7,.7);n(T,back(k*4-.6));m(T);c(k,T)
     return u
 def just1():
-    p=living();n=Num(1,p,.68,1.25,(1,.35,.25));c=S_(((.35,-3.0,2.0),(.35,0,1.95)),((.35,-2.0,2.1),(.35,0,2.05)),38)
+    p=living();n=Num(1,p,.68,1.25,(.95,.10,.05));c=S_(((.35,-3.0,2.0),(.35,0,1.95)),((.35,-2.0,2.1),(.35,0,2.05)),38)
     def u(k,t,T): p.sit((.8,.05),(.8,.05));p.face('happy',0,p.idle(T));n(T,1+.12*abs(sin(T*5)));c(k,T)
     return u
 def please():
-    p=living();h=captain((-.62,-.35,0),.6);n=Num(1,p,.68,1.1,(1,.35,.25));c=S_(((-.2,-3.6,1.3),(-.12,0,1.2)),((-.15,-3.1,1.3),(-.1,0,1.22)),38)
+    p=living();h=captain((-.62,-.35,0),.6);n=Num(1,p,.68,1.1,(.95,.10,.05));c=S_(((-.2,-3.6,1.3),(-.12,0,1.2)),((-.15,-3.1,1.3),(-.1,0,1.22)),38)
     def u(k,t,T): h.pose((1.2+.15*sin(T*12),-.25),(1.2+.15*sin(T*12),-.25),head=(-.08,.05*sin(T*8),-.1));say(h,'K',T,'sad');h.look(.7,.5);p.sit((.8,.05),(.8,.05),head=(.05,0,.2));p.face('happy',0,p.idle(T));p.look(-.7);n(T);c(k,T)
     return u
 def fine_():
-    p=living();n=Num(1,p,.68,1.1,(1,.35,.25));c=S_(((.15,-3.2,1.5),(.30,0,1.40)),((.3,-2.6,1.5),(.34,0,1.45)),38)
+    p=living();n=Num(1,p,.68,1.1,(.95,.10,.05));c=S_(((.15,-3.2,1.5),(.30,0,1.40)),((.3,-2.6,1.5),(.34,0,1.45)),38)
     def u(k,t,T): p.sit((.8,.05),(1.2,.1),head=(.03,.04*sin(T*2),.2));say(p,'G',T,'happy');p.look(-.6);n(T);c(k,T)
     return u
 def scared():
@@ -73,13 +73,13 @@ def scared():
     def u(k,t,T): h.pose((1.2,-.3),(1.2,-.3),head=(.05,.02*sin(T*30),0));say(h,'K',T,'sad');c(k,T)
     return u
 def follow():
-    square('day',ox=.6);g=grandpa((.6,1.6,0),pi/2);n=Num(1,g,.68,.9,(1,.35,.25));b=box((-.85,-.1,.42),(.9,.5,.84),mat('crate',(.60,.36,.15),.85),None,.04);h=captain((-.95,.30,0),1.0);c=S_(((0,-4.6,1.4),(0,0,1.2)),((.1,-4.2,1.4),(.05,0,1.2)),38)
+    square('day',ox=.6);g=grandpa((.6,1.6,0),pi/2);n=Num(1,g,.68,.9,(.95,.10,.05));b=box((-.85,-.1,.42),(.9,.5,.84),mat('crate',(.60,.36,.15),.85),None,.04);h=captain((-.95,.30,0),1.0);c=S_(((0,-4.6,1.4),(0,0,1.2)),((.1,-4.2,1.4),(.05,0,1.2)),38)
     def u(k,t,T): g.walk(T,1.3,.35);g.r.location.x=-.2+1.2*k;g.face('happy');h.pose((.3,.3),(.3,.3),sq=0,z=-.12+.10*sin(T*4),head=(0,0,0));say(h,'K',T,'neutral');h.look(.8);n(T);c(k,T)
     return u
 def deedshot(f,cam=None):
     c=S_(*(cam or (((.1,-4.0,1.3),(0,0,1.15)),((0,-3.6,1.3),(0,0,1.15)))),38);return f,c
 def cats():
-    square(ox=-.6);g=grandpa((-.35,.1,0),.3);C_=[cat((x,y,0),r_,cc) for x,y,r_,cc in((.45,-.35,-.8,(.92,.91,.88)),(.95,.1,-.9,(.80,.45,.15)),(.15,-.75,-.4,(.30,.28,.30)))];b=emp((0,-.12,-.55),g.arm[1]);sph((0,0,0),(.14,.14,.06),mat('mug0.12',(.12,.45,.70),.35),b);n=Num(1,g,.68,.9,(1,.35,.25));pl=word('+1',(-.9,.1,1.9),.34,mat('num0.35',(.35,1,.45),.5,emit=1.1),ext=.03);c=S_(((.1,-4.0,1.3),(0,0,1.1)),((0,-3.6,1.3),(0,0,1.12)),38)
+    square(ox=-.6);g=grandpa((-.35,.1,0),.3);C_=[cat((x,y,0),r_,cc) for x,y,r_,cc in((.45,-.35,-.8,(.92,.91,.88)),(.95,.1,-.9,(.80,.45,.15)),(.15,-.75,-.4,(.30,.28,.30)))];b=emp((0,-.12,-.55),g.arm[1]);sph((0,0,0),(.14,.14,.06),mat('mug0.12',(.12,.45,.70),.35),b);n=Num(1,g,.68,.9,(.95,.10,.05));pl=word('+1',(-.9,.1,1.9),.34,mat('num0.10',(.10,.80,.22),.5,emit=.45),ext=.03);c=S_(((.1,-4.0,1.3),(0,0,1.1)),((0,-3.6,1.3),(0,0,1.12)),38)
     def u(k,t,T): g.pose((.3,.2),(1.0,.1),head=(.10,0,.1),lean=(.10,0,0));g.face('joy',.2);[(setattr(q[1],'rotation_euler',(.2*max(0,sin(T*6+i)),0,.1*sin(T*2+i))),setattr(q[2],'rotation_euler',(0,.5*sin(T*5+i),0))) for i,q in enumerate(C_)];n(T);pl.location.z=1.5+.9*k;pl.scale=(max(.001,back(k*5-.5)),)*3;c(k,T)
     return u
 def bike(loc,rz=0):
@@ -87,11 +87,11 @@ def bike(loc,rz=0):
     for x in(-.42,.42): w=emp((x,0,.32),e);tor((0,0,0),.29,.04,k,w,(pi/2,0,0));[box((0,0,0),(.55,.015,.015),mat('steel',(.6,.62,.66),.2,1),w,0,(0,i*pi/3,0)) for i in range(3)];W.append(w)
     tube([(-.42,0,.32),(-.12,0,.72),(.30,0,.76),(.42,0,.32)],.03,m,e);tube([(-.12,0,.72),(.02,0,.32),(.30,0,.76)],.03,m,e);tube([(-.42,0,.32),(.02,0,.32)],.03,m,e);box((-.14,0,.84),(.24,.13,.06),mat('ktx',INK),e,.02);tube([(.30,0,.76),(.27,0,.95),(.27,-.22,.97)],.025,k,e);return e,W
 def bikes():
-    square(ox=1.2);g=grandpa((-.55,.35,0),.6);e,W=bike((.35,-.1,.12),.1);k_=folk(4,(1.0,.6,0),-.4);w=box((0,-.10,-.60),(.05,.05,.34),mat('steel',(.6,.62,.66),.2,1),g.arm[1],.02);n=Num(1,g,.68,.9,(1,.35,.25));pl=word('+1',(-1.0,.2,1.9),.34,mat('num0.35',(.35,1,.45),.5,emit=1.1),ext=.03);c=S_(((.1,-4.2,1.3),(0,0,1.1)),((0,-3.8,1.3),(0,0,1.12)),38)
+    square(ox=1.2);g=grandpa((-.55,.35,0),.6);e,W=bike((.35,-.1,.12),.1);k_=folk(4,(1.0,.6,0),-.4);w=box((0,-.10,-.60),(.05,.05,.34),mat('steel',(.6,.62,.66),.2,1),g.arm[1],.02);n=Num(1,g,.68,.9,(.95,.10,.05));pl=word('+1',(-1.0,.2,1.9),.34,mat('num0.10',(.10,.80,.22),.5,emit=.45),ext=.03);c=S_(((.1,-4.2,1.3),(0,0,1.1)),((0,-3.8,1.3),(0,0,1.12)),38)
     def u(k,t,T): g.pose((.7,-.1),(.9+.2*sin(T*12),-.2),head=(.14,0,.1),lean=(.15,0,0));g.face('happy');[setattr(x,'rotation_euler',(0,T*9,0)) for x in W];k_.pose((.4,2.),(.4,2.));k_.face('joy',.3,eyes='open');n(T);pl.location.z=1.5+.9*k;pl.scale=(max(.001,back(k*5-.5)),)*3;c(k,T)
     return u
 def helped():
-    square(ox=0);g=grandpa((0,.1,0));X=crowd_(((0,(-.95,.8,0)),(1,(.95,.8,0)),(4,(-.45,1.7,0)),(5,(.55,1.7,0))));Pl=[word('+1',(x,.0,1.9),.30,mat('num0.35',(.35,1,.45),.5,emit=1.1),ext=.03) for x in(-.8,-.3,.35,.85)];B_=[box((0,-.42,.12+.26*i),(.52-.08*i,.34,.25),mat('pk%d'%i,((.85,.25,.15),(.15,.45,.75),(.95,.70,.15))[i],.8),g.t,.03) for i in range(2)];c=S_(((0,-4.0,1.4),(0,0,1.4)),((0,-3.6,1.4),(0,0,1.4)),38)
+    square(ox=0);g=grandpa((0,.1,0));X=crowd_(((0,(-.95,.8,0)),(1,(.95,.8,0)),(4,(-.45,1.7,0)),(5,(.55,1.7,0))));Pl=[word('+1',(x,.0,1.9),.30,mat('num0.10',(.10,.80,.22),.5,emit=.45),ext=.03) for x in(-.8,-.3,.35,.85)];B_=[box((0,-.42,.12+.26*i),(.52-.08*i,.34,.25),mat('pk%d'%i,((.85,.25,.15),(.15,.45,.75),(.95,.70,.15))[i],.8),g.t,.03) for i in range(2)];c=S_(((0,-4.0,1.4),(0,0,1.4)),((0,-3.6,1.4),(0,0,1.4)),38)
     def u(k,t,T): g.pose((1.1,-.1),(1.1,-.1),lean=(-.05,.06*sin(T*5),0));g.face('joy',.2,eyes='open');cheer(X,T,'joy',.6);[(setattr(w.location,'z',1.7+1.1*((k*1.3+i*.27)%1)),setattr(w,'scale',(max(.001,sin(pi*((k*1.3+i*.27)%1))),)*3)) for i,w in enumerate(Pl)];c(k,T)
     return u
 def hundred():
@@ -112,7 +112,7 @@ def sawit():
 def give(p,q,T,k,a,b,D=None):
     pass
 def gaves():
-    hosp();r=ill();g=grandpa((-.60,.0,0),.6);n=Num(101,g,.68,1.);n.set(51);n.set(1);m=Num(2,r,.72,1.,(.35,1,.45));m.set(52);m.set(102);B_=[sph((0,0,0),.06,mat('orb',(.35,1,.45),.4,emit=4),None,seg=12) for _ in range(9)];light((-.2,-1.6,1.8),(0,0,1.2),20,.4,(1,.80,.55));c=S_(((-.2,-4.0,1.5),(-.05,0,1.4)),((-.05,-3.5,1.5),(-.05,0,1.42)),38)
+    hosp();r=ill();g=grandpa((-.60,.0,0),.6);n=Num(101,g,.68,1.);n.set(51);n.set(1);m=Num(2,r,.72,1.,(.10,.80,.22));m.set(52);m.set(102);B_=[sph((0,0,0),.06,mat('orb',(.35,1,.45),.4,emit=4),None,seg=12) for _ in range(9)];light((-.2,-1.6,1.8),(0,0,1.2),20,.4,(1,.80,.55));c=S_(((-.2,-4.0,1.5),(-.05,0,1.4)),((-.05,-3.5,1.5),(-.05,0,1.42)),38)
     def u(k,t,T):
         r.sit((.5,.05),(.5,.05),head=(.05,0,-.3));r.face('sad' if k<.5 else 'shock',0,r.idle(T));r.look(-.7);g.pose((.2,.1),(1.4,-.1),head=(.08,0,.05));g.face('happy',0,g.idle(T));n.set(101 if k<.35 else 51 if k<.7 else 1);m.set(2 if k<.45 else 52 if k<.8 else 102);n(T);m(T)
         for i,o in enumerate(B_): x=(k*1.6+i/9)%1;o.location=(-.55+.95*x,-.15,2.05+.45*sin(pi*x)-.25*x);o.scale=(.06*sin(pi*x),)*3
@@ -123,7 +123,7 @@ def hospital():
     def u(k,t,T): D(T,1);r.sit((.6,1.2+.4*ease(k*2)),(.6,1.2+.4*ease(k*2)),head=(-.05,.05*sin(T*4),0));r.face('joy',.3,eyes='open');r.tear(T,.5);m(T);c(k,T)
     return u
 def oldman():
-    pier('dusk');bench();g=grandpa((-.40,.26,.28),.35);o=P((.42,.26,.28),-.35,1.02,skin=(.55,.34,.22),top=(.35,.30,.42),pants=(.2,.2,.26),shoes=(.1,.08,.08),hair=(.75,.75,.78),cut='side',beard=(.80,.80,.82));n=Num(80,g,.68,.9);n.set(1);m=Num(1,o,.72,.9,(1,.35,.25));m2=Num(80,o,.72,.9);B_=[sph((0,0,0),.05,mat('orb',(.35,1,.45),.4,emit=4),None,seg=12) for _ in range(7)];c=S_(((.2,-4.2,1.4),(0,0,1.25)),((0,-3.7,1.4),(0,0,1.28)),39)
+    pier('dusk');bench();g=grandpa((-.40,.26,.28),.35);o=P((.42,.26,.28),-.35,1.02,skin=(.55,.34,.22),top=(.35,.30,.42),pants=(.2,.2,.26),shoes=(.1,.08,.08),hair=(.75,.75,.78),cut='side',beard=(.80,.80,.82));n=Num(80,g,.68,.9);n.set(1);m=Num(1,o,.72,.9,(.95,.10,.05));m2=Num(80,o,.72,.9);B_=[sph((0,0,0),.05,mat('orb',(.35,1,.45),.4,emit=4),None,seg=12) for _ in range(7)];c=S_(((.2,-4.2,1.4),(0,0,1.25)),((0,-3.7,1.4),(0,0,1.28)),39)
     def u(k,t,T):
         g.sit((.4,.05),(1.2,-.1),head=(0,.03,0));g.face('happy',0,g.idle(T));g.look(.7);o.sit((.4,.05),(.4,.05),head=(.06,0,0));o.face('sad' if k<.5 else 'happy',0,o.idle(T));o.tear(T,.7*(k>.4));o.look(-.7);n.set(80 if k<.5 else 1);n(T);m(T,float(k<.5));m2(T,float(k>=.5))
         for i,b in enumerate(B_): x=(k*1.6+i/7)%1;b.location=(-.35+.75*x,-.0,2.15+.35*sin(pi*x));b.scale=(.05*sin(pi*x),)*3
@@ -153,7 +153,7 @@ def nightcame():
     def u(k,t,T): [(p.walk(T+i*.2,1.3,.25),setattr(p.r.location,'y',p.x0.y-.4+.5*k),setattr(p.arm[1],'rotation_euler',(-1.3,0,0)),p.face()) for i,p in enumerate(X)];c(k,T)
     return u
 def gave1():
-    nightsq();g=grandpa((0,.3,0));X=[folk(0,(-.95,-.2,0),.8),folk(1,(.95,-.2,0),-.8),mom((-1.25,.9,0),.6),folk(6,(1.3,.9,0),-.6)];n=Num(1,g,.68,1.2,(1,.35,.25));B_=[sph((0,0,0),.05,mat('orb',(.35,1,.45),.4,emit=4),None,seg=12) for _ in range(16)];L=light((0,-1.8,1.9),(0,0,1.2),46,.7,(1,.72,.40));c=S_(((0,-4.2,1.5),(0,0,1.45)),((0,-3.7,1.5),(0,0,1.5)),38)
+    nightsq();g=grandpa((0,.3,0));X=[folk(0,(-.95,-.2,0),.8),folk(1,(.95,-.2,0),-.8),mom((-1.25,.9,0),.6),folk(6,(1.3,.9,0),-.6)];n=Num(1,g,.68,1.2,(.95,.10,.05));B_=[sph((0,0,0),.05,mat('orb',(.35,1,.45),.4,emit=4),None,seg=12) for _ in range(16)];L=light((0,-1.8,1.9),(0,0,1.2),46,.7,(1,.72,.40));c=S_(((0,-4.2,1.5),(0,0,1.45)),((0,-3.7,1.5),(0,0,1.5)),38)
     def u(k,t,T):
         g.pose((.1,.2),(.1,.2),head=(0,0,.3*sin(T*2)));g.face('shock',0,g.idle(T));[(p.pose((1.4,.0),(1.4,.0)),p.face('happy',0,p.idle(T))) for p in X];n(T)
         for i,b in enumerate(B_): x=(k*1.3+i/16*1.7)%1;s=(-1.0,1.0,-1.25,1.3)[i%4];b.location=(s*(1-x),-.1,1.2+1.35*x+.2*sin(pi*x));b.scale=(.055*sin(pi*x)+.001,)*3
@@ -172,10 +172,10 @@ def six7():
     def u(k,t,T): f(T);[(h67(p,T),p.face('joy',.4,eyes='open')) for p in X+[g]];say(g,'G',T,'joy',eyes='open');n(T,1+.1*abs(sin(T*11)));c(k,T)
     return u
 def again():
-    p=living();n=Num(1,p,.68,1.25,(1,.35,.25));h=captain((-.80,-.25,0),.55);m=mug(p.arm[1],(0,-.17,-.5));c=S_(((-.1,-4.0,1.4),(.05,0,1.35)),((.05,-3.4,1.45),(.15,0,1.42)),38)
+    p=living();n=Num(1,p,.68,1.25,(.95,.10,.05));h=captain((-.80,-.25,0),.55);m=mug(p.arm[1],(0,-.17,-.5));c=S_(((-.1,-4.0,1.4),(.05,0,1.35)),((.05,-3.4,1.45),(.15,0,1.42)),38)
     def u(k,t,T): p.sit((.8,.05),(1.5+.1*sin(T*3),-.1),head=(.03,.05*sin(T*2),.1));p.face('happy',0,p.idle(T),'happy');n(T,back(k*4-1));h.pose((.1,.1),(.1,.1),head=(-.05,0,0));say(h,'K',T,'neutral');h.look(.7,.7);c(k,T)
     return u
 def grandpa_():
-    p=living();n=Num(1,p,.68,1.1,(1,.35,.25));h=captain((-.62,-.35,0),.45);c=S_(((-.2,-3.2,1.3),(-.12,0,1.22)),((-.2,-2.7,1.3),(-.14,0,1.24)),38)
+    p=living();n=Num(1,p,.68,1.1,(.95,.10,.05));h=captain((-.62,-.35,0),.45);c=S_(((-.2,-3.2,1.3),(-.12,0,1.22)),((-.2,-2.7,1.3),(-.14,0,1.24)),38)
     def u(k,t,T): h.pose((.6,1.5+.4*sin(T*16)),(.6,1.5-.4*sin(T*16)),head=(-.12,.06*sin(T*14),0));say(h,'K',T,'angry');p.sit((.8,.05),(.8,1.),head=(0,.10,.15));p.face('joy',.5*bounce(T,3));n(T);c(k,T)
     return u

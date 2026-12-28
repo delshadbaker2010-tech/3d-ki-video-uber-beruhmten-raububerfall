@@ -18,7 +18,7 @@ def pool(): box((0,8,-.02),(60,13,.04),mat('lak',(.10,.42,.62),.12),None,0)
 def lakeset(mood='day'):
     if mood=='day': tone((.10,.42,.95),.62,(.62,.85,1));sun(e=4.3,col=(1,.90,.74));light((0,-4.5,2.4),(0,0,1),60,2.5,(1,.86,.72));cc=(.97,.97,.98)
     else: tone((.28,.12,.38),.8,(1,.42,.18));sun((1.15,.2,.7),3.,(1,.58,.30));light((0,-4,2.4),(0,0,1),60,2.5,(1,.85,.72));cc=(1,.55,.45)
-    g=mat('gras'+mood,(.30,.58,.16) if mood=='day' else (.34,.36,.14),.95);box((0,20,-.06),(120,80,.1),g,None,0);sph((0,7.5,-.30),(7.5,5.8,.32),mat('lak'+mood,(.10,.45,.68) if mood=='day' else (.50,.20,.24),.10),None,seg=60);[tree(x,y,s) for x,y,s in((-4.2,13.5,1.5),(-1.6,14.5,1.2),(1.7,14.2,1.4),(4.4,13.2,1.6))];[cyl((x,y,.35),.025,.8,mat('reed',(.35,.50,.15),.9)) or 0 for x,y in((-2.4,2.6),(-2.2,2.7),(2.4,2.7),(2.55,2.5))];cloud(-4,24,9.5,2.,cc);cloud(4.5,26,11.5,2.4,cc)
+    g=mat('gras'+mood,(.30,.58,.16) if mood=='day' else (.34,.36,.14),.95);box((0,20,-.06),(120,80,.1),g,None,0);sph((0,7.5,-.30),(7.5,5.8,.32),mat('lak'+mood,(.10,.45,.68) if mood=='day' else (.22,.28,.55),.10),None,seg=60);[tree(x,y,s) for x,y,s in((-4.2,13.5,1.5),(-1.6,14.5,1.2),(1.7,14.2,1.4),(4.4,13.2,1.6))];[cyl((x,y,.35),.025,.8,mat('reed',(.35,.50,.15),.9)) or 0 for x,y in((-2.4,2.6),(-2.2,2.7),(2.4,2.7),(2.55,2.5))];cloud(-4,24,9.5,2.,cc);cloud(4.5,26,11.5,2.4,cc)
 def swap(p,d,D,k0): 
     def f(k,t,T,rev=False): on=(k>=k0)!=rev;vis(d[0],on);pvis(p,not on);D(max(0,t-0)*1.4,2.4*max(0,1-abs(k-k0)*5));return on
     return f
@@ -89,13 +89,13 @@ def guess(mk,no):
     h,s=pair();h.r.location.x=-.62;e=emp((-.15,.1,2.30));mk(e);c=S_(((.0,-3.7,1.3),(0,0,1.45)),((0,-3.4,1.3),(0,0,1.45)),38)
     def u(k,t,T): e.scale=(max(.001,back(k*5)),)*3;e.rotation_euler=(0,.2*sin(T*4),0);h.pose((.5,.4),(.5,2.3));say(h,'K',T,'joy',eyes='open');s.pose((.1,.1),(.1,.1),head=(0,0,.45*sin(T*11)));s.face(no,0,1);c(k,T)
     return u
-def gmoon(): return guess(lambda e:(sph((0,0,0),.34,mat('moon2',(1,.86,.45),.8,emit=.4),e,seg=30),sph((.16,-.12,.06),.30,mat('skyb',(.36,.62,.95),.9),e,seg=30)),'neutral')
+def gmoon(): return guess(lambda e:(sph((0,0,0),.34,mat('moon2',(1,.86,.45),.8,emit=.4),e,seg=30),[sph((x,-.30,z),(r_,.06,r_),mat('moon3',(.85,.62,.22),.9),e,seg=16) for x,z,r_ in((-.12,.10,.07),(.10,-.08,.09),(.08,.17,.04))]),'neutral')
 def gpizza():
     from thought_shots import slice_
     return guess(lambda e:slice_(e,(0,0,0),1.5),'happy')
 def gpotato(): return guess(lambda e:(sph((0,0,0),(.38,.24,.28),mat('ptt',(.62,.42,.20),.9),e,seg=24),[sph((x,-.22,z),(.03,.02,.03),mat('ptt2',(.35,.20,.08),.9),e,seg=10) for x,z in((-.15,.08),(.12,-.05),(.02,.14))]),'joy')
 def starsky():
-    tone((.03,.03,.14),1.,(.30,.16,.44));sun((.9,.3,-.5),1.0,(.6,.65,1));light((0,-4.6,2.6),(0,0,1.),80,2.5,(.9,.86,1));g=mat('grn',(.10,.20,.14),.95);box((0,20,-.06),(120,80,.1),g,None,0);r=random.Random(3);sm=mat('star',(1,.95,.8),.5,emit=4);[box((r.uniform(-12,12),26,r.uniform(3,20)),(.09,)*3,sm,None,0) for _ in range(90)];bg=emp((.6,24,12.2));m=mat('bst',(1,.85,.35),.5,emit=5)
+    tone((.03,.03,.14),1.,(.30,.16,.44));sun((.9,.3,-.5),1.0,(.6,.65,1));light((0,-4.6,2.6),(0,0,1.),150,2.5,(1,.88,.86));g=mat('grn',(.10,.20,.14),.95);box((0,20,-.06),(120,80,.1),g,None,0);r=random.Random(3);sm=mat('star',(1,.95,.8),.5,emit=4);[box((r.uniform(-12,12),26,r.uniform(3,20)),(.09,)*3,sm,None,0) for _ in range(90)];bg=emp((.6,24,12.2));m=mat('bst',(1,.85,.35),.5,emit=5)
     [cyl((0,0,0),.42,1.7,m,bg,(0,i*2*pi/5,0),v=4,r2=.02) for i in range(0)];pts=[]
     for i in range(10): a=pi/2+i*pi/5;q=.95 if i%2==0 else .40;pts.append((q*math.cos(a),0,q*math.sin(a)))
     me=bpy.data.meshes.new('st');me.from_pydata([(0,-.2,0)]+pts,[],[(0,1+i,1+(i+1)%10) for i in range(10)]);o=bpy.data.objects.new('st',me);lib.S.collection.objects.link(o);me.materials.append(m);o.parent=bg;return bg
@@ -116,8 +116,8 @@ def lake():
     def u(k,t,T): [(p.walk(T+i*.2,1.6,.4),setattr(p.r.location,'y',-1.+1.8*k),p.face()) for i,p in enumerate((h,s))];[qk(d,T,float(sin(T*2+i)>.4),i) for i,d in enumerate(Dk)];c(k,T)
     return u
 def lakeducks():
-    lakeset('dusk');Dk=[duck((x,y,-.06),r_,1.0,hair=q) for x,y,r_,q in((-.75,2.9,.2,(.10,.05,.03)),(.05,3.3,0,None),(.85,2.9,-.2,(.62,.42,.14)),(-1.5,4.3,.2,None),(1.6,4.4,-.2,None),(-.3,4.9,0,(.4,.12,.03)),(.7,5.2,0,None))];c=S_(((.2,-1.8,1.1),(0,2.5,.65)),((0,-1.0,1.0),(0,2.5,.65)),37)
-    def u(k,t,T): [(qk(d,T,0,i),setattr(d[0].location,'z',-.08+.03*sin(T*1.6+i)),setattr(d[1],'rotation_euler',(.18,0,.1*sin(T+i)))) for i,d in enumerate(Dk)];c(k,T)
+    lakeset('dusk');Dk=[duck((x,y,-.18),r_,1.0,hair=q) for x,y,r_,q in((-.75,2.9,.2,(.10,.05,.03)),(.05,3.3,0,None),(.85,2.9,-.2,(.62,.42,.14)),(-1.5,4.3,.2,None),(1.6,4.4,-.2,None),(-.3,4.9,0,(.4,.12,.03)),(.7,5.2,0,None))];c=S_(((.2,-1.8,1.1),(0,2.5,.65)),((0,-1.0,1.0),(0,2.5,.65)),37)
+    def u(k,t,T): [(qk(d,T,0,i),setattr(d[0].location,'z',-.20+.03*sin(T*1.6+i)),setattr(d[1],'rotation_euler',(.18,0,.1*sin(T+i)))) for i,d in enumerate(Dk)];c(k,T)
     return u
 def call(mk,hc,side=0):
     lakeset();h=captain((-.75,-.35,0),.7);s=star((.95,-.25,0),-.7);p=mk((.08,.35,0));d=duck((.08,.25,0),0,1.2,hair=hc);D=Dust((.08,.1,.7),70,(.6,.4,1.2),(.95,.93,.90),9);sw=swap(p,d,D,.42);c=S_(((0,-3.9,1.3),(0,0,1.15)),((0,-3.6,1.3),(0,0,1.18)),38)
@@ -143,10 +143,10 @@ def around():
     def u(k,t,T): h.sit((.5,.1),(.5,.1),head=(0,0,-1.3+1.7*(.5+.5*sin(T*5))));say(h,'K',T,'neutral');h.look(sin(T*5));s.sit((.5,.05),(.5,.05));s.face('happy',0,s.idle(T));s.look(-.7);c(k,T)
     return u
 def tells():
-    pier('dusk');bench();h=captain((-.36,.26,.30),.35);s=star((.40,.26,.28),-.35);d=duck((-.36,.20,.40),.2,1.0,hair=(.42,.13,.035));hh=mkhat(1.);hh.parent=d[1];hh.location=(0,.02,.30);hh.scale=(.75,)*3;D=Dust((-.36,.0,.9),70,(.6,.4,1.2),(.95,.93,.90),9);c=S_(((0,-3.0,1.4),(-.05,0,1.2)),((0,-2.7,1.35),(-.03,0,1.12)),39);k0=.62
+    pier('dusk');bench();h=captain((-.36,.26,.30),.35);s=star((.40,.26,.28),-.35);d=duck((-.36,.20,.40),.2,1.0);hh=mkhat(1.);hh.parent=d[1];hh.location=(0,.02,.30);hh.scale=(.75,)*3;D=Dust((-.36,.0,.9),70,(.6,.4,1.2),(.95,.93,.90),9);c=S_(((0,-3.0,1.4),(-.05,0,1.2)),((0,-2.7,1.35),(-.03,0,1.12)),39);k0=.62
     def u(k,t,T): on=k>=k0;vis(d[0],on);D(t*1.4,2.4*max(0,1-abs(k-k0)*5));x=ease(k*4);h.sit((.4,.05),(1.7*x,-.55*x),head=(0,.12*x,.4*x),lean=(0,.10*x,0));h.face('happy',.5*bounce(T,4)*(.2<k<.6),h.idle(T));h.look(.8);h.r.location.z=.30 if not on else -50;qk(d,T,float(k>.78));s.sit((.5,.05),(.5,.05),head=(0,-.05,0));s.face('happy' if not on else 'shock',0,s.idle(T));s.look(-.8,0 if not on else -.6);c(k,T)
     return u
 def quack():
-    pier('dusk');bench();s=star((.40,.26,.28),-.40);d=duck((-.36,.20,.40),.15,1.0,hair=(.42,.13,.035));hh=mkhat(1.);hh.parent=d[1];hh.location=(0,.02,.30);hh.scale=(.75,)*3;c=S_(((.05,-3.0,1.35),(0,0,1.12)),((-.1,-2.6,1.3),(-.08,0,1.10)),39)
+    pier('dusk');bench();s=star((.40,.26,.28),-.40);d=duck((-.36,.20,.40),.15,1.0);hh=mkhat(1.);hh.parent=d[1];hh.location=(0,.02,.30);hh.scale=(.75,)*3;c=S_(((.05,-3.0,1.35),(0,0,1.12)),((-.1,-2.6,1.3),(-.08,0,1.10)),39)
     def u(k,t,T): qk(d,T,float(k>.72));k<.72 and setattr(d[1],'rotation_euler',(0,0,.5*ease(k*3-1)*(k<.6)));s.sit((1.4,-.1),(1.4,-.1),head=(0,.05*sin(T*10),0));say(s,'O',T,'shock');s.look(-.8,-.6);c(k,T)
     return u

@@ -43,7 +43,7 @@ def chain():
 def shades():
     city(5);h=star();g=h.shades()
     def u(k,t,T):
-        x=back(t/.42);g.location=(0,0,.75*(1-x));g.rotation_euler=(.9*(1-x),0,.5*(1-x));h.pose(la=(-.36,-.05,-.02),ra=(.36,-.30,.20),lh='fist',rh='point',brow=.10,rest='flat',browz=.02*pulse(T),head=(.12*math.exp(-abs(t-.42)*9),0,0));h.alive(T,BT,.8);rap(h,T,t>.75);C(((-.35,-1.75,1.62),(0,0,1.50)),((.15,-1.55,1.58),(0,0,1.52)),k,50,54,T,2.2)
+        x=back(t/.42);y=max(0,1-x);g.location=(0,-.03,.75*(1-x));g.rotation_euler=(.9*y,0,.5*y);h.pose(la=(-.36,-.05,-.02),ra=(.36,-.30,.20),lh='fist',rh='point',brow=.10,rest='flat',browz=.02*pulse(T),head=(.12*math.exp(-abs(t-.42)*9),0,0));h.alive(T,BT,.8);rap(h,T,t>.75);C(((-.35,-1.75,1.62),(0,0,1.50)),((.15,-1.55,1.58),(0,0,1.52)),k,50,54,T,2.2)
     return u
 def throne_(k0=0):
     city(7);throne();h=star();g=glasses(h);c=crown(h.h,(0,0,.62));f=confetti(70,box_=((-2.2,2.2),(-1,1.8),(0,3.5)));light((0,-1.2,3.6),(0,.2,1.),260,.6,(1,.8,.5));H_=[mate(0,(-1.35,.55,0),.25),mate(2,(1.35,.55,0),-.25)]

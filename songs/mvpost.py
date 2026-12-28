@@ -1,4 +1,4 @@
-"""python3 mvpost.py <artist> [frame ...]: upscale to 1080p, bloom, grade, beat zoom, 3D words, film -> out/<artist>.mp4 (with own beat) and out/<artist>_ohne_ton.mp4"""
+"""python3 mvpost.py <artist> [frame ...]: upscale to 1080p, bloom, grade, beat zoom, 3D words, film -> out/<artist>.mp4 (with own beat)"""
 import sys,os,re,subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 from multiprocessing import Pool

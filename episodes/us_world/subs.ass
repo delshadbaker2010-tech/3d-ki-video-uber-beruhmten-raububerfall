@@ -233,8 +233,6 @@ Dialogue: 1,0:00:13.50,0:00:15.20,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF
 Dialogue: 1,0:00:20.30,0:00:21.30,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}AND ALSO...
 Dialogue: 1,0:00:25.33,0:00:26.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}WAIT...
 Dialogue: 1,0:00:30.00,0:00:31.05,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}HI NEIGHBOR
-Dialogue: 1,0:00:38.40,0:00:40.90,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}OLD ARMY RULE
-Dialogue: 1,0:00:48.00,0:00:49.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H4A4AFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}BRUH
+Dialogue: 1,0:00:38.40,0:00:40.60,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}OLD ARMY RULE
 Dialogue: 1,0:00:51.40,0:00:53.50,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H4A4AFF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}GAME OVER?
 Dialogue: 1,0:01:00.35,0:01:02.20,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}TAKE A GUESS!
-Dialogue: 1,0:01:12.00,0:01:13.35,C,,0,0,0,,{\pos(540,330)\fs84\bord10\c&H00D7FF&\fscx60\fscy60\t(0,140,\fscx108\fscy108)\t(140,220,\fscx100\fscy100)\fad(0,120)}COMMENT 2 COUNTRIES!

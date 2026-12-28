@@ -6,7 +6,7 @@ D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);n,K,Z=sys.argv
 T=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(kokoro=so.OfflineTtsKokoroModelConfig(model=K+'/model.onnx',voices=K+'/voices.bin',tokens=K+'/tokens.txt',lexicon=K+'/lexicon-us-en.txt',data_dir=K+'/espeak-ng-data'),num_threads=4)))
 g=lambda p:[Z+'/'+f for f in sorted(os.listdir(Z)) if f.startswith(p) and f.endswith('.onnx') and 'int8' not in f][0]
 A=so.OfflineRecognizer.from_transducer(encoder=g('encoder'),decoder=g('decoder'),joiner=g('joiner'),tokens=Z+'/tokens.txt',num_threads=4)
-X_={l.split()[0] for l in open(K+'/lexicon-us-en.txt') if l.strip()};m_=sorted({w for l in ST.LINES for w in re.sub(r"[^a-z' ]",' ',l[1].lower()).split() if w not in X_ and not w.endswith("'s")});print('not in the pronunciation list:',m_)
+X_={l.split()[0] for l in open(K+'/lexicon-us-en.txt') if l.strip()};m_=sorted({w for l in ST.LINES for w in re.sub(r"[^a-z' ]",' ',l[1].lower()).split() if w not in X_});print('not in the pronunciation list:',m_)
 SR=48000
 V={'K':(4,2.6,1.10),'G':(26,-1.0,1.02),'R':(15,3.2,1.05),'C':None};V.update(getattr(ST,'VO',{}));SAY=getattr(ST,'SAY',{})      # speaker id, semitones, speed (a pitch shift also shortens)
 def say(sid,st,sp,text,speed):

@@ -76,3 +76,5 @@ Rules: rivals as animals or friendly figures; slang in every episode (owner's wi
 Ideas, facts still to be checked: Europe vs. USA; Germany vs. France; Argentina vs. England; Greece vs. Turkey; North vs. South Korea; Japan vs. China; Australia vs. New Zealand (funny); Canada vs. Denmark, the whisky war over Hans Island (funny, true).
 Alcatraz block explained (29 Dec, 18:26): Content ID claim for the song "Inspiring Violins" over almost the whole video, not in our own mix, probably added in the YouTube app. Rule: never add music on upload, every video is longer than one minute.
 [x] USA vs. Europe (episodes/usa_europe): submarine war game 2005 as the hook
+User, 29 Dec evening: "keep going, don't ask me, just make the videos" -> pick the next topic yourself, no go-ahead questions. Still never upload anything.
+Next: Germany vs. France, then Argentina vs. England (football only), Canada vs. Denmark whisky war, Greece vs. Turkey (food), Australia vs. New Zealand, Max Headroom.

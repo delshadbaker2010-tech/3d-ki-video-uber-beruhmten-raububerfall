@@ -32,3 +32,9 @@ Je Folge: `<name>.py` (Text, Musikstimmung, Geräusche) und `<name>_shots.py` (S
 Mehrere Folgen: Namen in `out/list.txt`, dann `bash chain.sh`. Einen Satz neu sprechen: `patchline.py`. Fertiges Video prüfen: `check.py`.
 
 `town.py`: Figuren und Orte. Schrift: Fredoka (OFL).
+
+## Zweite Fassung (neue Stimme, Regie, Memes)
+- `voices.sh <tts> <asr> <story…>` spricht die Geschichten (freie Supertonic-Stimme, Gefühle aus `EMO`), `patchline.py` spricht einen Satz neu
+- `direct.py` Regie: Nahaufnahmen, Kamerafahrten, Blicke; pro Geschichte steuerbar mit `KEEP` (kein Schnitt auf das Gesicht) und `STILL` (ruhige Kamera) in `<story>_shots.py`
+- `memes.py` eigene Block-Figuren der Memes, `DUCK` in `<story>.py` = versteckte Ente
+- `prevs.sh <story>` Vorschau, dann `out/<story>/ready` anlegen; `chain.sh` rechnet alle Geschichten aus `out/list.txt`; `fin.sh <story>` macht Ton, Untertitel und das fertige MP4

@@ -4,6 +4,8 @@ from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from future_shots import env,paper,Run,runner,kitchen
 from house_shots import nite,ground,H,CO,RO
 from name_shots import lakeset
+KEEP=('chicken', 'm_tungwed', 'same', 'empty', 'kitch', 'funny')
+STILL=('clock4', 'redb', 'm_tungwed', 'funny')
 SH=[(0,0,'open_'),(0,8,'letters'),(1,0,'secret_'),(2,0,'chicken'),(3,0,'m_tungwed'),(4,0,'same'),(5,0,'redb'),(5,5,'clock4'),(6,0,'every'),(6,6,'nothing'),(7,0,'oldman'),(8,0,'sandw'),(9,0,'thesea'),(10,0,'stupid'),(11,0,'empty'),(12,0,'letter'),(13,0,'alone'),(14,0,'sameday'),(15,0,'irun'),(15,5,'hussr'),(16,0,'cold'),(17,0,'kitch'),(18,0,'who'),(19,0,'hid'),(20,0,'came'),(20,4,'itsgreg'),(21,0,'shh'),(22,0,'youknew'),(23,0,'friend'),(24,0,'whychick'),(25,0,'funny')]
 def ob(loc=(0,0,0),rz=0): return P(loc,rz,1.08,skin=(.55,.34,.22),top=(.42,.26,.52),pants=(.20,.20,.26),shoes=(.10,.08,.08),hair=(.78,.78,.80),cut='side',beard=(.84,.84,.86),hat='cap')
 def hen(p=None,loc=(0,0,0),k=1.):

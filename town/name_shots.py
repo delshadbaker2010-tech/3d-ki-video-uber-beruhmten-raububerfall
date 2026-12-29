@@ -4,6 +4,8 @@ import math
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from truth_shots import board
 from window_shots import mkhat
+KEEP=('hi', 'tells', 'must', 'newgirl')
+STILL=('points', 'lakeducks')
 SH=[(0,0,'open_'),(1,0,'rule'),(2,0,'ducks'),(3,0,'greg1'),(4,0,'hi'),(5,0,'ohno'),(6,0,'oneway'),(7,0,'must'),(8,0,'back_g'),(9,0,'captain_'),(9,5,'notreal'),(10,0,'newgirl'),(11,0,'noname'),(12,0,'alone'),(13,0,'wanted'),(14,0,'gmoon'),(14,3,'gpizza'),(14,6,'m_gpork'),(15,0,'points'),(16,0,'star1'),(17,0,'yes_'),(18,0,'lake'),(19,0,'lakeducks'),(20,0,'peter'),(21,0,'anna'),(22,0,'miller'),(23,0,'weeks'),(23,5,'allback'),(24,0,'asks'),(25,0,'around'),(25,3,'tells'),(26,0,'quack')]
 def duck(loc=(0,0,0),rz=0,k=1.,c=(1,.76,.10),hair=None):
     """toy duck; returns root, head, beak"""

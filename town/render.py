@@ -15,7 +15,7 @@ if __name__=='__main__':
             except FileExistsError: continue
         random.seed(1);town.P.n=0;direct.PEOPLE.clear();S=town.setup(*((648,1152) if full else (216,384)),int(os.environ.get('SPP',4)));t0=time.time();u=getattr(Q,s)();dk=getattr(ST,'DUCK',None)
         if dk and dk[0]==s: import memes;memes.duck(dk[1],*dk[2:])
-        ln=Q.SH[ix][0];u=direct.Direct(n+s,ix,a,b,ln,'hook' if ix==0 else EM.get(ln,'plain'),ST.LINES[ln][0],u,Q.ENV,[(l['t0']-a/24,l['who'],EM.get(l['i'],'plain')) for l in LL if l['i']>ln and a/24<l['t0']<b/24],s in getattr(Q,'KEEP',()));json.dump(dict(a=a,b=b,cut=None if u.cut is None else a+round(u.cut*N),back=a+round(u.back*N) if u.back<1 else None,emo=u.emo,line=ln),open(D+'/out/%s/cut_%s.json'%(n,s),'w'));t1=time.time()
+        ln=Q.SH[ix][0];u=direct.Direct(n+s,ix,a,b,ln,'hook' if ix==0 else EM.get(ln,'plain'),ST.LINES[ln][0],u,Q.ENV,[(l['t0']-a/24,l['who'],EM.get(l['i'],'plain')) for l in LL if l['i']>ln and a/24<l['t0']<b/24],s in getattr(Q,'KEEP',()));u.kind='still' if s in getattr(Q,'STILL',()) else u.kind;json.dump(dict(a=a,b=b,cut=None if u.cut is None else a+round(u.cut*N),back=a+round(u.back*N) if u.back<1 else None,emo=u.emo,line=ln),open(D+'/out/%s/cut_%s.json'%(n,s),'w'));t1=time.time()
         for j,i in enumerate(todo):
             u((i-a)/N,(i-a)/24,i/24);o=(d+'%05d.jpg'%i) if full else d+'%s_%d.jpg'%(s,j);S.render.filepath=o+'.tmp.jpg';bpy.ops.render.render(write_still=True);os.rename(o+'.tmp.jpg',o);u.restore()
         print('SHOT',s,N,u.kind,'close at',u.cut,'build',round(t1-t0,1),'s/frame',round((time.time()-t1)/len(todo),2),flush=True)

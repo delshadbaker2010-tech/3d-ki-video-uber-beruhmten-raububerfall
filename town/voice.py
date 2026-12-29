@@ -7,7 +7,7 @@ f_=lambda x:K+'/'+x
 T=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(f_('duration_predictor.int8.onnx'),f_('text_encoder.int8.onnx'),f_('vector_estimator.int8.onnx'),f_('vocoder.int8.onnx'),f_('tts.json'),f_('unicode_indexer.bin'),f_('voice.bin')),num_threads=2)))
 g=lambda p:[Z+'/'+f for f in sorted(os.listdir(Z)) if f.startswith(p) and f.endswith('.onnx') and 'int8' not in f][0]
 A=so.OfflineRecognizer.from_transducer(encoder=g('encoder'),decoder=g('decoder'),joiner=g('joiner'),tokens=Z+'/tokens.txt',num_threads=2)
-SR=48000;SAY=getattr(ST,'SAY',{})
+SR=48000;SAY=dict({'Tung':'Toong'},**getattr(ST,'SAY',{}))
 # who -> (speaker 0-4 female 5-9 male, semitones, speed, middle pitch in Hz before the shift)
 V={'K':(5,2.2,1.02,142),'G':(6,-.6,.92,100),'R':(8,3.4,1.04,125),'M':(4,0,1.,169),'T':(3,.6,1.,189),'C':None}
 V.update({'gta':{'S':(7,-1.5,1.,107)},'power':{'D':(0,0,.98,177)},'secret':{'D':(9,0,.95,100)},'window':{'O':(1,2.,.95,186)},'thought':{'O':(1,2.6,.96,186),'Q':(6,-2.5,.9,100)},'name':{'O':(1,2.6,.98,186)},'black':{'B':(6,-1.8,.9,100)},'task':{'H':(9,-1.5,.88,100)},'dream':{'S':(7,-3.,.92,107)}}.get(n,{}))

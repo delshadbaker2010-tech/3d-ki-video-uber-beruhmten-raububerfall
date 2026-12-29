@@ -5,6 +5,8 @@ from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from truth_shots import board
 from future_shots import kitchen,hugpair,runner
 from six_shots import gcake
+KEEP=('nose', 'gramps', 'sawit', 'guys')
+STILL=('sawit', 'plan')
 SH=[(0,0,'open_'),(0,5,'turns'),(1,0,'clothes'),(2,0,'teach'),(3,0,'gramps'),(4,0,'greg1'),(5,0,'cant'),(6,0,'wecan'),(7,0,'mom1'),(8,0,'never'),(9,0,'ask'),(10,0,'dishes'),(11,0,'plan'),(11,5,'flour'),(12,0,'ghosty'),(13,0,'paint'),(14,0,'nopaint'),(15,0,'gaveup'),(15,8,'hug'),(16,0,'sawit'),(17,0,'why_'),(18,0,'beaut'),(19,0,'notold'),(20,0,'nobody'),(21,0,'told'),(21,6,'cameback'),(22,0,'nose'),(23,0,'eighteen'),(24,0,'guys'),(25,0,'huss')]
 class Inv:
     """grown-up whose skin and hair are invisible (v=0) or come back (v=1); clothes, hats and glasses stay"""

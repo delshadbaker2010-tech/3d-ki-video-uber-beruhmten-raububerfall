@@ -5,6 +5,8 @@ from future_shots import Run,hugpair
 from truth_shots import nightroom,board
 from house_shots import nite
 from house_shots import ground
+KEEP=('greg1', 'cakesit', 'flat', 'pack', 'thatship')
+STILL=('cakesit', 'alltown', 'thatship')
 SH=[(0,0,'open_'),(0,7,'except_'),(1,0,'stoptalk'),(2,0,'greg1'),(3,0,'paper_'),(3,5,'bucket'),(4,0,'cakesit'),(5,0,'whatcake'),(6,0,'bday'),(7,0,'july'),(8,0,'listen'),(9,0,'momsays'),(10,0,'sendaway'),(11,0,'pack'),(12,0,'myhat'),(12,5,'dadmade'),(12,11,'tosea'),(13,0,'threey'),(14,0,'walkharb'),(15,0,'alltown'),(16,0,'lights_'),(16,4,'shrimp'),(17,0,'momcry'),(18,0,'turnar'),(19,0,'thatship'),(20,0,'aman'),(20,8,'samehat'),(21,0,'permis'),(22,0,'silent'),(22,4,'justran'),(23,0,'hussrun'),(23,2,'hugdad'),(24,0,'wassec'),(25,0,'flat'),(26,0,'best')]
 def dad(loc=(0,0,0),rz=0,**k): return P(loc,rz,1.16,**dict(dict(skin=(.86,.52,.33),top=(.05,.12,.32),stripe=(.93,.92,.88),pants=(.18,.20,.28),shoes=(.10,.06,.04),hair=(.36,.10,.03),cut='mop',hat='paper',beard=(.40,.12,.03),tall=.16),**k))
 def cake(p=None,loc=(0,0,0),k=1.,fl_=1.):

@@ -8,6 +8,8 @@ from secret_shots import cake
 from six_shots import h67
 from future_shots import Run
 from window_shots import mkhat
+KEEP=('school', 'wants', 'day3')
+STILL=('gregsleep', 'lamp_', 'shark1', 'hi')
 SH=[(0,0,'open_'),(1,0,'bobd'),(1,4,'donuts'),(2,0,'homework'),(3,0,'m_skibjail'),(4,0,'banana1'),(5,0,'notbad'),(6,0,'problem'),(7,0,'shark1'),(8,0,'chase1'),(9,0,'nosleep'),(10,0,'day1'),(11,0,'day2'),(12,0,'day3'),(13,0,'lamp_'),(14,0,'wants'),(15,0,'neverask'),(16,0,'sleep1'),(16,5,'there'),(17,0,'iran'),(17,3,'stopped'),(18,0,'askhim'),(19,0,'losthat'),(20,0,'three'),(21,0,'knock'),(22,0,'hi'),(23,0,'friend'),(23,6,'school'),(24,0,'gregsleep'),(24,5,'more'),(25,0,'hicap'),(26,0,'ohno')]
 def shark(loc=(0,0,0),rz=0,k=1.):
     """friendly-ugly shark on two legs"""

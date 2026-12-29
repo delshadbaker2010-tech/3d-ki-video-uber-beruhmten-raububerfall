@@ -4,6 +4,8 @@ from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from six_shots import h67,big67,police6
 from truth_shots import board
 from black_shots import cat
+KEEP=('teach1', 'loud', 'coco3', 'stayed')
+STILL=('coco2', 'games')
 SH=[(0,0,'open_'),(0,8,'except_'),(1,0,'coco1'),(1,6,'coco2'),(2,0,'loud'),(3,0,'teach1'),(5,0,'cat1'),(7,0,'greg1'),(8,0,'gregin'),(9,0,'m_skibhead'),(10,0,'games'),(10,7,'answers'),(11,0,'sixty'),(12,0,'tiny'),(13,0,'wish'),(14,0,'around'),(15,0,'search'),(15,6,'notteach'),(15,10,'notpol'),(16,0,'rosa1'),(17,0,'rlaugh'),(18,0,'rinside'),(19,0,'sitnext'),(19,8,'areyou'),(20,0,'sure'),(21,0,'said'),(22,0,'no_'),(23,0,'stayed'),(23,6,'sea'),(24,0,'coco3'),(25,0,'quiet'),(26,0,'ask'),(27,0,'okay'),(28,0,'hungry'),(29,0,'notgreg')]
 def tb(x,z,k=1.,y=.1,tail=1,col=(.90,.90,.94)):
     """thought bubble; things can be parented to it"""

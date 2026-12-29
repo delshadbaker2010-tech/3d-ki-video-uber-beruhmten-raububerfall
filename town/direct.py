@@ -110,7 +110,7 @@ class Direct:
         else:
             z=k if s.cut is None else min(1,k/s.cut)
             if k>=s.back: z=(k-s.back)/(1-s.back)
-            v=p0-q0;an={'orbit':.16,'rise':.05,'push':.03,'drop':-.10}[s.kind]*s.side*(z-.5);v=Vector((v.x*cos(an)-v.y*sin(an),v.x*sin(an)+v.y*cos(an),v.z));m={'orbit':1.-.10*z,'rise':1.04-.12*z,'push':1.06-.24*ease(z),'drop':.88+.14*z}[s.kind];cp=q0+v*m;cp.z=max(.12,cp.z+{'orbit':0,'rise':.45*(1-ease(z*1.4)),'push':0,'drop':-.25*(1-z)}[s.kind]*min(1,v.length/4));tg=q0.copy();l=l0
+            v=p0-q0;an={'orbit':.16,'rise':.05,'push':.03,'drop':-.10,'still':.04}[s.kind]*s.side*(z-.5);v=Vector((v.x*cos(an)-v.y*sin(an),v.x*sin(an)+v.y*cos(an),v.z));m={'orbit':1.-.10*z,'rise':1.04-.12*z,'push':1.06-.24*ease(z),'drop':.88+.14*z,'still':1.04-.06*z}[s.kind];cp=q0+v*m;cp.z=max(.12,cp.z+{'orbit':0,'rise':.45*(1-ease(z*1.4)),'push':0,'drop':-.25*(1-z),'still':0}[s.kind]*min(1,v.length/4));tg=q0.copy();l=l0
             w=math.exp(-t/.085) if k<s.back else 0;l*=1+.16*w;cp+=Vector((.35*s.side*w,0,.05*w));roll=.05*s.side*w                    # arrives with speed
             if loud and s.cut is None:
                 shake=.012;e=ease((t-.18)/.22);l*=1+.22*e

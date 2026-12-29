@@ -1,6 +1,7 @@
 """shots of "future" """
 from town import *
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
+KEEP=('post','teachget','gregget','m_pol67','nothing','rule','broken','letter','hug1','words2')
 SH=[(0,0,'open_'),(1,0,'post'),(2,0,'bobget'),(2,4,'socks'),(3,0,'teachget'),(4,0,'fishate'),(5,0,'m_pol67'),(6,0,'gregget'),(7,0,'oops'),(8,0,'myturn'),(9,0,'space'),(9,5,'rich'),(9,9,'dog'),(10,0,'four'),(11,0,'words1'),(11,2,'words2'),(12,0,'puzzled'),(12,6,'soup'),(13,0,'run1'),(14,0,'run2'),(15,0,'rainrun'),(15,3,'schoolrun'),(15,6,'hillrun'),(16,0,'hug1'),(17,0,'askwrong'),(18,0,'missed'),(19,0,'stories'),(20,0,'nothing'),(21,0,'broken'),(22,0,'old1'),(23,0,'letter'),(23,6,'rule'),(24,0,'lotto'),(24,5,'warngreg'),(25,0,'chair_'),(26,0,'onething'),(26,6,'evening'),(27,0,'write'),(28,0,'ifyou'),(29,0,'rightnow')]
 def env(p=None,loc=(0,0,0),rot=(0,0,0),s=1.,txt=None):
     """envelope with a glowing blue edge and a clock seal"""

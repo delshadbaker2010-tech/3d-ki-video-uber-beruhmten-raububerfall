@@ -5,6 +5,8 @@ from six_shots import h67,big67
 from name_shots import duck,qk,lakeset
 from black_shots import cat
 from future_shots import kitchen,hugpair
+KEEP=('bob', 'again', 'stops', 'hospital')
+STILL=('just1', 'mirror', 'bob')
 SH=[(0,0,'open_'),(1,0,'number'),(2,0,'nice'),(3,0,'bob'),(4,0,'bob2'),(5,0,'greg1'),(6,0,'greg2'),(7,0,'onlyone'),(7,8,'just1'),(8,0,'please'),(9,0,'fine_'),(10,0,'scared'),(10,4,'follow'),(11,0,'cats'),(11,4,'bikes'),(11,8,'helped'),(12,0,'hundred'),(13,0,'why'),(14,0,'sawit'),(15,0,'gaves'),(15,5,'hospital'),(16,0,'oldman'),(17,0,'mirror'),(18,0,'never'),(19,0,'told'),(19,4,'nightcame'),(20,0,'told2'),(21,0,'gave1'),(22,0,'upup'),(23,0,'stops'),(24,0,'six7'),(25,0,'again'),(26,0,'grandpa_')]
 class Num:
     """glowing number with a little heart; follows a person"""

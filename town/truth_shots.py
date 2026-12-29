@@ -2,6 +2,8 @@
 from town import *
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from six_shots import h67,big67,police6
+KEEP=('kids', 'still67', 'liars', 'aww')
+STILL=()
 SH=[(0,0,'open_'),(1,0,'siren'),(2,0,'liars'),(3,0,'teach'),(4,0,'kids'),(5,0,'weather'),(6,0,'bobgreg'),(6,8,'bobbeep'),(7,0,'bedtime'),(8,0,'mlove'),(9,0,'smiled'),(10,0,'bobwait'),(11,0,'ohno'),(12,0,'noeat'),(12,3,'nosleep'),(12,6,'nolaugh'),(13,0,'ask'),(14,0,'looks'),(14,4,'looks2'),(15,0,'runs'),(16,0,'square_'),(16,7,'mic'),(17,0,'loves'),(18,0,'loud'),(18,7,'bald'),(19,0,'remember'),(20,0,'beeps'),(21,0,'fridge'),(22,0,'gpjoke'),(23,0,'sandwich'),(24,0,'gregsay'),(25,0,'silent'),(26,0,'aww'),(27,0,'allnight'),(27,6,'broken'),(28,0,'nowtruth'),(29,0,'still67'),(30,0,'comeon')]
 class Al:
     """alarm on a pole: a grumpy red lamp with eyes and two horns"""

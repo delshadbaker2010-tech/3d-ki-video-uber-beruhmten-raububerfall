@@ -8,6 +8,7 @@ def S_(a,b,l0,l1=None,**k): return lambda q,T:C(a,b,q,l0,l1,T,**k)
 FOCUS=[]                                                        # who speaks in the picture right now, read by direct.py
 def say(p,w,T,mood='happy',eyes=None): FOCUS.append((p,w));p.face(mood,tk(w,T),p.idle(T),eyes)
 def bounce(T,f=2.2): return abs(sin(T*pi*f))
+KEEP=('m_tung','photos','vanish','dentist','feet','gone','greg_','hand')
 SH=[(0,0,'open_'),(0,7,'vanish'),(2,0,'school'),(3,0,'dentist'),(4,0,'askgreg'),(5,0,'greg_'),(6,0,'crazy'),(6,6,'crazy2'),(7,0,'m_tung'),(8,0,'gp_intro'),(9,0,'joke1'),(9,7,'joke2'),(10,0,'hatgift'),(10,4,'salute'),(11,0,'morning'),(11,5,'hand'),(12,0,'party'),(13,0,'crate'),(14,0,'crowd'),(15,0,'back_'),(16,0,'feet'),(17,0,'m_mom'),(17,7,'m_friends'),(17,11,'m_greg'),(18,0,'who'),(19,0,'gp_hello'),(19,5,'react'),(20,0,'oneperson'),(21,0,'doctor'),(22,0,'photos'),(23,0,'pier_day'),(23,7,'pier_rain'),(23,9,'pier_snow'),(24,0,'ask'),(25,0,'sorry'),(26,0,'gone'),(27,0,'pickup'),(28,0,'love'),(29,0,'return_'),(29,5,'hug'),(30,0,'breakfast'),(31,0,'hello2'),(32,0,'loop_')]
 CROWD=((0,(-1.0,1.35,0)),(1,(.98,1.30,0)),(2,(-.10,2.3,0)),(4,(1.75,2.4,0)),(3,(-1.8,2.6,0)),(6,(.75,3.2,0)))
 def crowd_(L=CROWD): return [folk(i,x,-.18*x[0]) for i,x in L]

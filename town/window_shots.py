@@ -4,6 +4,7 @@ from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from house_shots import H,CO,RO,nite,ground,puff
 from truth_shots import nightroom
 from black_shots import cat
+KEEP=('m_skib',)
 SH=[(0,0,'open_'),(1,0,'curtains'),(1,7,'fish'),(2,0,'nobody'),(3,0,'m_skib'),(4,0,'wife'),(5,0,'heard'),(5,6,'booms'),(6,0,'big'),(7,0,'snore'),(8,0,'look1'),(9,0,'moon1'),(10,0,'pajamas'),(11,0,'onschool'),(12,0,'oneeye'),(12,7,'sawme'),(13,0,'aah'),(14,0,'ranaway'),(15,0,'nomoon'),(16,0,'catwall'),(17,0,'teachcat'),(18,0,'fault'),(19,0,'ladder1'),(19,5,'ladder2'),(20,0,'found'),(20,6,'tired'),(21,0,'stares'),(22,0,'gavehat'),(23,0,'nobodysee'),(24,0,'smiles'),(25,0,'lookup'),(26,0,'justsleep'),(27,0,'goodnight'),(28,0,'close_')]
 from mathutils import Matrix
 class Moon:

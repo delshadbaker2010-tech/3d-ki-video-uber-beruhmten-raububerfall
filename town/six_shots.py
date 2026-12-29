@@ -1,6 +1,7 @@
 """shots of "six" """
 from town import *
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
+KEEP=('curse','shock67','alldance','happy67','hundred','newrule')
 SH=[(0,0,'open_'),(1,0,'curse'),(1,11,'forever'),(2,0,'bob_'),(3,0,'soup'),(4,0,'teach4'),(5,0,'teach5'),(6,0,'busafter'),(7,0,'gregask'),(8,0,'nicetry'),(9,0,'bday'),(10,0,'shock67'),(11,0,'noparty'),(12,0,'stay66'),(13,0,'notmine'),(14,0,'bake'),(14,5,'bigcake'),(15,0,'walk'),(15,9,'mic'),(16,0,'happy67'),(17,0,'uhoh'),(18,0,'moving'),(18,5,'runaway'),(19,0,'gstays'),(20,0,'gsays'),(21,0,'momdance'),(21,5,'teachdance'),(21,8,'policedance'),(22,0,'alldance'),(23,0,'nocurse'),(24,0,'dance2'),(25,0,'hundred'),(25,7,'together'),(26,0,'momstop'),(27,0,'newrule'),(28,0,'whathuss'),(29,0,'gregno')]
 def h67(p,T,v=1.,s=0,f=1.75,**k): q=sin(T*2*pi*f+s);p.pose((1.05+.55*q*v,.10),(1.05-.55*q*v,.10),head=(0,.10*q*v,0),lean=(0,-.04*q*v,0),z=.03*abs(q)*v,**k)
 def big67(x=0,y=1.2,z=2.5,s=.8,c=(1,.72,.08),e=.5):

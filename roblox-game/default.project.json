@@ -1,0 +1,30 @@
+{
+  "name": "Steal a Goof",
+  "globIgnorePaths": ["tests/**"],
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "Shared": { "$path": "src/shared" }
+    },
+    "ServerScriptService": {
+      "Server": { "$path": "src/server" }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "Client": { "$path": "src/client" }
+      }
+    },
+    "Workspace": {
+      "$properties": { "StreamingEnabled": false, "FallenPartsDestroyHeight": -200 }
+    },
+    "Lighting": {
+      "$properties": { "Brightness": 2.6, "ClockTime": 14, "Ambient": [0.5, 0.5, 0.56], "OutdoorAmbient": [0.55, 0.55, 0.62], "GlobalShadows": true }
+    },
+    "Players": {
+      "$properties": { "CharacterAutoLoads": false }
+    },
+    "SoundService": {
+      "$properties": { "RespectFilteringEnabled": true }
+    }
+  }
+}

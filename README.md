@@ -35,3 +35,6 @@ in `CUTS` at the end of `scenes.py`.
 Shared tools live in the root folder (`lib.py`, `people.py`, `synth.py`, `render.py`, `post.py`, `subs.py`, `voice.py`), every new video in `episodes/<name>/`.
 
 - `episodes/mona_lisa`: the 1911 theft of the Mona Lisa. `bash build.sh` renders the frames, `bash finish.sh` adds sound, captions and the final encode.
+
+## Roblox game
+`roblox-game/`: "Steal a Goof", a separate Roblox game project with its own README (German).

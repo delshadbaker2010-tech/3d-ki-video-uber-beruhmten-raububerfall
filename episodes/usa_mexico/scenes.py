@@ -91,7 +91,7 @@ CES=[(-124.2,42),(-124.4,40.4),(-123.7,38.9),(-122.4,37.2),(-121.9,36.4),(-120.6
 def flat_(M,V,m,y):
     P=[M.P(lo,la,y) for lo,la in V];me=bpy.data.meshes.new('fl');me.from_pydata(P,[],[tuple(range(len(P)))]);me.materials.append(m);o=bpy.data.objects.new('fl',me);lib.S.collection.objects.link(o);return o
 def e_map():
-    M=Map([(0,{'Mexico':(24,150,70),U_:US,'*':GY})],b=(-127,-84,14,49),w=2.9,W=1500);g=flat_(M,CES,mat('cs1',(.03,.42,.10),.5,emit=.55),-.012);b=flat_(M,CES,mat('cs2',(1,.62,.05),.5,emit=1.0),-.020);L=[M.lab(s,lo,la,z,WE(2.3)) for s,lo,la,z in(('CALIFORNIA',-119.6,36.4,.105),('NEVADA',-116.9,39.6,.115),('UTAH',-111.6,39.4,.125))];M.lab('USA',-97,40,.24,WE(1.6));M.lab('MEXICO',-102.5,23.6,.20,WE(1.6));T=big('-55%',(0,-.3,1.80),.50,RG(),.03);Q=big('1848',(0,-.3,1.80),.40,Y_(2.3),.03)
+    M=Map([(0,{'Mexico':(24,150,70),U_:US,'*':GY})],b=(-127,-84,14,49),w=2.9,W=1500);g=flat_(M,CES,mat('cs1',(.03,.42,.10),.5,emit=.55),-.012);b=flat_(M,CES,mat('cs2',(1,.62,.05),.5,emit=1.0),-.020);L=[M.lab(s,lo,la,z*1.12,mat('ldk',(.01,.012,.03),.6)) for s,lo,la,z in(('CALIFORNIA',-119.6,36.4,.105),('NEVADA',-116.9,39.6,.115),('UTAH',-111.6,39.4,.125))];M.lab('USA',-97,40,.24,WE(1.6));M.lab('MEXICO',-102.5,23.6,.20,WE(1.6));T=big('-55%',(0,-.3,1.80),.50,RG(),.03);Q=big('1848',(0,-.3,1.80),.40,Y_(2.3),.03)
     a=emp()
     def u(p,t): k=t>1.55;hid(b,not k or (t<2.1 and (t*9)%1>.6));[grow(o,t,d) for o,d in zip(L,(2.72,3.52,4.12))];Q.scale=(pops(t,.10) if t<1.5 else .001,)*3;grow(T,t,1.55);z=ease((t-2.4)/1.2);camh(mix(mix((0,-4.9,.1),(0,-4.5,.25),ease(t/2)),(-.70,-3.7,.80),z),mix((0,0,.25),(-.62,0,.80),z),32,t,.006+.05*math.exp(-abs(t-1.55)*9));T.location=mix((0,-.3,1.80),(-.62,-.3,1.84),z)
     return u
@@ -132,12 +132,12 @@ def house(loc,k=1.):
     e=emp(loc);e.scale=(k,)*3;box((0,0,.3),(.75,.6,.6),mat('hsw',(.90,.62,.36),.9),e,bev=.03);box((0,0,.63),(.85,.7,.08),mat('hsr',(.55,.16,.06),.8),e,bev=.02);box((0,-.31,.2),(.18,.02,.4),OAK(),e);return e
 RVM=lambda:mat('rvr2',(.03,.24,.50),.08,emit=.10)
 def g_river():
-    _land();R=_riv(RVM());a=am((-.95,.9,0),.25,'smirk',.80);m=mx((.95,.9,0),-.25,'smirk',.80);sign_('TEXAS',JM('b',BLU),(-1.02,1.5,.62));sign_('MEXICO',mat('sgr',(.02,.36,.10),.6),(1.05,1.5,.62),.17);T=[big('WEIRDER...',(0,.5,2.72),.30,Y_(2.3)),big('BORDER',(0,.5,2.72),.40,WE(1.9)),big('IT MOVED!',(0,.5,2.72),.36,RG(),.03)];h=house((.40,1.6,0),.55)
+    _land();R=_riv(RVM());a=am((-.95,.9,0),.25,'smirk',.80);m=mx((.95,.9,0),-.25,'smirk',.80);sign_('TEXAS',JM('b',BLU),(-1.02,1.5,.62));sign_('MEXICO',mat('sgr',(.02,.36,.10),.6),(1.05,1.5,.62),.17);T=[big('WEIRDER...',(0,.5,2.72),.30,Y_(2.3)),big('BORDER',(0,.5,2.72),.40,WE(1.9)),big('IT MOVED!',(0,.5,2.72),.36,mat('rdk',(.85,.02,.02),.5,emit=.25),.03)];h=house((.40,1.6,0),.55)
     def u(p,t):
         k=ease((t-2.45)/.55);R(lambda y:mix(-.05,.62,k)*1+.14*sin(y*1.3+.5)+.03*sin(y*3+t*5),.24);[(c.pose(la=(.4,.1),ra=(.4,.1),brow=.1 if k<.2 else .6,look=(d*.8*(k>.1),-.5)),c.idle(1.),c.mouth('smirk' if k<.2 else 'open')) for c,d in((a,1),(m,-1))];m.root.location.z=.20*sin(pi*min(1,k));m.root.location.x=mix(.95,1.12,k);T[0].scale=(pops(t,.10) if t<.72 else .001,)*3;T[1].scale=(pops(t,.85) if t<2.45 else .001,)*3;grow(T[2],t,2.50);camh(mix((0,-3.0,2.4),(0,-3.1,1.9),ease(p)),(0,.8,1.35),26,t,.008+.04*math.exp(-abs(t-2.6)*6))
     return u
 def g_boom():
-    _land();R=_riv(RVM());m=mx((-.18,.8,0),0,'open',1.0);h=house((-1.05,2.6,0),1.0);s=sign_('TEXAS',JM('b',BLU),(.60,.25,-.12),.22);Q=[big('?',(x,.6,z),.28,Y_(2.3)) for x,z in((-.50,2.20),(.50,2.28))];T=big('NOW IT\'S TEXAS?!',(0,.4,2.84),.235,RG(),.02)
+    _land();R=_riv(RVM());m=mx((-.18,.8,0),0,'open',1.0);h=house((-1.05,2.6,0),1.0);s=sign_('TEXAS',JM('b',BLU),(.60,.25,-.12),.22);Q=[big('?',(x,.6,z),.28,Y_(2.3)) for x,z in((-.50,2.20),(.50,2.28))];T=big('NOW IT\'S TEXAS?!',(0,.4,2.84),.235,mat('rdk',(.85,.02,.02),.5,emit=.25),.02)
     def u(p,t): R(lambda y:1.35+.12*sin(y*1.3)+.03*sin(y*3+t*5),.30);s.scale=(1,1,max(.001,pops(t,.12)));m.pose(la=(1.2,.95),ra=(1.2,.95),le=1.0,re=1.0,brow=.6,look=(.9*sin(t*5),-.2),head=(0,0,.25*sin(t*4)));m.idle(1.);m.root.location.z=.12*math.exp(-t*3)*abs(sin(t*12));[grow(o,t,.75+.15*i) for i,o in enumerate(Q)];grow(T,t,1.30);camh(mix((-.4,-2.1,1.3),(0,-2.45,1.55),ease(p)),(0,.6,1.64),26,t,.009+.04*math.exp(-t*5))
     return u
 def g_fix():

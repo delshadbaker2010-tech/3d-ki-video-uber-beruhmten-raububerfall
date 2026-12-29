@@ -42,8 +42,8 @@ def greg1():
     def u(k,t,T): g.walk(T,1.6,.4);g.r.location.y=.8-.8*k;g.face('happy',0,g.idle(T));c(k,T)
     return u
 def hi():
-    square(ox=-.6);g=greg((0,0,0));d=duck((0,-.1,0),0,1.3,hair=(.62,.42,.14));D=Dust((0,-.2,.7),70,(.6,.4,1.2),(.95,.93,.90),9);sw=swap(g,d,D,.88);c=S_(((0,-3.2,1.2),(0,0,1.15)),((0,-2.9,1.2),(0,0,1.12)),38)
-    def u(k,t,T): on=sw(k,t,T);qk(d,T,0);g.pose((.3,.3),(.3,2.2+.35*sin(T*12)));say(g,'R',T,'joy',eyes='open');on and setattr(g.r.location,'z',-50);c(k,T)
+    square(ox=-.6);g=greg((0,0,0));d=duck((0,-.1,0),0,1.3,hair=(.62,.42,.14));D=Dust((0,-.2,.7),70,(.6,.4,1.2),(.95,.93,.90),9);sw=swap(g,d,D,1.1);c=S_(((0,-3.2,1.2),(0,0,1.15)),((0,-2.9,1.2),(0,0,1.12)),38)
+    def u(k,t,T): on=sw(k,t,T);qk(d,T,0);g.pose((.3,.3),(.3,2.2+.35*sin(T*12)));say(g,'R',T,'joy',eyes='open');c(k,T)
     return u
 def ohno():
     square(ox=-.6);d=duck((0,-.1,0),0,1.3,hair=(.62,.42,.14));D=Dust((0,-.2,.7),70,(.6,.4,1.2),(.95,.93,.90),9);c=S_(((0,-2.9,1.1),(0,0,.95)),((0,-2.3,1.),(0,0,.90)),38)

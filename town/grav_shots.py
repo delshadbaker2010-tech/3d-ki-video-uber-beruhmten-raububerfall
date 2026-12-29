@@ -2,7 +2,7 @@
 import math,town
 from town import *
 from forget_shots import ENV,tk,S_,say,bounce
-KEEP=('open_','cars','cowfly','signc','fall','cloudup','letterc','bird','shoe','cowfall','over','townsky','flowers','slow','lands','milk','rule2','milkcloud','dong_','swimcow')
+KEEP=('open_','umb','umbopen','nobody','cars','cowfly','signc','fall','cloudup','letterc','bird','shoe','cowfall','over','townsky','flowers','slow','lands','milk','rule2','milkcloud','dong_','swimcow')
 STILL=('letterc','milk')
 SH=[(0,0,'open_'),(0,5,'over'),(1,0,'cars'),(1,2,'cowfly'),(1,4,'gregfly'),(2,0,'gregup'),(3,0,'rule'),(4,0,'signc'),(5,0,'fall'),(6,0,'gpwait'),(7,0,'young'),(8,0,'flew'),(8,5,'cloudup'),(9,0,'never'),(10,0,'last'),(11,0,'jump'),(12,0,'swimroof'),(12,5,'swimcow'),(12,8,'teachfly'),(13,0,'homework'),(14,0,'there'),(14,4,'letterc'),
 (15,0,'wrong'),(16,0,'bird'),(17,0,'shoe'),(17,3,'cowfall'),(18,0,'early'),(19,0,'townsky'),(20,0,'scream'),(20,2,'nobody'),(21,0,'tobell'),(21,6,'headhit'),(22,0,'dong_'),(23,0,'umb'),(23,1,'umbopen'),(24,0,'flowers'),(25,0,'lands'),(25,2,'except_'),(26,0,'slow'),(26,5,'slow2'),(27,0,'reading'),(28,0,'ask'),(29,0,'says'),(29,5,'milk'),(30,0,'rule2'),(30,6,'bring'),(31,0,'again'),(31,5,'milkcloud')]
@@ -17,14 +17,14 @@ def umbrella(p,i=0,z=-.42,on=1.,r=.80):
     """held in a hand; the stick goes on along the arm"""
     c=((.92,.12,.10),(1,.74,.08),(.10,.42,.88),(.16,.66,.34),(.92,.34,.62),(.55,.28,.80))[i%6];e=emp((0,0,z),p);tube([(0,0,.12),(0,0,-.5),(0,0,-1.05)],.018,mat('ust',(.30,.16,.07),.6),e);k=emp((0,0,-.92),e);cyl((0,0,0),r,.36,mat('um%d'%(i%6),c,.7),k,(pi,0,0),10,.03);cyl((0,0,.17),r*1.01,.05,mat('umr',WHITE,.8),k,(pi,0,0),10,r*.94);sph((0,0,-.20),.05,mat('ust'),k,seg=10);return k
 def letter(p=None,loc=(0,0,0),rot=(0,0,0),s=1.,open_=False):
-    e=emp(loc,p,rot);e.scale=(s,)*3;w=mat('let',(.98,.95,.86),.8,emit=.12);box((0,0,0),(.42,.02,.30) if not open_ else (.46,.015,.60),w,e,.005);q=mat('letl',(.72,.62,.48),.8);m=mat('hrt',(.92,.06,.12),.5,emit=.25)
+    e=emp(loc,p,rot);e.scale=(s,)*3;w=mat('let2',(.95,.74,.42),.8,emit=.10);box((0,0,0),(.42,.02,.30) if not open_ else (.46,.015,.60),w,e,.005);q=mat('letl',(.72,.62,.48),.8);m=mat('hrt',(.92,.06,.12),.5,emit=.25)
     if not open_:
         for d in(-1,1): box((.10*d,-.012,.055),(.235,.006,.012),q,e,0,(0,.55*d,0))
         sph((-.028,-.02,.01),(.036,.012,.036),m,e,seg=14);sph((.028,-.02,.01),(.036,.012,.036),m,e,seg=14);box((0,-.02,-.014),(.052,.02,.052),m,e,.004,(0,pi/4,0))
     return e
 def puff(x,y,z,s=1.,c=(.97,.97,.98)): m=mat('cloud'+str(c[0]),c,.9,emit=.25);[box((x+dx*s,y+dy*s,z+dz*s),(w*s,d*s,h*s),m,None,.20*s) for dx,dy,dz,w,d,h in((0,0,-.30,2.6,1.5,.60),(-.9,.2,-.12,.9,.9,.62),(.95,.25,-.10,.8,.8,.58),(0,.65,.10,1.4,.6,.70))]
 def belltower(x,y,z=0,h=3.):
-    st=mat('bst',(.78,.74,.70),.9);wd=mat('bwd',(.42,.20,.09),.8);box((x,y,z+h/2),(1.5,1.5,h),st,None,.06);[box((x+.62*a,y+.62*b,z+h+.75),(.18,.18,1.5),wd,None,.02) for a in(-1,1) for b in(-1,1)];cyl((x,y,z+h+1.95),1.35,.95,mat('brf',(.86,.20,.10),.8),None,(0,0,pi/4),4,.04);box((x,y,z+h+1.42),(1.4,.14,.14),wd,None,.02)
+    st=mat('bst',(.56,.44,.34),.9);wd=mat('bwd',(.42,.20,.09),.8);box((x,y,z+h/2),(1.5,1.5,h),st,None,.06);[box((x+.62*a,y+.62*b,z+h+.75),(.18,.18,1.5),wd,None,.02) for a in(-1,1) for b in(-1,1)];cyl((x,y,z+h+1.95),1.35,.95,mat('brf',(.86,.20,.10),.8),None,(0,0,pi/4),4,.04);box((x,y,z+h+1.42),(1.4,.14,.14),wd,None,.02)
     e=emp((x,y,z+h+1.36));g=mat('bgold',(1,.60,.10),.22,1);cyl((0,0,-.42),.46,.60,g,e,r2=.24);cyl((0,0,-.74),.55,.10,g,e,r2=.47);sph((0,0,-.14),.25,g,e,seg=20);sph((0,0,-.84),.11,mat('bcl',(.20,.12,.06),.5),e,seg=16);return e
 def board_(l,x=0,y=.25,z=0,w=2.2,h=1.45,s=.27,e=None):
     e=e or emp((x,y,z));wd=mat('sgw',(.62,.32,.12),.8);fr=mat('sgf',(.36,.17,.06),.8);[box((d*(w/2-.12),.06,.55),(.13,.13,1.9),fr,e,.02) for d in(-1,1)];box((0,0,1.35),(w,.10,h),wd,e,.03);[box((0,-.055,1.35-h/2+h*(i+.5)/3),(w-.06,.01,.012),fr,e,0) for i in(0,1)]
@@ -85,7 +85,7 @@ def rule():
     def u(k,t,T): J(T);h.pose((.1,.1),(1.0+.3*sin(T*6),.2),head=(0,0,.05*sin(T*3)));say(h,'K',T,'neutral');b.rotation_euler=(.1*sin(T*3),0,0);c(k,T)
     return u
 def signc():
-    square();b=belltower(0,2.6,0,1.9);board_(['WHEN THE BELL','RINGS:','GET DOWN!'],0,-.1,-.25,2.35,1.35,.27);c=S_(((0,-4.0,1.2),(0,0,1.75)),((0,-3.2,1.2),(0,0,1.62)),34)
+    square();b=belltower(0,2.6,0,1.9);board_(['WHEN THE BELL','RINGS:','GET DOWN!'],0,-.1,-.25,2.35,1.35,.225);c=S_(((0,-4.4,1.2),(0,0,1.75)),((0,-3.8,1.2),(0,0,1.62)),32)
     def u(k,t,T): b.rotation_euler=(.55*sin(T*7),0,0);c(k,T)
     return u
 def fall():
@@ -149,7 +149,7 @@ def homework():
     return u
 def hicloud(mood='day'): sky(mood);puff(0,Y+.6,H+.15,1.05,CL(mood))
 def there():
-    hicloud();l=letter(None,A(.35,-.1,.82),(-.12,.05,.1),1.3);g=grandpa(A(1.15,-1.7,-.6),2.5);h=captain(A(-.75,-1.6,-.5),pi+.45);c=S_((A(-.2,-6.0,2.0),A(0,0,.65)),(A(0,-5.2,1.7),A(.05,0,.7)),36)
+    hicloud();l=letter(None,A(.15,-.1,.95),(-.12,.05,.1),2.0);g=grandpa(A(1.05,-1.2,-.6),2.5);h=captain(A(-.75,-1.6,-.5),pi+.45);c=S_((A(-.2,-6.0,2.0),A(0,0,.65)),(A(0,-5.4,1.7),A(.05,0,.7)),28)
     def u(k,t,T):
         for i,p in enumerate((g,h)): swim(p,T,.5,i);p.r.location=Vector(p.x0)+Vector((0,.5*k,.3*k+.05*sin(T*4+i)))
         l.rotation_euler=(-.12,.05+.12*sin(T*3),.1);c(k,T)
@@ -162,14 +162,14 @@ def wrong():
     hicloud();h=captain(A(-.35,-.55,.45),.05);g=grandpa(A(.75,.35,.45),-.1);l=letter(g.arm[0],(0,-.12,-.5),(1.5,0,0),1.);c=S_((A(-.2,-4.2,1.6),A(0,0,1.5)),(A(-.3,-3.4,1.6),A(-.2,0,1.6)),36)
     def u(k,t,T): g.pose((1.6,-.2),(1.4,-.2),head=(.25,0,0));g.face('happy');h.pose((.1,.1),(.1,.1),head=(-.15*ease(k*3-1),0,.5*sin(T*2.4)));say(h,'K',T,'neutral');h.look(sin(T*3),.5);c(k,T)
     return u
-def birdy(loc): e=emp(loc);b=mat('brd',(.96,.96,.98),.7);sph((0,0,0),(.16,.24,.15),b,e,seg=18);sph((0,-.22,.10),.12,b,e,seg=16);cyl((0,-.36,.09),.04,.12,mat('bbk',(1,.6,.05)),e,(pi/2,0,0),8,.005);[sph((.07*d,-.30,.14),.022,mat('cowe',INK),e,seg=8) for d in(-1,1)];w=[emp((.13*d,0,.05),e) for d in(-1,1)];[box((.20*d,.02,0),(.40,.20,.03),b,q,.01) for d,q in zip((-1,1),w)];return e,w
+def birdy(loc): e=emp(loc);b=mat('brd',(.12,.36,.85),.7);sph((0,0,0),(.16,.24,.15),b,e,seg=18);sph((0,-.22,.10),.12,b,e,seg=16);cyl((0,-.36,.09),.04,.12,mat('bbk',(1,.6,.05)),e,(pi/2,0,0),8,.005);[sph((.07*d,-.30,.14),.022,mat('cowe',INK),e,seg=8) for d in(-1,1)];w=[emp((.13*d,0,.05),e) for d in(-1,1)];[box((.20*d,.02,0),(.40,.20,.03),b,q,.01) for d,q in zip((-1,1),w)];return e,w
 def bird():
     sky();h=captain(A(-.45,.3,.1),.25);b,w=birdy(A(.45,-.3,3.));c=S_((A(.1,-3.7,1.3),A(0,0,1.4)),(A(0,-3.5,1.2),A(0,0,1.1)),36)
     def u(k,t,T): z=1.75-4.2*max(0,k-.35)**1.7;b.location=A(.50,-.3,z);b.rotation_euler=(.4*sin(T*20)*(k<.35)-2.2*max(0,k-.35),0,.6);[setattr(q,'rotation_euler',(0,d*(.6*sin(T*30) if k<.35 else -1.1),0)) for d,q in zip((-1,1),w)];h.pose((.2,.8),(.2,.8),.2*sin(T*3),-.2*sin(T*3),head=(.35*ease(k*3-1.2),0,.25));say(h,'K',T,'shock');h.look(.8,1-2*ease(k*3-1.2));c(k,T)
     return u
 def shoe():
     sky();h=captain(A(-.45,.3,.1),.25);e=emp(A(.5,-.2,2.6));m=mat('sho',(.90,.12,.08),.5);box((0,0,0),(.30,.62,.20),m,e,.07);box((0,.16,.16),(.28,.30,.24),m,e,.06);box((0,-.02,-.12),(.32,.66,.07),mat('shw',WHITE),e,.02);c=S_((A(.2,-3.4,1.3),A(0,0,1.25)),(A(.1,-3.2,1.2),A(0,0,1.2)),36)
-    def u(k,t,T): e.location=A(.5,-.2,2.9-3.6*k);e.rotation_euler=(T*7,T*3,0);h.pose((.2,1.4),(.2,1.4),head=(.3*(k-.5),0,.2));h.face('shock',.5);h.look(.8,1-2*k);c(k,T)
+    def u(k,t,T): e.location=A(.5,-.2,2.5-2.7*k);e.rotation_euler=(T*7,T*3,0);h.pose((.2,1.4),(.2,1.4),head=(.3*(k-.5),0,.2));h.face('shock',.5);h.look(.8,1-2*k);c(k,T)
     return u
 def cowfall():
     sky();h=captain(A(-.75,.5,.1),.35);e,q=cow(A(.35,-.1,3.),.3,1.15);c=S_((A(.1,-4.2,1.5),A(0,0,1.4)),(A(0,-3.9,1.1),A(0,0,.8)),34)
@@ -190,26 +190,26 @@ def scream():
     def u(k,t,T): h.r.rotation_euler=(0,.12*sin(T*13),0);h.pose((1.9,-.45),(1.9,-.45),.3*sin(T*9),-.3*sin(T*9),head=(-.1,0,0));say(h,'K',T,'shock');c(k,T)
     return u
 def nobody():
-    sky('dusk');red();X=[folk(2,A(-.75,.2,.2),.4),folk(4,A(.75,.2,.3),-.4),folk(0,A(0,1.4,1.3),0),folk(5,A(-1.4,1.8,1.6),.2)];b=sph(A(0,-.1,1.3),.22,mat('ball',(1,.75,.08),.5),None);h=captain(A(1.5,5.5,2.6),0,);h.r.scale=(.9,)*3;c=S_((A(-.3,-4.4,1.4),A(0,0,1.45)),(A(0,-3.9,1.4),A(.1,0,1.5)),34)
+    sky('dusk');red();X=[folk(2,A(-.75,.2,.2),.4),folk(4,A(.75,.2,.3),-.4),folk(0,A(0,1.4,1.3),0),folk(5,A(-1.4,1.8,1.6),.2)];b=sph(A(0,-.1,1.3),.22,mat('ball',(1,.75,.08),.5),None);h=captain(A(1.5,5.5,2.6),0,);h.r.scale=(.9,)*3;c=S_((A(-.3,-4.4,1.4),A(0,0,1.45)),(A(0,-3.9,1.4),A(.1,0,1.5)),28)
     def u(k,t,T): [hover(p,T,i,.8) for i,p in enumerate(X)];b.location=A(.65*sin(T*4.4),-.15,1.1+.35*abs(cos(T*4.4)));h.pose((.2,2.4+.4*sin(T*14)),(.2,2.4-.4*sin(T*14)));h.face('shock',.7);c(k,T)
     return u
 def bellsky(dx=0):
     sky('dusk');red();puff(dx,Y+.8,H-1.6,1.2,CL('dusk'));return belltower(dx,Y+.8,H-1.7,.8)
 def tobell():
-    b=bellsky(.55);h=captain(A(-1.0,-.6,-.1),1.9);c=S_((A(-.5,-4.6,1.3),A(-.1,0,.7)),(A(-.1,-4.0,1.2),A(.1,0,.75)),34)
+    b=bellsky(.55);h=captain(A(-1.0,-.6,-.1),1.1);c=S_((A(-.5,-4.6,1.3),A(-.1,0,.7)),(A(-.1,-4.0,1.2),A(.1,0,.75)),34)
     def u(k,t,T): swim(h,T*1.6,.9);h.r.location=Vector(h.x0)+Vector((.65*k,.25*k,.25*k));say(h,'K',T,'angry');b.rotation_euler=(0,.05*sin(T*2),0);c(k,T)
     return u
 def headhit():
-    b=bellsky(.45);h=captain(A(-.9,-.3,-.25),1.45);D=Dust(A(.0,-.2,.0),40,(.5,.3,.6),(1,.85,.25),12);c=S_((A(-.2,-3.9,.7),A(0,0,.5)),(A(0,-3.0,.6),A(.1,0,.5)),36)
+    b=bellsky(.45);h=captain(A(-.9,-.45,-.25),.95);D=Dust(A(.0,-.2,.0),40,(.5,.3,.6),(1,.85,.25),12);c=S_((A(-.2,-3.9,.7),A(0,0,.5)),(A(0,-3.0,.6),A(.1,0,.5)),36)
     def u(k,t,T):
         q=max(0,(k-.42)/.30);x=-.55*ease(k*3.2)*(k<.42)-.55*(k>=.42)+1.25*min(1,q)**2-.55*max(0,min(1,(q-1)*1.4));h.r.location=Vector(h.x0)+Vector((x,.45,.10));h.r.rotation_euler=(1.15,0,h.rz);h.pose((-.4,.2),(-.4,.2),.2,-.2,head=(-.45 if q<.8 else .1,0,0));h.face('angry' if q<1 else 'shock',.4);v=max(0,q-1);b.rotation_euler=(0,-.75*sin(v*3.4)*(v>0),0);D(T,3*(v>0)*max(0,1-v));c(k,T)
     return u
 def dong_():
-    b=bellsky(0);h=captain(A(-1.15,-.5,-.1),.35);R=[tor(A(0,.3,.35),1,.035,mat('ringm',(1,.85,.30),.5,emit=1.4),None,(pi/2,0,0)) for _ in range(3)];c=S_((A(.3,-4.4,-.3),A(0,0,.45)),(A(0,-3.6,-.1),A(0,0,.45)),32)
+    b=bellsky(0);h=captain(A(-.98,-.5,-.1),.35);R=[tor(A(0,.3,.35),1,.035,mat('ringm',(1,.85,.30),.5,emit=1.4),None,(pi/2,0,0)) for _ in range(3)];c=S_((A(.3,-4.4,-.3),A(0,0,.45)),(A(0,-4.0,-.1),A(0,0,.45)),28)
     def u(k,t,T): b.rotation_euler=(0,.80*sin(k*3*2*pi),0);[setattr(o,'scale',(.35+3.0*((k*3+i/3)%1),)*3) for i,o in enumerate(R)];h.pose((.2,1.2),(.2,1.2),head=(0,0,.4*sin(T*16)));h.r.rotation_euler=(0,.2*sin(T*10),h.rz);h.face('shock',.6);h.look(sin(T*14),cos(T*14));c(k,T)
     return u
 def umb():
-    sky('dusk');red();g=grandpa(A(0,0,0));um=umbrella(g.arm[1],0);c=S_((A(.1,-3.7,1.2),A(0,0,1.45)),(A(0,-3.0,1.2),A(0,0,1.45)),34)
+    sky('dusk');red();g=grandpa(A(0,0,0));um=umbrella(g.arm[1],0);c=S_((A(.1,-4.3,1.1),A(.15,0,1.85)),(A(.1,-3.7,1.1),A(.15,0,1.85)),28)
     def u(k,t,T): g.pose((.3,1.),(.2,2.75),.2*sin(T*6),-.2*sin(T*6));q=.15+.85*back(ease(k*3));um.scale=(q,q,1);say(g,'G',T,'angry');c(k,T)
     return u
 def umbopen():
@@ -264,7 +264,7 @@ def milk():
     def u(k,t,T): e.rotation_euler=(-.08,.03*sin(T*2),.03*sin(T*1.6));c(k,T)
     return u
 def rule2():
-    square();belltower(1.6,2.8,0,2.0);board_(['NEW RULE:','ALWAYS BRING','AN UMBRELLA!'],0,-.1,-.25,2.35,1.35,.27);c=S_(((.3,-4.2,1.2),(0,0,1.45)),((0,-3.3,1.2),(0,0,1.25)),34)
+    square();belltower(1.6,2.8,0,2.0);board_(['NEW RULE:','ALWAYS BRING','AN UMBRELLA!'],0,-.1,-.25,2.35,1.35,.225);c=S_(((.3,-4.5,1.2),(0,0,1.45)),((0,-3.8,1.2),(0,0,1.3)),32)
     def u(k,t,T): c(k,T)
     return u
 def bring():

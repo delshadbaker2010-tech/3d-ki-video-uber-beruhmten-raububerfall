@@ -274,7 +274,7 @@ def boat(x,y,r):
 def square(mood='day',ox=0,houses=True,front=False):
     """market square of a little harbour town"""
     if mood=='day': tone((.10,.42,.95),.62,(.62,.85,1));sun(e=4.3,col=(1,.90,.74));light((0,-4.5,2.4),(0,0,1),60,2.5,(1,.86,.72))
-    else: tone((.28,.12,.38),.8,(1,.42,.18));sun((1.15,.2,.7),3.0,(1,.58,.30))
+    else: tone((.28,.12,.38),.8,(1,.42,.18));sun((1.15,.2,.7),3.0,(1,.58,.30));light((.8,-5.,2.8),(0,0,1.),95,2.4,(1,.76,.60))
     box((0,6,-.05),(60,40,.1),mat('pave',(.86,.62,.38),.9),None,0);r=random.Random(2);t=mat('tileA',(.78,.52,.30),.9);[box((ox-3.4+.85*i+(j%2)*.42,-1.6+.85*j,.0),(.78,.78,.02),t,None,.01) for i in range(9) for j in range(9) if r.random()<.55]
     lit=mood!='day';box((0,30,-.02),(120,24,.1),mat('sea',(.03,.28,.46) if not lit else (.45,.16,.16),.15),None,0)
     if houses:

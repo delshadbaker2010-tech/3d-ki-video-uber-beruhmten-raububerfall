@@ -65,3 +65,7 @@ Pick topics people argue about. Every episode: one opinion question in the middl
 YouTube views: Goldsboro 1182 (20 h), Cooper 1176 (23 h), Trump vs. world 566 and rising (15 h), Mona Lisa 89, Antwerp 48, Lego 3 (13 h, hardly shown at all). TikTok average watch time / finished: Trump 16.4 s / 4.8 %, Mona Lisa 14.8 s / 7.1 % (marked "not eligible for the For You feed"), Lego 8.9 s / 1.3 %, Antwerp 4.2 s / 0 %.
 Learned: danger, unsolved mysteries and what-if beat plain heists. Lego lost people early even with the new voice. Next: Max Headroom signal hijack 1987 (unsolved). Space uploads at least 5 hours apart.
 No on-screen "COMMENT ..." begging texts any more: questions belong in the story. Voice from now on: less serious, teasing, giggling (user request, 29 Dec 2026).
+
+## Numbers, 29 Dec 2026, 18:04 CET (YouTube)
+Goldsboro 1179, Cooper 1177, Russia vs. USA 1104 (only about 6.5 h online, fastest so far), Trump vs. world 623, Mona Lisa 88, Antwerp 50, Lego 3. Alcatraz: blocked, reason not known yet (own synthetic music, no songs or clips; possibly a false Content ID claim: Shorts over 1:00 with a claim are blocked worldwide).
+Country vs. country goes first from now on. Next: Europe vs. USA, then Max Headroom.

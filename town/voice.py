@@ -4,13 +4,13 @@ from scipy.signal import resample_poly,butter,sosfilt
 import sherpa_onnx as so,pyworld as pw
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);n,K,Z=sys.argv[1:4];ST=importlib.import_module(n);O=D+'/out/'+n+'/';os.makedirs(O,exist_ok=True)
 f_=lambda x:K+'/'+x
-T=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(f_('duration_predictor.int8.onnx'),f_('text_encoder.int8.onnx'),f_('vector_estimator.int8.onnx'),f_('vocoder.int8.onnx'),f_('tts.json'),f_('unicode_indexer.bin'),f_('voice.bin')),num_threads=2)))
+T=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=so.OfflineTtsSupertonicModelConfig(f_('duration_predictor.int8.onnx'),f_('text_encoder.int8.onnx'),f_('vector_estimator.int8.onnx'),f_('vocoder.int8.onnx'),f_('tts.json'),f_('unicode_indexer.bin'),f_('voice.bin')),num_threads=1)))
 g=lambda p:[Z+'/'+f for f in sorted(os.listdir(Z)) if f.startswith(p) and f.endswith('.onnx') and 'int8' not in f][0]
-A=so.OfflineRecognizer.from_transducer(encoder=g('encoder'),decoder=g('decoder'),joiner=g('joiner'),tokens=Z+'/tokens.txt',num_threads=2)
+A=so.OfflineRecognizer.from_transducer(encoder=g('encoder'),decoder=g('decoder'),joiner=g('joiner'),tokens=Z+'/tokens.txt',num_threads=1)
 SR=48000;SAY=dict({'Tung':'Toong'},**getattr(ST,'SAY',{}))
 # who -> (speaker 0-4 female 5-9 male, semitones, speed, middle pitch in Hz before the shift)
 V={'K':(5,2.2,1.02,142),'G':(6,-.6,.92,100),'R':(8,3.4,1.04,125),'M':(4,0,1.,169),'T':(3,.6,1.,189),'C':None}
-V.update({'gta':{'S':(7,-1.5,1.,107)},'power':{'D':(0,0,.98,177)},'secret':{'D':(9,0,.95,100)},'window':{'O':(1,2.,.95,186)},'thought':{'O':(1,2.6,.96,186),'Q':(6,-2.5,.9,100)},'name':{'O':(1,2.6,.98,186)},'black':{'B':(6,-1.8,.9,100)},'task':{'H':(9,-1.5,.88,100)},'dream':{'S':(7,-3.,.92,107)}}.get(n,{}))
+V.update({'gta':{'S':(7,-1.5,1.,107)},'power':{'D':(0,0,.98,177)},'secret':{'D':(9,0,.95,100)},'window':{'O':(1,2.,.95,186)},'thought':{'O':(1,2.6,.96,186),'Q':(6,-2.5,.9,100)},'name':{'O':(1,2.6,.98,186)},'black':{'B':(6,-1.8,.9,100)},'task':{'H':(9,-1.5,.88,100)},'dream':{'S':(7,-3.,.92,107)},'siren':{'D':(7,-6.,.92,107)}}.get(n,{}))
 # feeling -> speed, pitch above the usual middle (semitones), wanted liveliness (semitones std), loudness dB, drive, brightness, tag in front of the text
 EMO=dict(plain=(1.,.5,5.6,0,0,0,''),hook=(.70,2.8,6.,3.4,.3,.14,''),fun=(1.05,1.8,6.4,.5,0,.05,''),hype=(1.10,3.2,6.6,2.5,.3,.12,''),angry=(1.07,2.6,6.4,3.5,.9,.22,''),shout=(1.,4.4,5.6,4.5,.8,.22,''),
  scared=(1.12,3.4,6.6,.5,0,.05,'<breath> '),sad=(.84,-2.2,3.8,-1.5,0,-.12,''),cry=(.78,-1.2,4.6,-1.,0,-.08,'<sigh> '),warm=(.90,-.6,4.8,-.5,0,-.05,''),low=(.90,-2.4,4.2,-1.,0,0,''),laugh=(1.04,2.4,6.4,1.,0,.05,'<laugh> '),sigh=(.94,-1.2,4.8,0,0,0,'<sigh> '))
@@ -50,6 +50,11 @@ def speak(i):
     if i==0 and re.match('In this (town|world),',tx):                       # the three words of the series get their own, stronger take
         q=tx.index(',');a=say(V[k],tx[:q]+'!','hook',1.,12);b=say(V[k],tx[q+1:].strip(),emo,sp,10);return np.r_[a,np.zeros(int(.06*SR)),b]
     return say(V[k],tx,emo,sp)
+def cached(i):
+    """every spoken line is kept in out/<story>/v; "voice.py <story> .. .. k/n" speaks only every n-th line, so several processes can share the work"""
+    import hashlib;k,txt,ps,sp=ST.LINES[i];h=hashlib.md5(repr((i==0,k,txt,sp,getattr(ST,'EMO',{}).get(i,'plain'),V[k],SAY)).encode()).hexdigest()[:12];p=O+'v/%s.npy'%h
+    if not os.path.exists(p): os.makedirs(O+'v',exist_ok=True);x=speak(i);np.save(O+'v/t%s_%d.npy'%(h,os.getpid()),x);os.replace(O+'v/t%s_%d.npy'%(h,os.getpid()),p)
+    return np.load(p)
 def words(x,text):
     w=text.split();c=[re.sub(r"[^a-z']",'',a.lower()) for a in w];s=A.create_stream();y=resample_poly(np.r_[np.zeros(SR//4),x,np.zeros(SR//2)],1,3).astype(np.float32);s.accept_waveform(16000,y);A.decode_stream(s);r=s.result
     L=[];
@@ -62,10 +67,11 @@ def words(x,text):
         for j in range(k): q[a+j]=max(0,L[b+j][1])
     q[0]=0.;hit=sum(v is not None for v in q);ln=np.cumsum([0]+[len(a)+1 for a in c])
     kn=[i for i,v in enumerate(q) if v is not None];q=np.interp(ln[:-1],[ln[i] for i in kn]+[ln[-1]],[q[i] for i in kn]+[d]);return q,d,hit/len(w),' '.join(a for a,_ in L)
+if len(sys.argv)>4: a,b=map(int,sys.argv[4].split('/'));[cached(i) for i in range(a,len(ST.LINES),b)];sys.exit()
 if __name__=='__main__':
     t=.12;X=np.zeros(SR*200);J=[];FP=24;E={k:np.zeros(FP*200) for k in V}
     for i,(k,txt,ps,sp) in enumerate(ST.LINES):
-        x=speak(i);ps*=.55 if ps<.35 else .8
+        x=cached(i);ps*=.55 if ps<.35 else .8
         w,d,h,rec=words(x,txt);a=int(t*SR);X[a:a+len(x)]+=x
         e=np.sqrt(np.convolve(x**2,np.ones(1600)/1600,'same'))[::SR//FP]/.16;f=round(t*FP);E[k][f:f+len(e)]=np.maximum(E[k][f:f+len(e)],np.clip(e,0,1.2))
         J.append(dict(i=i,who=k,text=txt,t0=round(t,3),t1=round(t+d,3),w=[(b,round(t+c,3)) for b,c in zip(txt.split(),w)]));print('%2d %s %-6s %6.2f %5.2f hit %.2f | %s'%(i,k,getattr(ST,'EMO',{}).get(i,'plain'),t,d,h,rec),flush=True);t+=d+ps

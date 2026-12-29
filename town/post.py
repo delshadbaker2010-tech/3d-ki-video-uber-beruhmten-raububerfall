@@ -5,7 +5,8 @@ from multiprocessing import Pool
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);n=sys.argv[1];O=D+'/out/'+n+'/';J=json.load(open(O+'time.json'));N=J['frames'];W,H=1080,1920;cv2.setNumThreads(1);import render
 ST=importlib.import_module(n);F=ImageFont.truetype(D+'/fonts/Fredoka.ttf',118);F.set_variation_by_axes([700,100] if F.get_variation_axes()[0]['name'] in(b'Weight','Weight') else [100,700])
 CC=dict(dict(K=(255,255,255),G=(255,214,70),R=(190,225,255),C=(255,150,60),M=(255,170,205),T=(190,255,170),H=(150,200,255),O=(255,190,120),S=(255,170,205)),**getattr(ST,'COL',{}))
-EM=getattr(ST,'EMO',{});LOUD=('angry','shout')
+EM=getattr(ST,'EMO',{});LOUD=('angry','shout');NEW=getattr(ST,'NEW',0)
+if NEW: CC={k:(202,255,20) for k in CC};CC.update(getattr(ST,'COL',{}))
 def sprite(w,c):
     x0,y0,x1,y1=F.getbbox(w,stroke_width=13);p=30;im=Image.new('L',(x1-x0+2*p,190+2*p),0);d=ImageDraw.Draw(im);d.text((p-x0,p+8),w,font=F,fill=255,stroke_width=13);o=np.asarray(im,np.float32)/255;im=Image.new('L',im.size,0);ImageDraw.Draw(im).text((p-x0,p+8),w,font=F,fill=255);f=np.asarray(im,np.float32)[...,None]/255
     sh=cv2.GaussianBlur(np.roll(o,9,0),(0,0),7)*.6;a=np.maximum(o,sh)[...,None];g=np.linspace(1.04,.90,f.shape[0])[:,None,None];rgb=np.clip(np.array(c,np.float32)/255*g,0,1)*f+np.array((.05,.035,.05),np.float32)*(1-f);return np.dstack([rgb[...,::-1]*o[...,None]+0*(1-o[...,None]),a[...,0]])
@@ -14,20 +15,22 @@ for l in J['lines']:
     w=l['w'];g=[];i=0;e_=EM.get(l['i'],'plain');zz=1.16 if e_ in LOUD else 1.
     if l['i']==0 and l['text'].startswith(('In this town','In this world')):                 # the three words build up big and yellow
         hk=[0,max(w[1][1],.30),max(w[2][1],.52),w[3][1]]
-        for j in range(3): WD.append((hk[j]-.04 if j else 0,hk[j+1]-.04,sprite(' '.join(a for a,_ in w[:j+1]).upper().strip(',.!'),(255,226,30)),1.28,2))
+        for j in range(3): WD.append((hk[j]-.04 if j else 0,hk[j+1]-.04,sprite(' '.join(a for a,_ in w[:j+1]).upper().strip(',.!'),(202,255,20) if NEW else (255,226,30)),1.28,2))
         i=3
     while i<len(w):                                          # very short words are shown together with the next one
         k=i+1
-        while k<len(w) and w[k][1]-w[i][1]<.17 and k-i<3 and len(' '.join(a for a,_ in w[i:k+1]))<15 and not re.search('[.!?,]$',w[k-1][0]): k+=1
+        while k<len(w) and w[k][1]-w[i][1]<(.09 if NEW else .17) and k-i<3 and len(' '.join(a for a,_ in w[i:k+1]))<15 and not re.search('[.!?,]$',w[k-1][0]): k+=1
         g.append((w[i][1],' '.join(a for a,_ in w[i:k])));i=k
-    for a,(t,x) in enumerate(g): e=g[a+1][0] if a+1<len(g) else l['t1']+.12;WD.append((t-.04,e-.04,sprite(re.sub('[.,]$','',x).upper() if e_ in LOUD else re.sub('[.,]$','',x),(255,84,60) if e_ in LOUD and l['who']=='K' else CC[l['who']]),zz,1 if e_ in LOUD else 0))
+    for a,(t,x) in enumerate(g): e=g[a+1][0] if a+1<len(g) else l['t1']+.12;WD.append((t-.04,e-.04,sprite(re.sub('[.,]$','',x).upper() if e_ in LOUD else re.sub('[.,]$','',x),(255,84,60) if e_ in LOUD and l['who']=='K' and not NEW else CC[l['who']]),zz,1 if e_ in LOUD else 0))
 FLY=dict(grav='w',gta='a',power='c',forget='b',six='a',house='c',future='b',truth='a',black='c',window='n',secret='b',thought='a',invis='c',task='b',name='a',deed='c',dream='b').get(n,'a')
-OFF=16;K0=round(J['lines'][0]['w'][3][1]*24)-1;NF=44                # every video starts with a flight over the town: OFF extra pictures, then until the fourth word
+OFF=16;K0=round(J['lines'][0]['w'][3][1]*24)-1;NF=44
+if NEW: OFF=K0=0
+#                # every video starts with a flight over the town: OFF extra pictures, then until the fourth word
 def frame(f):
     i=f-OFF;fly=i<K0;q=(NF-1)*f/(OFF+K0-1)
     a=cv2.imread(D+'/out/fly/%s/%05d.jpg'%(FLY,round(q)) if fly else O+'frames/%05d.jpg'%i);a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)/255;a=np.clip(a+.55*(a-cv2.GaussianBlur(a,(0,0),1.5)),0,1)
     s=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA);l=s.max(2,keepdims=True);b=cv2.GaussianBlur(s*np.clip((l-.80)/.2,0,1),(0,0),9);a=1-(1-a)*(1-np.clip(cv2.resize(b,(W,H)),0,1)*.22)
-    a=a*a*(3-2*a)*.38+a*.62;y=(a@np.array([.114,.587,.299],np.float32))[...,None];a=np.clip(y+(a-y)*1.24,0,1)
+    a=a*a*(3-2*a)*.38+a*.62;y=(a@np.array([.114,.587,.299],np.float32))[...,None];a=np.clip(y+(a-y)*(1.12 if NEW else 1.24),0,1)
     for c,kind,sg in CT:                                                    # moving cuts
         d=i-c
         if not -2<=d<=2: continue
@@ -55,12 +58,14 @@ for c in sorted((json.load(open(f)) for f in glob.glob(O+'cut_*.json')),key=lamb
     if c['cut'] and c['emo'] not in('sad','cry','warm','low'): CT.append((c['cut'],'punch',1))
 CY=getattr(Q,'CAPY',{});CA=sorted((c['a'],c['shot']) for c in (dict(json.load(open(f)),shot=os.path.basename(f)[4:-5]) for f in glob.glob(O+'cut_*.json')))
 def capy(t0,t1):                                                             # words move up or down in shots with a sign to read
-    m=(t0+t1)*12;return CY.get(([b for a,b in CA if a<=m] or [''])[-1],1290)
-CT.append((K0,'zoom',1))
+    m=(t0+t1)*12;return CY.get(([b for a,b in CA if a<=m] or [''])[-1],1300)
+if not NEW: CT.append((K0,'zoom',1))
 def wind():
     """sound of the flight: wind that rises, gulls, then a soft boom when we land next to Captain"""
     import soundfile as sf;from scipy.signal import butter,sosfilt
-    x,sr=sf.read(O+'mix.wav');T=(OFF+K0)/24;m=int(T*sr);t=np.arange(m)/sr;r=np.random.RandomState(3);w=np.zeros((m+sr,2))
+    x,sr=sf.read(O+'mix.wav')
+    if NEW: return sf.write(O+'mixf.wav',x,sr)
+    T=(OFF+K0)/24;m=int(T*sr);t=np.arange(m)/sr;r=np.random.RandomState(3);w=np.zeros((m+sr,2))
     for c in(0,1):
         z=r.randn(m);lo=sosfilt(butter(2,[250,900],'band',fs=sr,output='sos'),z);hi=sosfilt(butter(2,[1500,5200],'band',fs=sr,output='sos'),z);u=t/T;w[:m,c]+=(lo*.30*(1-u)+hi*.34*u**2.2)*np.minimum(1,t/.08)*np.minimum(1,(T-t)/.05)
     for a,f in((.10,1150),(.30,1320)):

@@ -49,6 +49,16 @@ FXS=dict(
  stepf=lambda:(lambda k:fl(nz(.09),700)*np.exp(-k*60)*2.4)(q(.09)),
  sigh_=lambda:(lambda k:fl(fl(nz(.7),1700),350,'high')*np.sin(np.pi*k/.7)**2*.5)(q(.7)),
  womp=lambda:np.concatenate([(lambda k:fl(2*((hz(m)*k*(1-.02*k/d))%1)-1,900)*np.minimum(1,k*40)*np.minimum(1,(d-k)*14)*(1+.3*np.sin(tau*6*k)))(q(d)) for m,d in((58,.26),(57,.26),(56,.26),(55,.62))])*.55,
+ siren=lambda:(lambda k:np.tanh(1.8*np.sin(tau*np.cumsum(330+330*np.sin(np.pi*np.clip(k/2.6,0,1))**.7)/sr)+.6*np.sin(tau*np.cumsum(333+331*np.sin(np.pi*np.clip(k/2.6,0,1))**.7)*2/sr))*np.minimum(1,k*5)*np.minimum(1,(2.8-k)*2)*.34)(q(2.8)),
+ gstep=lambda:(lambda k:np.tanh(2.6*np.sin(tau*(33*k+4.5*(1-np.exp(-k*20))))*np.exp(-k*4.6))+.5*fl(nz(1.1),420)*np.exp(-k*7)+.10*fl(nz(1.1),2600)*np.exp(-k*11))(q(1.1))*1.1,
+ freeze=lambda:(lambda k:np.tanh(3*np.sin(tau*(41*k+6*(1-np.exp(-k*30))))*np.exp(-k*5))+sum(.10*np.sin(tau*f*k)*np.exp(-k*3.2) for f in(1760,2637,3520)))(q(1.2)),
+ tick=lambda:(lambda k:(np.sin(tau*2300*k)*np.exp(-k*130)+.7*np.sin(tau*900*k)*np.exp(-k*70)))(q(.10))*1.4,
+ creak=lambda:(lambda k:fl(np.sign(np.sin(tau*np.cumsum(52+34*np.sin(tau*.9*k)+9*np.sin(tau*5*k))/sr))*np.sin(np.pi*k/.8)**.7,(500,1900),'band')*1.3)(q(.8)),
+ buzz=lambda:(lambda k:fl(2*(np.cumsum(205+26*np.sin(tau*2.6*k)+9*np.sin(tau*11*k))/sr%1)-1,2600)*np.sin(np.pi*k/1.1)**.8*(.6+.4*np.sin(tau*1.8*k))*.5)(q(1.1)),
+ growl=lambda:(lambda k:fl(np.tanh(3*(2*(np.cumsum(47-10*k)/sr%1)-1)*(1+.7*np.sin(tau*21*k))),520)*np.sin(np.pi*k/1.3)**.8*1.1)(q(1.3)),
+ knock=lambda:np.concatenate([(lambda k:np.tanh(2*(np.sin(tau*(150*k+1.5*(1-np.exp(-k*60))))*np.exp(-k*26)+.4*np.sin(tau*430*k)*np.exp(-k*60))))(q(.24)) for _ in range(3)])*1.5,
+ click=lambda:(lambda k:np.sin(tau*1500*k)*np.exp(-k*160)+.8*fl(nz(.09),4200)*np.exp(-k*95))(q(.09))*1.5,
+ powerd=lambda:(lambda k:fl(2*(np.cumsum(190*np.exp(-k*2.6)+24)/sr%1)-1,1100)*np.exp(-k*2.2))(q(1.3))*1.0,
  riser=lambda:(lambda k:fl(nz(1.4),4000)*k**2.5*.5+sum(np.sin(tau*hz(m)*q(1.4)) for m in(72,79,84))*k**2*.12)(q(1.4)/1.4))
 for l,w,o,nm,g in ST.FX: add(F,FXS[nm](),L[l]['w'][min(w,len(L[l]['w'])-1)][1]+o,.22*g,R.uniform(-.25,.25))
 # automatic layer from the director's cut list: swishes on cuts, booms on loud close-ups, steps, rising tension
@@ -70,11 +80,29 @@ for i,l in enumerate(L):
     if re.search(r'\b(ran|run|runs|walked|walk|followed)\b',l['text'].lower()): [add(F,FXS['stepf'](),l['t0']+j*(.17 if 'ran' in l['text'] else .30),.20) for j in range(int((l['t1']-l['t0'])/(.17 if 'ran' in l['text'] else .30)))]
 seg=[(0 if i==0 else L[l]['t0']-.12,s) for i,(l,s) in enumerate(ST.MUSIC)]+[(N/sr,'')]
 FUN=[(48,(60,64,67)),(45,(60,64,69)),(41,(60,65,69)),(43,(59,65,67))];SAD=[(45,(57,60,64)),(41,(57,60,65)),(48,(55,60,64)),(43,(55,59,62))];WARM=[(48,(60,64,67,74)),(43,(59,62,67,74)),(45,(60,64,69,72)),(41,(60,65,69,72))]
+DARK=[(38,(50,53,57)),(38,(50,53,58)),(34,(50,53,58)),(37,(49,52,57))]
 for (a,s),(b,_) in zip(seg,seg[1:]):
-    bt=dict(fun=.40,soft=.62,sad=.80,warm=.66)[s];c=0;t=a
+    bt=dict(fun=.40,soft=.62,sad=.80,warm=.66,dark=.60,chase=.36)[s];c=0;t=a
     while t<b-.05:
-        d=bt*4;CH={'fun':FUN,'soft':FUN,'sad':SAD,'warm':WARM}[s];r,ch=CH[c%4];fit=lambda x,at:x[:max(1,int((b+.5-at)*sr))]*np.minimum(1,np.arange(max(1,min(len(x),int((b+.5-at)*sr))))[::-1]/(.3*sr))
-        if s=='fun':
+        d=bt*4;CH={'fun':FUN,'soft':FUN,'sad':SAD,'warm':WARM,'dark':DARK,'chase':DARK}[s];r,ch=CH[c%4];fit=lambda x,at:x[:max(1,int((b+.5-at)*sr))]*np.minimum(1,np.arange(max(1,min(len(x),int((b+.5-at)*sr))))[::-1]/(.3*sr))
+        if s=='dark':                                                          # suspense: deep drone, ticking clock, heartbeat, single piano notes
+            k=q(min(d,b-t)+.6);dr_=sum(np.sin(tau*hz(r-12+x)*k)+.45*np.sin(tau*hz(r+x)*k+.6*np.sin(tau*.7*k)) for x in(0,.08))*np.minimum(1,k/.5)*np.minimum(1,(k[-1]-k)/.6);add(M,dr_,t,.070)
+            for m in ch: add(M,fit(strings(m,min(d,b-t)),t),t,.050*(.75+.25*(c%2)),.5*np.sign(m%3-1))
+            for i in range(8):
+                at=t+i*bt/2
+                if at>=b: break
+                add(M,FXS['tick']()*(.8 if i%2 else 1.),at,.030 if i%2 else .045,.35*(-1)**i)
+                if i in(0,1): add(M,kick(),t+i*.24,.20-.07*i)
+            for i,m in((1.5,ch[2]+12),(3,ch[1]+12)) if c%2 else ((2,ch[0]+24),):
+                if t+i*bt<b: add(M,fit(piano(m,2.6),t+i*bt),t+i*bt,.10,.25)
+        elif s=='chase':
+            for i in range(16):
+                at=t+i*bt/4
+                if at>=b: break
+                add(M,pizz(r+(12 if i%4==2 else 0),.25),at,.17,-.1);add(M,shaker(),at,.030,.4)
+                if i%4==0: add(M,kick(),at,.32)
+            for m in ch: add(M,fit(strings(m+12,min(d,b-t)),t),t,.06,.4*np.sign(m%3-1))
+        elif s=='fun':
             for i in range(8):
                 at=t+i*bt/2
                 if at>=b: break

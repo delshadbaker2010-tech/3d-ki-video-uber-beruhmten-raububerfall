@@ -3,7 +3,7 @@ from town import *
 import math
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from power_shots import Sea,stormy
-KEEP=('m_tung', 'map1', 'map2', 'sorry_', 'pizza', 'doorstep')
+KEEP=('m_tung', 'map1', 'map2', 'sorry_', 'pizza', 'doorstep', 'smiles')
 STILL=('map1', 'map2', 'm_tung')
 SH=[(0,0,'open_'),(1,0,'wears'),(1,3,'hisho'),(1,7,'hiscat'),(2,0,'nightb'),(2,7,'bang'),(3,0,'m_tung'),(4,0,'pizza'),(5,0,'ball'),(5,4,'garden'),(6,0,'byeball'),(7,0,'doorstep'),(8,0,'weird'),(9,0,'missing'),(9,6,'nobed'),(10,0,'knew'),(11,0,'mob'),(12,0,'uphill'),(12,8,'spoon'),(13,0,'kick'),(14,0,'inside'),(15,0,'map1'),(15,7,'map2'),(16,0,'tells'),(17,0,'never'),(18,0,'quake'),(19,0,'moves'),(20,0,'nohouse'),(21,0,'ship'),(22,0,'beds'),(23,0,'gregbed'),(24,0,'wave'),(24,3,'carried'),(25,0,'sorry_'),(26,0,'smiles'),(27,0,'visit'),(28,0,'gohome'),(29,0,'cat1'),(30,0,'cat2')]
 def mr(loc=(0,0,0),rz=0,**k): return P(loc,rz,1.18,**dict(dict(skin=(.78,.58,.48),top=(.06,.06,.08),coat=(.035,.03,.05),pants=(.05,.05,.07),shoes=(.03,.03,.035),hair=(.05,.05,.06),cut='long',hat='top',brow=(.03,.03,.035),tall=.22,cheeks=True),**k))

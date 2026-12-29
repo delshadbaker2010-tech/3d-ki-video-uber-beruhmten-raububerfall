@@ -75,4 +75,4 @@ Country vs. country goes first from now on. Next: Europe vs. USA, then Max Headr
 Rules: rivals as animals or friendly figures; slang in every episode (owner's wish); real, recent victims get one short serious moment; no jokes about running wars (Ukraine/Russia, Israel/Gaza), use harmless rivalries there or skip; no close maps of disputed borders; no insults against a people or a religion.
 Ideas, facts still to be checked: Europe vs. USA; Germany vs. France; Argentina vs. England; Greece vs. Turkey; North vs. South Korea; Japan vs. China; Australia vs. New Zealand (funny); Canada vs. Denmark, the whisky war over Hans Island (funny, true).
 Alcatraz block explained (29 Dec, 18:26): Content ID claim for the song "Inspiring Violins" over almost the whole video, not in our own mix, probably added in the YouTube app. Rule: never add music on upload, every video is longer than one minute.
-[rendering] USA vs. Europe (episodes/usa_europe): submarine war game 2005 as the hook
+[x] USA vs. Europe (episodes/usa_europe): submarine war game 2005 as the hook

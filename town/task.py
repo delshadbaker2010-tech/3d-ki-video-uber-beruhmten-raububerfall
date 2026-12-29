@@ -32,4 +32,4 @@ SAY={'Huss! Huss! Huss!':'Huss, huss, huss!','Shh!':'Shhh!'}
 MUSIC=[(0,'fun'),(4,'soft'),(7,'warm'),(11,'sad'),(15,'fun'),(16,'warm'),(18,'soft'),(20,'fun'),(22,'warm'),(24,'fun')]
 FX=[(0,5,.0,'pop',.7),(0,5,.2,'pop',.7),(1,0,-.1,'whoosh',.6),(2,7,.0,'boing',.9),(3,8,.0,'ding',.8),(4,0,-.1,'whoosh',.5),(5,5,.1,'ding',.8),(6,0,-.1,'waves',.6),(8,0,-.1,'pop',.6),(10,0,-.1,'boing',.5),(11,6,.0,'fade',.9),(13,0,-.1,'heart',1.3),(14,0,-.1,'fade',.6),(15,5,-.1,'riser',.7),(16,0,-.1,'boing',.7),(17,0,-.1,'shimmer',.6),(18,0,-.1,'pop',.6),(20,0,-.1,'riser',.6),(20,6,.0,'crash',.6),(23,0,-.1,'shimmer',.7),(25,4,.1,'boing',.8)]
 EMO={0:'low',1:'low',2:'laugh',3:'laugh',4:'sigh',5:'plain',6:'sigh',7:'plain',8:'warm',9:'warm',10:'angry',11:'scared',12:'low',13:'low',14:'cry',15:'hype',16:'laugh',17:'warm',18:'low',19:'low',20:'shout',21:'scared',22:'warm',23:'warm',24:'fun',25:'laugh'}
-DUCK=('oldman',(1.25,-.5,0),-.5,1.1)
+DUCK=('oldman',(.05,-.75,0),0,.9)

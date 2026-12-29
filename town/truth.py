@@ -37,4 +37,4 @@ LINES=[('K',"In this town, nobody may tell the truth.",0.18,1.0),
 MUSIC=[(0,'fun'),(7,'warm'),(9,'fun'),(11,'sad'),(15,'fun'),(17,'fun'),(19,'soft'),(22,'fun'),(28,'fun')]
 FX=[(0,0,-.1,'pop',.6),(1,7,.25,'alarm',1.),(2,0,-.1,'whoosh',.6),(3,7,.0,'ding',.8),(4,0,-.1,'pop',.9),(5,0,-.2,'rain',1.),(6,8,.35,'alarm',1.),(7,0,-.1,'shimmer',.7),(9,0,-.1,'whoosh',.5),(11,0,-.05,'heart',1.4),(12,0,-.1,'whoosh',.4),(12,3,-.1,'whoosh',.4),(12,6,-.1,'whoosh',.4),(14,4,-.1,'pop',.6),(15,2,-.1,'whoosh',1.),(16,9,.0,'pop',.9),(17,3,.30,'alarm',1.6),(18,7,.0,'pop',1.),(19,0,-.1,'shimmer',.6),(20,2,.0,'ding',.6),(21,5,.0,'pop',.6),(22,7,.30,'alarm',.8),(23,6,.30,'alarm',.8),(24,5,.40,'pop',.4),(27,8,.0,'poof',1.2),(27,8,.1,'crash',.7),(28,0,-.1,'shimmer',.8),(29,6,.0,'ding',.9),(30,0,-.05,'pop',.8)]
 EMO={0:'low',1:'scared',2:'fun',3:'laugh',4:'shout',5:'fun',6:'laugh',7:'warm',8:'warm',9:'plain',10:'low',11:'scared',12:'sad',13:'sad',14:'low',15:'hype',16:'hype',17:'shout',18:'hype',19:'low',20:'warm',21:'warm',22:'hype',23:'angry',24:'cry',25:'low',26:'laugh',27:'hype',28:'fun',29:'laugh',30:'angry'}
-DUCK=('nowtruth',(-1.1,-.7,0),.4,1.1)
+DUCK=('nowtruth',(-.05,-.8,0),.2,.9)

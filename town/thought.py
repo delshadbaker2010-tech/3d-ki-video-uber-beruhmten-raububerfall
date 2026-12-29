@@ -35,4 +35,4 @@ LINES=[('K',"In this town, nobody can hear your thoughts. Except me.",0.2,1.0),
 MUSIC=[(0,'fun'),(12,'soft'),(15,'fun'),(16,'sad'),(19,'soft'),(23,'warm'),(24,'fun'),(25,'warm')]
 FX=[(1,9,.05,'crash',.8),(1,9,.05,'boing',.9),(2,0,-.1,'whoosh',.7),(4,0,-.1,'pop',.7),(6,0,-.1,'pop',.7),(8,0,.0,'shimmer',.7),(10,3,.0,'ding',.8),(10,8,.0,'ding',.8),(11,0,-.05,'pop',.9),(12,0,-.1,'fade',.6),(13,0,-.1,'shimmer',.4),(15,0,-.1,'whoosh',.8),(15,8,.0,'pop',.6),(15,12,.0,'pop',.6),(16,2,.0,'heart',1.2),(18,0,-.1,'fade',.6),(19,0,-.1,'whoosh',.4),(22,0,.0,'heart',1.2),(23,0,-.2,'waves',1.1),(24,4,.1,'crash',.8),(24,4,.1,'boing',.9),(25,0,-.1,'fade',.6),(27,0,-.1,'shimmer',.6),(28,0,-.1,'pop',.8)]
 EMO={0:'low',1:'fun',2:'shout',3:'low',4:'hype',5:'low',6:'angry',7:'low',8:'sigh',9:'hype',10:'hype',11:'shout',12:'low',13:'sad',14:'plain',15:'fun',16:'low',17:'fun',18:'sad',19:'warm',20:'laugh',21:'low',22:'sad',23:'warm',24:'laugh',25:'low',26:'warm',27:'warm',28:'sigh',29:'angry'}
-DUCK=('search',(.9,-.4,0),-.4,1.1)
+DUCK=('search',(.55,-.35,0),-.4,1.)

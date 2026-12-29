@@ -10,7 +10,7 @@ def warm(p,T): p.pose((.35,.12+.03*sin(T*2)),(.35,.12),head=(0,.10*sin(T*1.6),0)
 def shk(q): lib.S.camera.location.z+=.06*q;lib.S.camera.rotation_euler.rotate_axis('X',.010*q)
 def porch(who=None,lit=True,mood='night',door_open=0.):
     """outside, in front of a house at night; the door of the house is at x=0"""
-    s=Street(mood,cars=False,park=False,bunt=False);i=3;w=4.6;dx=w/2-.85;box((0,2.2,.04),(12,7,.14),mat('pv',(.80,.77,.74),.9),None,0);put(one(lambda:front(i,lit)),-dx,2.,.1);emis(mat('shg1',(1,.76,.42)),.75);light((0,-.4,3.1),(0,.6,.6),32,.5,(1,.72,.40));box((0,1.62,2.72),(.22,.22,.26),mat('lpg1',(1,.80,.45),.4,emit=9),None,.03);box((0,1.35,.14),(1.3,.9,.08),mat('mt',(.45,.22,.12),.95),None,.02);return s
+    s=Street(mood,cars=False,park=False,bunt=False);i=3;w=4.6;dx=w/2-.85;box((0,2.2,.04),(12,7,.14),mat('pv',(.80,.77,.74),.9) if mood=='night' else mat('pvd',(.52,.50,.48),.9),None,0);put(one(lambda:front(i,lit and mood=='night')),-dx,2.,.1);emis(mat('shg1',(1,.76,.42)),.75);light((0,-.4,3.1),(0,.6,.6),32 if mood=='night' else .1,.5,(1,.72,.40));box((0,1.62,2.72),(.22,.22,.26),mat('lpg1',(1,.80,.45),.4,emit=9),None,.03);box((0,1.35,.14),(1.3,.9,.08),mat('mt',(.45,.22,.12),.95),None,.02);return s
 # ------------------------------------------------------------------ 0
 def open_():
     s=Street('night',cars=False);X=[(one_(i,(x,y,.08),0),x) for i,x,y in((0,-1.4,-9,),(3,1.3,-12),(6,.4,-6))];c=S_(((1.5,-33,14),(0,20,6)),((-.3,-19,2.4),(0,6,5.0)),24)

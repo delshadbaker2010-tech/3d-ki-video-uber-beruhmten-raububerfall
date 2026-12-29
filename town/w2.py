@@ -225,6 +225,43 @@ def car2(i,lit=False):
     [(cyl((dx*.76,dy*1.08,.34),.34,.24,bk,None,(0,pi/2,0),v=20),cyl((dx*.885,dy*1.08,.34),.18,.03,mat('rim',(.75,.77,.80),.3),None,(0,pi/2,0),v=16)) for dx in(-1,1) for dy in(-1,1)];[box((dx*.55,1.70,.60),(.32,.06,.18),mat('hd2%d'%lit,(1,.95,.72),.3,emit=5 if lit else .8),None,.03) for dx in(-1,1)];[box((dx*.58,-1.70,.60),(.28,.06,.14),mat('tl2%d'%lit,(.95,.05,.03),.4,emit=3 if lit else .5),None,.03) for dx in(-1,1)]
     if i==1: box((0,-.15,1.38),(.50,.24,.16),mat('taxi',(1,.95,.75),.5,emit=1.),None,.03)
 def roofcam(): return ((0,-20,13),(0,20,3))
+# ------------------------------------------------------------------ at home. The room stands in the street, so an open door shows the real town outside
+class Home:
+    """living room 5.2 x 5 m, open to the camera. Back wall y=2.4 with the front door (hinge .door) at x=-1.05 and a window. .lamp: warm light, .clock hands"""
+    def __init__(s,mood='night',door=True,k=1.):
+        s.st=Street(mood,cars=False,park=False,bunt=False);n=mood!='day';s.n=n;z0=.10;wl=mat('hw%d'%n,(.30,.50,.52) if n else (.98,.80,.52),.85);w2=mat('hw2%d'%n,(.90,.88,.82),.7);fl=mat('hf',(.52,.28,.13),.6);fd=mat('hfd',(.36,.18,.08),.7);y=2.4;a,b=-1.60,-.50
+        box((0,-1.2,z0-.06),(5.4,7.4,.12),fl,None,0);[box((0,-4.7+.42*i,z0+.004),(5.4,.02,.006),fd,None,0) for i in range(17)]
+        def wall(x0,x1,z1,z2): box(((x0+x1)/2,y+.10,(z1+z2)/2),(x1-x0,.20,z2-z1),wl,None,0)
+        if door: wall(-2.7,a,z0,3.0);wall(a,b,2.32,3.0);wall(b,.55,z0,3.0)
+        else: wall(-2.7,.55,z0,3.0)
+        wall(.55,2.05,z0,1.15);wall(.55,2.05,2.55,3.0);wall(2.05,2.7,z0,3.0)
+        [box((d*2.75,-1.2,1.5),(.12,7.4,3.0),wl,None,0) for d in(-1,1)];box((0,-1.2,3.06),(5.6,7.4,.12),mat('cei%d'%n,(.42,.27,.16) if n else (.96,.93,.86),.8),None,0);bm=mat('bem',(.30,.15,.07),.7);[box((0,-3.6+1.45*i,2.90),(5.4,.20,.22),bm,None,.03) for i in range(5)];cyl((.35,.95,2.72),.012,.5,mat('lp2',(.03,.05,.07),.4),None,v=8);cyl((.35,.95,2.42),.30,.20,mat('pnd',(.88,.22,.12) if n else (.10,.45,.55),.5),None,v=28,r2=.09);sph((.35,.95,2.33),.10,mat('pnb%d'%n,(1,.86,.55),.4,emit=8 if n else .6),None,seg=16);[box((q,y-.02,z0+.09),(p,.06,.18),w2,None,.01) for q,p in((1.12,3.1),(-2.17,1.08))];[box((d*2.67,-1.2,z0+.09),(.06,7.4,.18),w2,None,.01) for d in(-1,1)]
+        for q in(.55,1.30,2.05): box((q,y-.02,1.85),(.08,.12,1.46),w2,None,.01)
+        [box((1.30,y-.02,z),(1.58,.12,.08),w2,None,.01) for z in(1.12,1.85,2.58)];c=mat('cur',(.80,.16,.18) if n else (.98,.95,.88),.9);[[box((1.30+d*(.92+.09*i),y-.10-.03*(i%2),1.75),(.10,.10,2.0),c,None,.03) for i in range(4)] for d in(-1,1)];tube([(.05,y-.12,2.80),(2.55,y-.12,2.80)],.03,mat('gold2',(1,.72,.12),.25,1))
+        if door:
+            [box((q,y-.03,1.22),(.12,.14,2.3),w2,None,.01) for q in(a-.03,b+.03)];box(((a+b)/2,y-.03,2.38),(1.28,.14,.14),w2,None,.01);s.door=d=emp((a+.03,y+.04,z0));dc=mat('hdc',(.62,.14,.10),.55);W_=1.04
+            for q,z,p,h in((.52,.62,W_,1.24),(.13,1.52,.26,.62),(W_-.13,1.52,.26,.62),(.52,2.02,W_,.40)): box((q,0,z),(p,.09,h),dc,d,.0)
+            s.pane=box((.52,0,1.52),(.54,.03,.60),mat('pane',(.50,.62,.80) if n else (.8,.9,1),.3,alpha=.10),d,0);[box((.52,-.03,z),(.72,.06,.05),mat('hdd',(.42,.08,.06),.6),d,.01) for z in(1.22,1.82)];sph((W_-.12,-.10,1.02),.055,mat('gold2'),d,seg=16);[box((W_-.12,-.07,z),(.16,.06,.12),mat('gold2'),d,.02) for z in(.75,1.98,2.12)];box((.52,-.06,.42),(.7,.03,.5),mat('hdd'),d,.02)
+        box((.1,.3,z0+.012),(2.9,1.9,.024),mat('rug',(.62,.13,.14),.95),None,.01);box((.1,.3,z0+.018),(2.6,1.6,.024),mat('rug2',(.92,.76,.48),.95),None,.01);box((.1,.3,z0+.024),(2.3,1.3,.024),mat('rug'),None,.01)
+        # sideboard with lamp, pictures, clock
+        box((1.72,1.95,z0+.42),(1.3,.55,.84),mat('sbd',(.42,.21,.09),.6),None,.03);[box((1.40+.62*i,1.66,z0+.45),(.54,.03,.62),mat('sbd2',(.55,.29,.13),.6),None,.02) for i in(0,1)];s.lamp=emp((2.15,1.9,z0+.84));cyl((0,0,.16),.05,.32,mat('gold2'),s.lamp,v=14);cyl((0,0,.46),.24,.34,mat('lsh%d'%n,(1,.78,.42),.7,emit=3.2 if n else .2),s.lamp,v=24,r2=.15)
+        s.vase=lathe([(.06,0),(.13,.06),(.15,.18),(.07,.30),(.10,.38)],mat('vas',(.12,.42,.85),.25),None,24,loc=(1.28,1.88,z0+.84));[sph((1.28+.06*cos(i*2.1),1.88+.05*sin(i*2.1),z0+1.30+.03*(i%2)),.075,mat('fl2%d'%(i%3),((.95,.18,.28),(1,.80,.20),(.25,.60,.18))[i%3],.85),None,seg=12) for i in range(5)]
+        for q,z,c in((-.02,1.75,(.98,.80,.35)),(-.02,2.38,(.40,.72,.85))): box((q,y-.03,z),(.44,.05,.46),mat('sbd2'),None,.02);box((q,y-.06,z),(.34,.03,.36),mat('pp%.2f'%c[0],c,.9),None,0);sph((q-.05,y-.08,z-.02),(.07,.01,.07),mat('pf1',(.92,.62,.43),.8),None,seg=14);sph((q+.08,y-.08,z-.06),(.055,.01,.055),mat('pf1'),None,seg=14)
+        k_=s.clock=emp((-2.15,y-.03,2.25));cyl((0,0,0),.30,.07,mat('sbd'),k_,(pi/2,0,0),32);cyl((0,-.03,0),.255,.05,mat('ckf',(.98,.96,.88),.6,emit=.25),k_,(pi/2,0,0),32);[box((.21*sin(i*pi/6),-.06,.21*cos(i*pi/6)),(.014,.01,.045),mat('ktx',INK),k_,0,(0,i*pi/6,0)) for i in range(12)];s.hh=emp((0,-.07,0),k_);box((0,0,.06),(.028,.01,.14),mat('ktx'),s.hh,0);s.mm=emp((0,-.08,0),k_);box((0,0,.09),(.020,.01,.20),mat('ktx'),s.mm,0);s.sec=emp((0,-.09,0),k_);box((0,0,.09),(.010,.008,.22),mat('red',(.9,.05,.04),.5),s.sec,0)
+        s.time(11.97 if n else 8.2)
+        if n: light((2.1,1.3,1.75),(0,0,.8),70*k,.35,(1,.66,.32),'POINT');light((0,-3.8,2.7),(0,.6,1.),105*k,2.2,(1,.84,.64));light((.35,.95,2.15),(.35,.9,0),34*k,.3,(1,.76,.46),'POINT');light((-1.05,3.6,2.4),(-.8,0,.4),60*k,.9,(.45,.62,1));light((-1.05,1.75,2.25),(-1.05,3.2,1.6),16*k,.3,(1,.82,.60))
+        else: light((1.3,3.4,2.6),(0,0,.6),420*k,1.6,(1,.93,.78));light((0,-3.8,2.7),(0,.6,1.1),290*k,2.6,(1,.94,.86));light((0,-1.2,.5),(0,-1.0,3),45*k,2.5,(1,.90,.78))
+    def time(s,h): s.hh.rotation_euler[1]=h*pi/6;s.mm.rotation_euler[1]=(h%1)*2*pi;s.sec.rotation_euler[1]=0
+def thing(loc=(0,0,0),rz=0,k=1.9):
+    """the thing in the dark: far too tall, black, only eyes and a grin"""
+    i=(.012,.010,.020);p=P2(loc,rz,1.,skin=i,top=i,pants=i,shoes=i,hair=i,cut='mess');p.r.scale=(.72,.72,k);w=mat('thw',(1,.97,.88),.5,emit=6)
+    for o in p.obj['head']:
+        if o.parent in p.eye or o.parent==p.mo or o in(p.smile,p.frown,p.flat) or any(o in a for a in p.arc): o.scale=(0,0,0)
+    [sph((.13*d,-.012,.05),(.050,.02,.034),w,p.f,seg=18) for d in(-1,1)];p.grin=tube([(-.21,-.006,-.04),(-.13,-.012,-.125),(0,-.014,-.150),(.13,-.012,-.125),(.21,-.006,-.04)],.016,w,p.f);return p
+def grin(p,q):
+    """a smile that grows too wide, q 0..1"""
+    k=1+1.35*q;p.smile.scale=(k,1,1+.9*q);p.smile.location.z=.105*.9*q-.012*q
+def housefront(i=3,lit=True,y=2.,x=0): return put(one(lambda:front(i,lit)),x,y,.1)
 if __name__=='__main__':
     os.makedirs(CACHE,exist_ok=True)
     for m in sys.argv[1:]:

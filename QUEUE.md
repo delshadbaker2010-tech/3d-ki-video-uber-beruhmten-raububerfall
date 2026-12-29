@@ -78,3 +78,4 @@ Alcatraz block explained (29 Dec, 18:26): Content ID claim for the song "Inspiri
 [x] USA vs. Europe (episodes/usa_europe): submarine war game 2005 as the hook
 User, 29 Dec evening: "keep going, don't ask me, just make the videos" -> pick the next topic yourself, no go-ahead questions. Still never upload anything.
 Next: Germany vs. France, then Argentina vs. England (football only), Canada vs. Denmark whisky war, Greece vs. Turkey (food), Australia vs. New Zealand, Max Headroom.
+[rendering] Germany vs. France (episodes/ger_fra): Versailles 1871/1919 as the hook, jet break-up, friendship treaty

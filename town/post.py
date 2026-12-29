@@ -4,7 +4,7 @@ from PIL import Image,ImageDraw,ImageFont
 from multiprocessing import Pool
 D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);n=sys.argv[1];O=D+'/out/'+n+'/';J=json.load(open(O+'time.json'));N=J['frames'];W,H=1080,1920;cv2.setNumThreads(1);import render
 ST=importlib.import_module(n);F=ImageFont.truetype(D+'/fonts/Fredoka.ttf',118);F.set_variation_by_axes([700,100] if F.get_variation_axes()[0]['name'] in(b'Weight','Weight') else [100,700])
-CC=dict(dict(K=(255,255,255),G=(255,214,70),R=(190,225,255),C=(255,150,60)),**getattr(ST,'COL',{}))
+CC=dict(dict(K=(255,255,255),G=(255,214,70),R=(190,225,255),C=(255,150,60),M=(255,170,205),T=(190,255,170),H=(150,200,255),O=(255,190,120),S=(255,170,205)),**getattr(ST,'COL',{}))
 EM=getattr(ST,'EMO',{});LOUD=('angry','shout')
 def sprite(w,c):
     x0,y0,x1,y1=F.getbbox(w,stroke_width=13);p=30;im=Image.new('L',(x1-x0+2*p,190+2*p),0);d=ImageDraw.Draw(im);d.text((p-x0,p+8),w,font=F,fill=255,stroke_width=13);o=np.asarray(im,np.float32)/255;im=Image.new('L',im.size,0);ImageDraw.Draw(im).text((p-x0,p+8),w,font=F,fill=255);f=np.asarray(im,np.float32)[...,None]/255

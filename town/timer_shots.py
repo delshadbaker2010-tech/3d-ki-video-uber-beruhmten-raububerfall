@@ -2,19 +2,24 @@
 from door_shots import *
 KEEP=STILL=()
 SH=[(0,0,'open_'),(0,3,'heads'),(1,0,'nobody'),(1,6,'zero0'),(2,0,'gp90'),(2,6,'mom60'),(2,9,'greg200'),(3,0,'broccoli'),(4,0,'wake'),(4,6,'onehour'),(5,0,'scream'),(6,0,'doctor'),(6,5,'friends'),(6,9,'dogleft'),(7,0,'stop1'),(7,5,'stop2'),(8,0,'under'),(8,6,'under2'),(9,0,'rocket'),(9,3,'moon'),(10,0,'tenmin'),(10,3,'afraid'),(11,0,'alone'),(11,1,'except_'),(12,0,'moveover'),(12,3,'icecream'),(13,0,'tookhand'),(13,4,'three_'),(14,0,'zero'),(15,0,'nothing'),(16,0,'noanswer'),(16,4,'birds'),(16,10,'frozen'),(17,0,'lookup'),(17,5,'words_'),(18,0,'gameover'),(18,2,'continue_'),(19,0,'never'),(20,0,'howlong'),(20,5,'watching'),(21,0,'yours'),(22,0,'please')]
-G_=(.10,1.,.30);R_=(1.,.10,.06);Y_=(1.,.72,.08)
+G_=(.02,.95,.22);R_=(1.,.035,.03);Y_=(1.,.66,.02)
+def outline(txt,q,m,e,k=.062):
+    """thick dark edge: eight shifted copies that share one text"""
+    a=word(txt,(0,.03,0),q,m,e,ext=.02);a.data.offset=.030*q
+    for i in range(8): o=a if i==0 else bpy.data.objects.new('ol',a.data);(i and lib.S.collection.objects.link(o));o.parent=e;o.rotation_euler=(pi/2,0,0);o.location=(k*q*cos(i*pi/4),.03,k*q*sin(i*pi/4))
+    return a
 class Timer:
     """glowing digits over a head; t.set('00:59')"""
     n=0
     def __init__(s,p,txt,col=G_,z=2.42,size=.30):
-        Timer.n+=1;s.e=emp((0,0,z),p.r if hasattr(p,'r') else p);s.m=mat('tmr%.2f%.2f'%col[:2],col,.4,emit=1.25);s.o=word(txt,(0,0,0),size,s.m,s.e,ext=.018);s.b=box((0,.045,0),(max(.62,.62*size*len(txt)+.16),.05,size*1.35),mat('tmb',(.025,.03,.045),.5),s.e,.05);s.size=size
+        Timer.n+=1;s.e=emp((0,0,z),p.r if hasattr(p,'r') else p);s.m=mat('tmr%.2f%.2f'%col[:2],col,.4,emit=.95);q=size*1.38;s.o=word(txt,(0,0,0),q,s.m,s.e,ext=.02);s.o.data.offset=.030*q;s.k=outline(txt,q,mat('tmk%.2f'%col[0],tuple(.07*c for c in col),.8),s.e);s.size=size
     def set(s,x):
-        if s.o.data.body!=x: s.o.data.body=x
+        if s.o.data.body!=x: s.o.data.body=s.k.data.body=x
     def face(s,T,k=1): s.e.location.z=s.e.location.z
 def fmt(x): x=max(0,int(x));return '%02d:%02d'%(x//60,x%60)
 def folkt(L,s0=0):
     X=[]
-    for j,(i,x,y,r) in enumerate(L): p=one_(i,(x,y,.08 if abs(x)>3.05 else 0),r);X.append(p);p.tm=Timer(p,('41 Y','73 Y','12 Y','88 Y','55 Y','30 Y','66 Y')[(j+s0)%7],(G_,G_,Y_,G_,G_,Y_,G_)[(j+s0)%7],size=.26)
+    for j,(i,x,y,r) in enumerate(L): p=one_(i,(x,y,.08 if abs(x)>3.05 else 0),r);X.append(p);p.tm=Timer(p,('41 Y','73 Y','12 Y','88 Y','55 Y','30 Y','66 Y')[(j+s0)%7],(G_,G_,Y_,G_,G_,Y_,G_)[(j+s0)%7],size=.32)
     return X
 def cap(h,txt='60:00',c=R_): return Timer(h,txt,c,2.45,.40)
 def turnt(X):

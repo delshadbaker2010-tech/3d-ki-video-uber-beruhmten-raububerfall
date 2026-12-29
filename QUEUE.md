@@ -79,3 +79,4 @@ Alcatraz block explained (29 Dec, 18:26): Content ID claim for the song "Inspiri
 User, 29 Dec evening: "keep going, don't ask me, just make the videos" -> pick the next topic yourself, no go-ahead questions. Still never upload anything.
 Next: Germany vs. France, then Argentina vs. England (football only), Canada vs. Denmark whisky war, Greece vs. Turkey (food), Australia vs. New Zealand, Max Headroom.
 [x] Germany vs. France (episodes/ger_fra): Versailles 1871/1919 as the hook, jet break-up, friendship treaty
+[rendering] Argentina vs. England, football only (episodes/arg_eng): Hand of God as the hook, 1966 carpet, 2026 semi-final 2:1

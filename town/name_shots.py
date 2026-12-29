@@ -4,7 +4,7 @@ import math
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from truth_shots import board
 from window_shots import mkhat
-SH=[(0,0,'open_'),(1,0,'rule'),(2,0,'ducks'),(3,0,'greg1'),(4,0,'hi'),(5,0,'ohno'),(6,0,'oneway'),(7,0,'must'),(8,0,'back_g'),(9,0,'captain_'),(9,5,'notreal'),(10,0,'newgirl'),(11,0,'noname'),(12,0,'alone'),(13,0,'wanted'),(14,0,'gmoon'),(14,3,'gpizza'),(14,6,'gpotato'),(15,0,'points'),(16,0,'star1'),(17,0,'yes_'),(18,0,'lake'),(19,0,'lakeducks'),(20,0,'peter'),(21,0,'anna'),(22,0,'miller'),(23,0,'weeks'),(23,5,'allback'),(24,0,'asks'),(25,0,'around'),(25,3,'tells'),(26,0,'quack')]
+SH=[(0,0,'open_'),(1,0,'rule'),(2,0,'ducks'),(3,0,'greg1'),(4,0,'hi'),(5,0,'ohno'),(6,0,'oneway'),(7,0,'must'),(8,0,'back_g'),(9,0,'captain_'),(9,5,'notreal'),(10,0,'newgirl'),(11,0,'noname'),(12,0,'alone'),(13,0,'wanted'),(14,0,'gmoon'),(14,3,'gpizza'),(14,6,'m_gpork'),(15,0,'points'),(16,0,'star1'),(17,0,'yes_'),(18,0,'lake'),(19,0,'lakeducks'),(20,0,'peter'),(21,0,'anna'),(22,0,'miller'),(23,0,'weeks'),(23,5,'allback'),(24,0,'asks'),(25,0,'around'),(25,3,'tells'),(26,0,'quack')]
 def duck(loc=(0,0,0),rz=0,k=1.,c=(1,.76,.10),hair=None):
     """toy duck; returns root, head, beak"""
     e=emp(loc,None,(0,0,rz));e.scale=(k,)*3;m=mat('dk%.2f'%c[2],c,.6);o=mat('beak',(1,.35,.05),.5);b=emp((0,0,0),e);box((0,.10,.34),(.46,.66,.36),m,b,.12);box((0,.46,.46),(.26,.20,.22),m,b,.07,(.6,0,0));[box((.25*d,.12,.36),(.09,.42,.24),mat('dkw%.2f'%c[2],tuple(q*.86 for q in c),.6),b,.04) for d in(-1,1)];h=emp((0,-.14,.56),b);box((0,0,.16),(.42,.40,.38),m,h,.10);bk=emp((0,-.20,.12),h);up=box((0,-.09,.02),(.26,.20,.06),o,bk,.025);lo=box((0,-.08,-.03),(.22,.17,.05),o,bk,.02)
@@ -150,3 +150,8 @@ def quack():
     pier('dusk');bench();s=star((.40,.26,.28),-.40);d=duck((-.36,.20,.40),.15,1.0);hh=mkhat(1.);hh.parent=d[1];hh.location=(0,.02,.30);hh.scale=(.75,)*3;c=S_(((.05,-3.0,1.35),(0,0,1.12)),((-.1,-2.6,1.3),(-.08,0,1.10)),39)
     def u(k,t,T): qk(d,T,float(k>.72));k<.72 and setattr(d[1],'rotation_euler',(0,0,.5*ease(k*3-1)*(k<.6)));s.sit((1.4,-.1),(1.4,-.1),head=(0,.05*sin(T*10),0));say(s,'O',T,'shock');s.look(-.8,-.6);c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+def m_gpork():
+    def b(e): p=MM.pork();p.fade(0,'torso','arms','legs');p.r.parent=e;p.r.location=(0,0,-1.05);p.face('joy',0)
+    return guess(b,'joy')

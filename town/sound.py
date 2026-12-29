@@ -36,8 +36,34 @@ FXS=dict(
  rain=lambda:fl(nz(1.),5000)*np.minimum(1,q(1.)*8)*np.minimum(1,(1-q(1.))*8)*.35,
  waves=lambda:(lambda k:fl(nz(7.),700)*(.4+.6*np.sin(np.pi*k/3.5)**2)*np.minimum(1,k)*np.minimum(1,(7-k))*.9)(q(7.)),
  sting=lambda:sum(piano(m,3.) for m in(33,45,48,51))*.5,
+ tung=lambda:(lambda k:np.tanh(2.2*(np.sin(tau*(118*k+2.2*(1-np.exp(-k*55))))*np.exp(-k*13)+.55*np.sin(tau*405*k)*np.exp(-k*34)+.25*fl(nz(.42),2500)*np.exp(-k*120))))(q(.42))*1.3,
+ ring=lambda:np.concatenate([(lambda k:(np.sin(tau*hz(m)*k)+.4*np.sin(tau*2*hz(m)*k))*np.exp(-k*9)*np.minimum(1,k*300))(q(.13)) for m in(76,80,83,88,83,80,76,80,83,88)])*.6,
+ flush=lambda:(lambda k:fl(fl(nz(1.6),1500+0),180,'high')*np.minimum(1,k*9)*np.exp(-np.maximum(0,k-.6)*3.2)*(1+.35*np.sin(tau*(5+7*k)*k))*1.5+.25*np.sin(tau*(160-60*k)*k+3*np.sin(tau*9*k))*np.maximum(0,k-.7)*np.exp(-np.maximum(0,k-1)*6))(q(1.6)),
+ hit=lambda:(lambda k:np.tanh(3*np.sin(tau*(46*k+5*(1-np.exp(-k*26))))*np.exp(-k*6))+.35*fl(nz(.9),900)*np.exp(-k*14))(q(.9))*1.2,
+ swish=lambda:(lambda k:fl(fl(nz(.24),7000),900,'high')*np.sin(np.pi*k/.24)**3*1.0)(q(.24)),
+ scratch=lambda:(lambda k:fl(fl(nz(.34)*(1+np.sin(tau*(38+90*np.sin(tau*3.2*k))*k)),5200),700,'high')*np.minimum(1,k*50)*np.minimum(1,(.34-k)*30)*.8)(q(.34)),
+ stepf=lambda:(lambda k:fl(nz(.09),700)*np.exp(-k*60)*2.4)(q(.09)),
+ sigh_=lambda:(lambda k:fl(fl(nz(.7),1700),350,'high')*np.sin(np.pi*k/.7)**2*.5)(q(.7)),
+ womp=lambda:np.concatenate([(lambda k:fl(2*((hz(m)*k*(1-.02*k/d))%1)-1,900)*np.minimum(1,k*40)*np.minimum(1,(d-k)*14)*(1+.3*np.sin(tau*6*k)))(q(d)) for m,d in((58,.26),(57,.26),(56,.26),(55,.62))])*.55,
  riser=lambda:(lambda k:fl(nz(1.4),4000)*k**2.5*.5+sum(np.sin(tau*hz(m)*q(1.4)) for m in(72,79,84))*k**2*.12)(q(1.4)/1.4))
 for l,w,o,nm,g in ST.FX: add(F,FXS[nm](),L[l]['w'][min(w,len(L[l]['w'])-1)][1]+o,.22*g,R.uniform(-.25,.25))
+# automatic layer from the director's cut list: swishes on cuts, booms on loud close-ups, steps, rising tension
+import glob,re
+EM=getattr(ST,'EMO',{});near=[L[l]['w'][min(w,len(L[l]['w'])-1)][1]+o for l,w,o,_,_ in ST.FX];P_=lambda t,nm,g,r=.22:None if any(abs(t-x)<r for x in near) else add(F,FXS[nm](),t,.22*g,R.uniform(-.4,.4))
+CU=sorted((json.load(open(f)) for f in glob.glob(O+'cut_*.json')),key=lambda c:c['a']);soft=('sad','cry','warm','low','sigh')
+for c in CU:
+    e=EM.get(c['line'],'plain')
+    if c['a']>0 and e not in soft: P_(c['a']/24-.12,'swish',.75)
+    if c['cut']:
+        e=c['emo']
+        if e in('angry','shout','scared','hype'): P_(c['cut']/24-.03,'hit',.85 if e in('angry','shout') else .5,.12);P_(c['cut']/24-.14,'swish',.8,.05)
+        elif e not in soft: P_(c['cut']/24-.10,'swish',.5)
+add(F,FXS['hit'](),L[0]['w'][min(2,len(L[0]['w'])-1)][1]-.02,.22*1.1)                                   # IN THIS *TOWN*
+for i,l in enumerate(L):
+    e=EM.get(i,'plain');p=EM.get(i-1,'plain') if i else ''
+    if e=='scared' and p!='scared' and i>1: P_(l['t0']-1.35,'riser',.42,.05)
+    if e=='sigh': P_(l['t0']-.25,'sigh_',.6)
+    if re.search(r'\b(ran|run|runs|walked|walk|followed)\b',l['text'].lower()): [add(F,FXS['stepf'](),l['t0']+j*(.17 if 'ran' in l['text'] else .30),.20) for j in range(int((l['t1']-l['t0'])/(.17 if 'ran' in l['text'] else .30)))]
 seg=[(0 if i==0 else L[l]['t0']-.12,s) for i,(l,s) in enumerate(ST.MUSIC)]+[(N/sr,'')]
 FUN=[(48,(60,64,67)),(45,(60,64,69)),(41,(60,65,69)),(43,(59,65,67))];SAD=[(45,(57,60,64)),(41,(57,60,65)),(48,(55,60,64)),(43,(55,59,62))];WARM=[(48,(60,64,67,74)),(43,(59,62,67,74)),(45,(60,64,69,72)),(41,(60,65,69,72))]
 for (a,s),(b,_) in zip(seg,seg[1:]):

@@ -4,7 +4,7 @@ from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from future_shots import env,paper,Run,runner,kitchen
 from house_shots import nite,ground,H,CO,RO
 from name_shots import lakeset
-SH=[(0,0,'open_'),(0,8,'letters'),(1,0,'secret_'),(2,0,'chicken'),(3,0,'tree_'),(4,0,'same'),(5,0,'redb'),(5,5,'clock4'),(6,0,'every'),(6,6,'nothing'),(7,0,'oldman'),(8,0,'sandw'),(9,0,'thesea'),(10,0,'stupid'),(11,0,'empty'),(12,0,'letter'),(13,0,'alone'),(14,0,'sameday'),(15,0,'irun'),(15,5,'hussr'),(16,0,'cold'),(17,0,'kitch'),(18,0,'who'),(19,0,'hid'),(20,0,'came'),(20,4,'itsgreg'),(21,0,'shh'),(22,0,'youknew'),(23,0,'friend'),(24,0,'whychick'),(25,0,'funny')]
+SH=[(0,0,'open_'),(0,8,'letters'),(1,0,'secret_'),(2,0,'chicken'),(3,0,'m_tungwed'),(4,0,'same'),(5,0,'redb'),(5,5,'clock4'),(6,0,'every'),(6,6,'nothing'),(7,0,'oldman'),(8,0,'sandw'),(9,0,'thesea'),(10,0,'stupid'),(11,0,'empty'),(12,0,'letter'),(13,0,'alone'),(14,0,'sameday'),(15,0,'irun'),(15,5,'hussr'),(16,0,'cold'),(17,0,'kitch'),(18,0,'who'),(19,0,'hid'),(20,0,'came'),(20,4,'itsgreg'),(21,0,'shh'),(22,0,'youknew'),(23,0,'friend'),(24,0,'whychick'),(25,0,'funny')]
 def ob(loc=(0,0,0),rz=0): return P(loc,rz,1.08,skin=(.55,.34,.22),top=(.42,.26,.52),pants=(.20,.20,.26),shoes=(.10,.08,.08),hair=(.78,.78,.80),cut='side',beard=(.84,.84,.86),hat='cap')
 def hen(p=None,loc=(0,0,0),k=1.):
     e=emp(loc,p);e.scale=(k,)*3;w=mat('henw',(.94,.92,.88),.8);r_=mat('henr',(.90,.10,.08),.6);box((0,.05,.20),(.40,.52,.34),w,e,.12);box((0,.32,.34),(.20,.14,.26),w,e,.05,(-.5,0,0));[box((.21*d,.08,.22),(.06,.32,.20),mat('henw2',(.82,.79,.74),.8),e,.03) for d in(-1,1)];h=emp((0,-.18,.40),e);box((0,0,.08),(.24,.24,.32),w,h,.07);[box((0,-.06+.07*i,.27),(.05,.07,.10-.01*i),r_,h,.02) for i in range(3)];cyl((0,-.16,.08),.05,.11,mat('beak',(1,.55,.05),.5),h,(pi/2,0,0),v=4,r2=.008);sph((0,-.12,-.04),(.04,.03,.06),r_,h,seg=12);[sph((.085*d,-.115,.14),(.022,.012,.028),mat('ktx',INK),h,seg=12) for d in(-1,1)];return e,h
@@ -143,3 +143,6 @@ def funny():
     lb=nsq((1.0,.9,0));g=greg((-.40,-.2,0),.2,top=(.12,.13,.20),pants=(.10,.11,.16));box((0,.30,.0),(.70,.22,.24),mat('hdy',(.12,.13,.20),.9),g.h,.08);b=folk(0,(.62,.35,0),-.1);e,hh=hen(b.h,(0,.02,.60),1.15);c=S_(((0,-4.0,1.4),(.05,0,1.35)),((.05,-3.6,1.4),(.08,0,1.38)),38)
     def u(k,t,T): g.pose((.5,.9),(1.4,.4),head=(0,.08,0),z=.04*bounce(T,4)*(k>.6));say(g,'R',T,'joy',eyes='open' if k<.6 else 'happy');b.walk(T,1.2,.25);b.r.location.x=.9-.35*k;b.face('neutral',0,b.idle(T));hh.rotation_euler=(.4*max(0,sin(T*7)),0,.6*(sin(T*3)>0)-.3);c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+m_tungwed=MM.tungwed

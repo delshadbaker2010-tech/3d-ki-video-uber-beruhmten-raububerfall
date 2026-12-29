@@ -30,3 +30,4 @@ LINES=[('K',"In this town, everybody turns invisible when they turn eighteen.",.
 SAY={'Huss! Huss! Huss!':'Huss, huss, huss!'}
 MUSIC=[(0,'fun'),(7,'soft'),(11,'fun'),(15,'sad'),(16,'warm'),(19,'soft'),(21,'warm'),(23,'fun')]
 FX=[(0,5,.0,'poof',.9),(0,9,.35,'pop',.7),(2,0,-.1,'boing',.6),(3,5,.0,'pop',.7),(4,0,-.1,'whoosh',.6),(5,0,-.1,'shimmer',.5),(6,0,.0,'boing',.8),(8,0,-.1,'fade',.6),(11,5,-.1,'whoosh',.6),(11,7,.05,'poof',1.1),(13,3,.1,'crash',.8),(15,8,.0,'heart',1.2),(16,0,-.1,'shimmer',1.1),(18,0,-.1,'heart',1.2),(20,0,-.1,'fade',.7),(21,6,-.1,'shimmer',1.),(22,0,-.1,'shimmer',.7),(22,8,.0,'boing',.7),(23,5,.1,'poof',1.1),(25,0,-.15,'whoosh',.8)]
+EMO={0:'scared',1:'laugh',2:'fun',3:'laugh',4:'sigh',5:'hype',6:'angry',7:'warm',8:'sad',9:'warm',10:'sigh',11:'hype',12:'laugh',13:'fun',14:'low',15:'sad',16:'low',17:'scared',18:'cry',19:'warm',20:'sad',21:'hype',22:'laugh',23:'fun',24:'sad',25:'shout'}

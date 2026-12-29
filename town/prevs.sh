@@ -1,0 +1,3 @@
+# prevs.sh <story>: three small pictures per shot, 3 processes -> out/<story>/prev, sheets out/<story>.s0.jpg ...
+cd "$(dirname "$0")"; n=$1; rm -rf out/$n/prev; for k in 1 2 3; do python3 render.py $n prev </dev/null > out/$n/p$k.log 2>&1 & done; wait
+c=$(python3 -c "import re;print(len(eval(re.search(r'^SH=(\[.*?\])\$',open('${n}_shots.py').read(),re.M|re.S).group(1))))"); for a in 0 21 42; do [ $a -lt $c ] && python3 sheet.py $n out/$n.s$((a/21)).jpg $a $((a+21)); done; grep -l Traceback out/$n/p*.log

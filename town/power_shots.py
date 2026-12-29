@@ -1,7 +1,8 @@
 """shots of "power" (Captain in cape)"""
 from town import *
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living,half
-SH=[(0,0,'open_'),(0,7,'notme'),(1,0,'bobfly'),(1,3,'bus'),(2,0,'momear'),(2,8,'cookie'),(3,0,'greginv'),(5,0,'birthday'),(6,0,'cape'),(7,0,'waiting'),(8,0,'doc1'),(9,0,'nice'),(9,6,'worst'),(10,0,'slow1'),(10,10,'climb'),(10,12,'fell'),(11,0,'huss_'),(12,0,'storm'),(12,8,'eaten'),(13,0,'bobfall'),(14,0,'pencil'),(15,0,'gboat'),(16,0,'panic'),(17,0,'normal1'),(18,0,'normal2'),(19,0,'show1'),(20,0,'rope1'),(20,7,'getup'),(21,0,'alonepull'),(22,0,'townpull'),(23,0,'back2'),(24,0,'doc2'),(26,0,'gpproud'),(27,0,'offday'),(28,0,'favorite'),(29,0,'gregend')]
+KEEP=('offday',)
+SH=[(0,0,'open_'),(0,7,'notme'),(1,0,'bobfly'),(1,3,'bus'),(2,0,'momear'),(2,8,'cookie'),(3,0,'greginv'),(5,0,'m_skib'),(6,0,'birthday'),(7,0,'cape'),(8,0,'waiting'),(9,0,'doc1'),(10,0,'nice'),(10,6,'worst'),(11,0,'slow1'),(11,10,'climb'),(11,12,'fell'),(12,0,'huss_'),(13,0,'storm'),(13,8,'eaten'),(14,0,'bobfall'),(15,0,'pencil'),(16,0,'gboat'),(17,0,'panic'),(18,0,'normal1'),(19,0,'normal2'),(20,0,'show1'),(21,0,'rope1'),(21,7,'getup'),(22,0,'alonepull'),(23,0,'townpull'),(24,0,'back2'),(25,0,'doc2'),(27,0,'gpproud'),(28,0,'offday'),(29,0,'favorite'),(30,0,'gregend')]
 def capecloth(p,c=(.88,.10,.06)):
     e=emp((0,.18,p.lh*0+.50),p.t);m=mat('cape%.2f'%c[0],c,.7);A=[]
     par=e
@@ -212,3 +213,6 @@ def gregend():
     square(ox=.8);h=captain((-.42,0,0),.1);cu=capecloth(h);g=greg((.45,.05,0),-.1);g.fade(.13);D=Dust((.45,0,0),24,(.35,.25,1.4));w=word('GREG ?',(.30,-.05,1.95),.22,mat('mmt2',WHITE,.5,emit=.4));c=S_(((.1,-3.4,1.25),(0,0,1.18)),((0,-2.9,1.25),(0,0,1.18)),38)
     def u(k,t,T): cu(T,.2);D(T,.5);g.pose((.4,1.6+.4*sin(T*11)),(.4,1.6-.4*sin(T*11)),head=(0,.1*sin(T*6),.3*sin(T*4)));say(g,'R',T,'shock');h.pose((.1,.15),(.1,.15),head=(0,0,.55 if k<.62 else 0));h.face('neutral' if k<.62 else 'happy',0,h.idle(T));h.look(.7*(k<.62)+.0);w.rotation_euler=(pi/2,.12*sin(T*5),0);c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+m_skib=lambda:MM.bowlshot('day')

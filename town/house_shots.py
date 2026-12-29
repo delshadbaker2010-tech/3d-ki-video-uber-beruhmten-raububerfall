@@ -2,7 +2,7 @@
 from town import *
 import town
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,living
-SH=[(0,0,'open_'),(1,0,'bakery'),(1,3,'school'),(1,6,'nocry'),(2,0,'greghouse'),(3,0,'shower'),(4,0,'camera'),(4,7,'station'),(5,0,'awake'),(5,5,'cocoa'),(6,0,'window'),(7,0,'standup'),(7,6,'legs'),(8,0,'walkaway'),(8,4,'tiptoe'),(9,0,'hill'),(9,6,'forest'),(9,9,'beach'),(10,0,'allofthem'),(11,0,'circle'),(12,0,'dark'),(13,0,'crying'),(14,0,'understood'),(15,0,'notalone'),(16,0,'knock'),(16,6,'knock2'),(17,0,'sweep'),(17,4,'roof'),(17,8,'lighton'),(18,0,'smile_'),(19,0,'allback'),(20,0,'plusone'),(21,0,'gphouse'),(22,0,'hiccup'),(24,0,'schoolback'),(25,0,'comeon')]
+SH=[(0,0,'open_'),(1,0,'bakery'),(1,3,'school'),(1,6,'nocry'),(2,0,'greghouse'),(3,0,'shower'),(4,0,'camera'),(4,7,'station'),(5,0,'awake'),(5,5,'cocoa'),(6,0,'window'),(7,0,'m_tung'),(8,0,'m_worse'),(9,0,'standup'),(9,6,'legs'),(10,0,'walkaway'),(10,4,'tiptoe'),(11,0,'hill'),(11,6,'forest'),(11,9,'beach'),(12,0,'allofthem'),(13,0,'circle'),(14,0,'dark'),(15,0,'crying'),(16,0,'understood'),(17,0,'notalone'),(18,0,'knock'),(18,6,'knock2'),(19,0,'sweep'),(19,4,'roof'),(19,8,'lighton'),(20,0,'smile_'),(21,0,'allback'),(22,0,'plusone'),(23,0,'gphouse'),(24,0,'hiccup'),(26,0,'schoolback'),(27,0,'comeon')]
 CO=[(.95,.55,.42),(.98,.80,.45),(.45,.75,.68),(.92,.62,.70),(.55,.70,.92),(.96,.88,.70)]
 RO=[(.62,.16,.08),(.14,.28,.42),(.50,.22,.10)]
 class H:
@@ -194,3 +194,7 @@ def comeon():
     square(ox=1.);p=H((0,1.6,0),0,CO[0],RO[1],1.1,'SCHOOL');h=captain((0,-.5,0));c=S_(((0,-3.6,1.25),(0,0,1.3)),((0,-2.7,1.2),(0,0,1.25)),38)
     def u(k,t,T): p.face('happy',0,1,z=-.5);h.pose((.6,1.5+.4*sin(T*16)),(.6,1.5-.4*sin(T*16)),head=(-.12,.06*sin(T*14),0));say(h,'K',T,'angry');c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+m_tung=lambda:MM.tungnight(1.35)
+m_worse=lambda:MM.worse()

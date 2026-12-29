@@ -3,15 +3,16 @@ from town import *
 import lib,forget_shots as _F
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 SH=[(0,0,'open_'),(0,7,'notme'),(1,0,'teach'),(2,0,'police'),(3,0,'gramps'),(3,5,'redlight'),(4,0,'momno'),(6,0,'alone'),(6,7,'soap'),(7,0,'message'),(8,0,'rival1'),(9,0,'laugh'),(10,0,'gregking'),(11,0,'nopads'),(12,0,'realcars'),(13,0,'bobkart'),(14,0,'backwards'),(15,0,'loading'),(17,0,'looks'),(18,0,'drive1'),(18,4,'drive2'),(18,6,'drive3'),(19,0,'rainy'),(20,0,'passing'),(21,0,'finish'),(22,0,'wheel'),(22,7,'water'),(23,0,'choice'),(24,0,'stopped'),(25,0,'rival2'),(26,0,'respawn'),(27,0,'night'),(28,0,'cameback'),(29,0,'allout'),(30,0,'oneday'),(31,0,'update'),(32,0,'nevermind')]
+KEEP=('police','wheel','nopads','gregking')
 SHOE=(.88,.14,.06)
 def pad(p,c=(.10,.55,.95)):
     """hand-held console with a glowing screen, held in front of the chest"""
     e=emp((0,-.43,.22),p.t,(.45,0,0));box((0,0,0),(.40,.06,.20),mat('pad%.2f'%c[0],c,.4),e,.035);box((0,.034,0),(.22,.01,.14),mat('padscr',(.5,.9,1),.4,emit=2.),e,0);box((0,-.034,0),(.12,.01,.05),mat('padlogo',WHITE,.5),e,.01);return e
 def play(p,T,s=0): p.pose((1.05+.05*sin(T*15+s),-.30),(1.05+.05*sin(T*17+s+1),-.30),head=(.24,.03*sin(T*3+s),0));p.look(.6*sin(T*5+s),-1.3)
 def rival(loc=(0,0,0),rz=0,**k):
-    p=P(loc,rz,1.02,**dict(dict(skin=(.70,.40,.24),top=(.04,.045,.05),coat=(.35,.75,.08),pants=(.05,.05,.07),shoes=(.35,.75,.08),hair=(.92,.90,.86),cut='spike',brow=(.05,.04,.03)),**k));return p
+    import memes;return memes.pork(loc,rz,**k)
 def goggles(p): m=mat('gog',(.05,.05,.06),.35);g=mat('gogl',(.35,.95,.25),.15,emit=.25);box((0,.02,.41),(.65,.58,.055),m,p.h,.02);[box((.14*d,-.29,.41),(.21,.05,.13),m,p.h,.03) or box((.14*d,-.318,.41),(.16,.015,.085),g,p.h,.02) for d in(-1,1)]
-def goggled(*a,**k): p=rival(*a,**k);goggles(p);return p
+def goggled(*a,**k): return rival(*a,**k)
 class Kart:
     def __init__(s,loc=(0,0,0),rz=0,c=(.60,.30,.10),driver=None,num=None,wood=False,k=1.):
         e=s.e=emp(loc,None,(0,0,rz));e.scale=(k,)*3;b=s.b=emp((0,0,0),e);m=mat('kt%.2f%.2f%.2f'%c,c,.45);d=mat('ktd',(.05,.05,.06),.7);w=mat('ktw',WHITE,.6)
@@ -102,11 +103,13 @@ def soap():
     def u(k,t,T): s(T*3.2);K.drive(T,.5,.5*sin(T*2.2));say(h,'K',T,'happy');c(k,T)
     return u
 def message():
+    import memes;return memes.porkcall()
+def message_old():
     square();e=bigscreen();w=mat('bnt',WHITE,.7);r=word('INCOMING',(0,-.06,.45),.42,w,e);q=word('MESSAGE!',(0,-.06,-.05),.42,w,e);X=[folk(0,(-.95,.0,0),pi+.15),folk(1,(.95,.1,0),pi-.15)];h=captain((0,-.35,0),.0);c=S_(((.3,-4.6,1.2),(0,0,1.65)),((-.2,-5.2,1.4),(0,0,1.85)),37)
     def u(k,t,T): z=1+.08*sin(T*12);r.scale=q.scale=(z,)*3;cheer(X,T,'shock',.2);x=ease(k*2.5-.6);h.pose((.2,.3),(.2,.3),head=(-.2*x,0,1.2*x));say(h,'K',T,'neutral');c(k,T)
     return u
 def rival1():
-    square();e=bigscreen(1.0,1.75,3.6,4.2);bs(mat('bss',(.10,.30,.08),.6,emit=.6))['Base Color'].default_value=(.06,.22,.05,1);p=goggled((0,.25,.02));p.r.scale=(1.55,)*3;light((0,-2.6,1.9),(0,.4,1.5),60,1.2,(.8,1,.75));w=word('YOUR TOWN  vs  US',(0,.90,3.42),.27,mat('bnt',WHITE,.7));c=S_(((.2,-4.9,1.7),(0,0,1.85)),((-.05,-3.9,1.7),(0,0,1.80)),36)
+    square();e=bigscreen(1.0,1.75,3.6,4.2);bs(mat('bss',(.10,.30,.08),.6,emit=.6))['Base Color'].default_value=(.06,.22,.05,1);p=goggled((0,.25,.02));p.r.scale=(1.55,)*3;light((0,-2.6,1.9),(0,.4,1.5),60,1.2,(.8,1,.75));w=word('JOHN PORK  vs  YOU',(0,.90,3.42),.27,mat('bnt',WHITE,.7));c=S_(((.2,-4.9,1.7),(0,0,1.85)),((-.05,-3.9,1.7),(0,0,1.80)),36)
     def u(k,t,T): q=.12*sin(T*9);on=k>.80;p.pose((.3,.25) if not on else (1.0,1.7),(1.65+q,-.25) if not on else (1.0,1.7),head=(.05,.08*sin(T*4),.1*sin(T*3)),lean=(.05,0,0),z=.03*bounce(T,2));say(p,'S',T,'angry' if on else 'happy');c(k,T,)
     return u
 def laugh():

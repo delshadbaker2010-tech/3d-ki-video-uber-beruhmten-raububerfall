@@ -1,11 +1,10 @@
-"""patchline.py <story> <kokoro> <asr> <line>: speaks one line again inside its old time slot (all other timings stay)"""
+"""patchline.py <story> <supertonic> <asr> <line>: speaks one line again inside its old time slot (all other timings stay)"""
 import sys,json;import numpy as np,soundfile as sf
 import voice as v
 i=int(sys.argv[4]);J=json.load(open(v.O+'time.json'));l=J['lines'][i];X,sr=sf.read(v.O+'voice.wav');k,txt,ps,sp=v.ST.LINES[i]
 end=J['lines'][i+1]['t0'] if i+1<len(J['lines']) else J['frames']/24;tx=txt
-for a,b in v.SAY.items(): tx=tx.replace(a,b)
 while 1:
-    x=v.say(*v.V[k],tx,sp)
+    v.ST.LINES[i]=(k,txt,ps,sp);x=v.speak(i)
     if len(x)/v.SR<=end-l['t0']-.04: break
     sp+=.02
 w,d,h,rec=v.words(x,txt);a=int(l['t0']*v.SR);b=int(end*v.SR);X[a:b]=0;X[a:a+len(x)]+=x;sf.write(v.O+'voice.wav',X,sr)

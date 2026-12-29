@@ -1,7 +1,7 @@
 """shots of "future" """
 from town import *
 from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
-SH=[(0,0,'open_'),(1,0,'post'),(2,0,'bobget'),(2,4,'socks'),(3,0,'teachget'),(4,0,'fishate'),(5,0,'gregget'),(6,0,'oops'),(7,0,'myturn'),(8,0,'space'),(8,5,'rich'),(8,9,'dog'),(9,0,'four'),(10,0,'words1'),(10,2,'words2'),(11,0,'puzzled'),(11,6,'soup'),(12,0,'run1'),(13,0,'run2'),(14,0,'rainrun'),(14,3,'schoolrun'),(14,6,'hillrun'),(15,0,'hug1'),(16,0,'askwrong'),(17,0,'missed'),(18,0,'stories'),(19,0,'nothing'),(20,0,'broken'),(21,0,'old1'),(22,0,'letter'),(22,6,'rule'),(23,0,'lotto'),(23,5,'warngreg'),(24,0,'chair_'),(25,0,'onething'),(25,6,'evening'),(26,0,'write'),(27,0,'ifyou'),(28,0,'rightnow')]
+SH=[(0,0,'open_'),(1,0,'post'),(2,0,'bobget'),(2,4,'socks'),(3,0,'teachget'),(4,0,'fishate'),(5,0,'m_pol67'),(6,0,'gregget'),(7,0,'oops'),(8,0,'myturn'),(9,0,'space'),(9,5,'rich'),(9,9,'dog'),(10,0,'four'),(11,0,'words1'),(11,2,'words2'),(12,0,'puzzled'),(12,6,'soup'),(13,0,'run1'),(14,0,'run2'),(15,0,'rainrun'),(15,3,'schoolrun'),(15,6,'hillrun'),(16,0,'hug1'),(17,0,'askwrong'),(18,0,'missed'),(19,0,'stories'),(20,0,'nothing'),(21,0,'broken'),(22,0,'old1'),(23,0,'letter'),(23,6,'rule'),(24,0,'lotto'),(24,5,'warngreg'),(25,0,'chair_'),(26,0,'onething'),(26,6,'evening'),(27,0,'write'),(28,0,'ifyou'),(29,0,'rightnow')]
 def env(p=None,loc=(0,0,0),rot=(0,0,0),s=1.,txt=None):
     """envelope with a glowing blue edge and a clock seal"""
     e=emp(loc,p,rot);e.scale=(s,)*3;w=mat('envw',(.80,.68,.46),.9);b=mat('envb',(.20,.60,1),.4,emit=1.4);box((0,0,0),(.56,.05,.38),w,e,.02);box((0,.012,0),(.60,.035,.42),b,e,.02);[box((.135*d,-.028,.06),(.33,.012,.02),mat('envl',(.42,.32,.18),.9),e,0,(0,.62*d,0)) for d in(-1,1)];cyl((0,-.035,-.03),.065,.02,mat('seal',(.85,.08,.06),.5),e,(pi/2,0,0),v=18);return e
@@ -189,3 +189,6 @@ def rightnow():
     pier('dusk');h=captain((0,-.1,0));D=Dust((0,0,.3),60,(.9,.4,1.4),(1,.82,.45),8);e=env(None,(0,-1.0,1.0),s=1.1);c=S_(((0,-3.2,1.25),(0,0,1.18)),((0,-2.7,1.25),(0,0,1.18)),39)
     def u(k,t,T): D(T,1);x=ease(k*1.2);h.pose((1.2,-.1),(1.2,-.1),head=(-.02,0,0));say(h,'K',T,'happy');e.location=(0,-.70-.5*x,.80);e.rotation_euler=(-.1,.05*sin(T*3),0);e.scale=(1.1,)*3;c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+m_pol67=MM.police67

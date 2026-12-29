@@ -5,7 +5,7 @@ from six_shots import h67,big67
 from name_shots import duck,qk,lakeset
 from black_shots import cat
 from future_shots import kitchen,hugpair
-SH=[(0,0,'open_'),(1,0,'number'),(2,0,'nice'),(3,0,'bob'),(4,0,'bob2'),(5,0,'greg1'),(6,0,'greg2'),(7,0,'onlyone'),(7,8,'just1'),(8,0,'please'),(9,0,'fine_'),(10,0,'scared'),(10,4,'follow'),(11,0,'cats'),(11,4,'bikes'),(11,8,'helped'),(12,0,'hundred'),(13,0,'why'),(14,0,'sawit'),(15,0,'gaves'),(15,5,'hospital'),(16,0,'oldman'),(17,0,'mirror'),(18,0,'never'),(19,0,'told'),(19,4,'nightcame'),(20,0,'gave1'),(21,0,'upup'),(22,0,'stops'),(23,0,'six7'),(24,0,'again'),(25,0,'grandpa_')]
+SH=[(0,0,'open_'),(1,0,'number'),(2,0,'nice'),(3,0,'bob'),(4,0,'bob2'),(5,0,'greg1'),(6,0,'greg2'),(7,0,'onlyone'),(7,8,'just1'),(8,0,'please'),(9,0,'fine_'),(10,0,'scared'),(10,4,'follow'),(11,0,'cats'),(11,4,'bikes'),(11,8,'helped'),(12,0,'hundred'),(13,0,'why'),(14,0,'sawit'),(15,0,'gaves'),(15,5,'hospital'),(16,0,'oldman'),(17,0,'mirror'),(18,0,'never'),(19,0,'told'),(19,4,'nightcame'),(20,0,'told2'),(21,0,'gave1'),(22,0,'upup'),(23,0,'stops'),(24,0,'six7'),(25,0,'again'),(26,0,'grandpa_')]
 class Num:
     """glowing number with a little heart; follows a person"""
     def __init__(s,v,p=None,h=.62,k=1.,c=(.10,.80,.22)):
@@ -179,3 +179,6 @@ def grandpa_():
     p=living();n=Num(1,p,.68,1.1,(.95,.10,.05));h=captain((-.62,-.35,0),.45);c=S_(((-.2,-3.2,1.3),(-.12,0,1.22)),((-.2,-2.7,1.3),(-.14,0,1.24)),38)
     def u(k,t,T): h.pose((.6,1.5+.4*sin(T*16)),(.6,1.5-.4*sin(T*16)),head=(-.12,.06*sin(T*14),0));say(h,'K',T,'angry');p.sit((.8,.05),(.8,1.),head=(0,.10,.15));p.face('joy',.5*bounce(T,3));n(T);c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+told2=MM.dilemma

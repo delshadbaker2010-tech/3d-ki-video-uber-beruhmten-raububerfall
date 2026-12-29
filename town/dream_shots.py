@@ -8,7 +8,7 @@ from secret_shots import cake
 from six_shots import h67
 from future_shots import Run
 from window_shots import mkhat
-SH=[(0,0,'open_'),(1,0,'bobd'),(1,4,'donuts'),(2,0,'homework'),(3,0,'banana1'),(4,0,'notbad'),(5,0,'problem'),(6,0,'shark1'),(7,0,'chase1'),(8,0,'nosleep'),(9,0,'day1'),(10,0,'day2'),(11,0,'day3'),(12,0,'lamp_'),(13,0,'wants'),(14,0,'neverask'),(15,0,'sleep1'),(15,5,'there'),(16,0,'iran'),(16,3,'stopped'),(17,0,'askhim'),(18,0,'losthat'),(19,0,'three'),(20,0,'knock'),(21,0,'hi'),(22,0,'friend'),(22,6,'school'),(23,0,'gregsleep'),(23,5,'more'),(24,0,'hicap'),(25,0,'ohno')]
+SH=[(0,0,'open_'),(1,0,'bobd'),(1,4,'donuts'),(2,0,'homework'),(3,0,'m_skibjail'),(4,0,'banana1'),(5,0,'notbad'),(6,0,'problem'),(7,0,'shark1'),(8,0,'chase1'),(9,0,'nosleep'),(10,0,'day1'),(11,0,'day2'),(12,0,'day3'),(13,0,'lamp_'),(14,0,'wants'),(15,0,'neverask'),(16,0,'sleep1'),(16,5,'there'),(17,0,'iran'),(17,3,'stopped'),(18,0,'askhim'),(19,0,'losthat'),(20,0,'three'),(21,0,'knock'),(22,0,'hi'),(23,0,'friend'),(23,6,'school'),(24,0,'gregsleep'),(24,5,'more'),(25,0,'hicap'),(26,0,'ohno')]
 def shark(loc=(0,0,0),rz=0,k=1.):
     """friendly-ugly shark on two legs"""
     r=emp(loc,None,(0,0,rz));r.scale=(k,)*3;b=emp((0,0,.42),r);m=mat('shk',(.20,.36,.55),.5);w=mat('shw',(.90,.92,.94),.6);lm=mat('shl',(.92,.62,.15),.6);L=[];A=[]
@@ -169,3 +169,6 @@ def ohno():
     G=gregs();h=captain((0,-.75,0));c=S_(((0,-3.8,1.25),(0,-.3,1.15)),((0,-3.2,1.25),(0,-.5,1.12)),38)
     def u(k,t,T): [(h67(p,T+i*.11),p.face('joy',.3,eyes='open')) for i,p in enumerate(G)];h.pose((2.2,-.25),(2.2,-.25),head=(.05,0,0));say(h,'K',T,'shock');c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+m_skibjail=lambda:MM.bowlshot('jail',people=False)

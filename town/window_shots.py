@@ -4,7 +4,7 @@ from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from house_shots import H,CO,RO,nite,ground,puff
 from truth_shots import nightroom
 from black_shots import cat
-SH=[(0,0,'open_'),(1,0,'curtains'),(1,7,'fish'),(2,0,'nobody'),(3,0,'zombies'),(4,0,'wife'),(5,0,'heard'),(5,6,'booms'),(6,0,'big'),(7,0,'snore'),(8,0,'look1'),(9,0,'moon1'),(10,0,'pajamas'),(11,0,'onschool'),(12,0,'oneeye'),(12,7,'sawme'),(13,0,'aah'),(14,0,'ranaway'),(15,0,'nomoon'),(16,0,'catwall'),(17,0,'teachcat'),(18,0,'fault'),(19,0,'ladder1'),(19,5,'ladder2'),(20,0,'found'),(20,6,'tired'),(21,0,'stares'),(22,0,'gavehat'),(23,0,'nobodysee'),(24,0,'smiles'),(25,0,'lookup'),(26,0,'justsleep'),(27,0,'goodnight'),(28,0,'close_')]
+SH=[(0,0,'open_'),(1,0,'curtains'),(1,7,'fish'),(2,0,'nobody'),(3,0,'m_skib'),(4,0,'wife'),(5,0,'heard'),(5,6,'booms'),(6,0,'big'),(7,0,'snore'),(8,0,'look1'),(9,0,'moon1'),(10,0,'pajamas'),(11,0,'onschool'),(12,0,'oneeye'),(12,7,'sawme'),(13,0,'aah'),(14,0,'ranaway'),(15,0,'nomoon'),(16,0,'catwall'),(17,0,'teachcat'),(18,0,'fault'),(19,0,'ladder1'),(19,5,'ladder2'),(20,0,'found'),(20,6,'tired'),(21,0,'stares'),(22,0,'gavehat'),(23,0,'nobodysee'),(24,0,'smiles'),(25,0,'lookup'),(26,0,'justsleep'),(27,0,'goodnight'),(28,0,'close_')]
 from mathutils import Matrix
 class Moon:
     """round moon girl in striped pyjamas with a sleeping cap"""
@@ -200,3 +200,6 @@ def close_():
     dark();ground((.20,.24,.30));w=Win(0,False,(.30,.42,.85),False);h=captain((0,.62,.32),0);light((0,1.5,2.4),(0,.6,1.5),40,.4,(1,.75,.4));light((0,-1.4,2.2),(0,.4,1.4),26,.5,(1,.85,.6));box((0,2.2,1.6),(6,.1,5),mat('inw',(.95,.62,.30),.9,emit=.25),None,0);c=S_(((0,-2.8,1.5),(0,0,1.6)),((0,-3.4,1.5),(0,0,1.55)),38)
     def u(k,t,T): x=1-ease(k*2.4-1.2);w(x);h.pose((1.6,.9*x),(1.6 if k>.4 else 1.9,.9*x if k>.4 else -.55),head=(-.03,0,0));say(h,'K',T,'happy');c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+m_skib=lambda:MM.bowlshot('night')

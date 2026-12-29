@@ -4,7 +4,7 @@ from forget_shots import ENV,tk,S_,say,bounce,crowd_,cheer,CROWD,living
 from six_shots import h67,big67,police6
 from truth_shots import board
 from black_shots import cat
-SH=[(0,0,'open_'),(0,8,'except_'),(1,0,'coco1'),(1,6,'coco2'),(2,0,'loud'),(3,0,'teach1'),(5,0,'cat1'),(7,0,'greg1'),(8,0,'gregin'),(9,0,'games'),(9,7,'answers'),(10,0,'sixty'),(11,0,'tiny'),(12,0,'wish'),(13,0,'around'),(14,0,'search'),(14,6,'notteach'),(14,10,'notpol'),(15,0,'rosa1'),(16,0,'rlaugh'),(17,0,'rinside'),(18,0,'sitnext'),(18,8,'areyou'),(19,0,'sure'),(20,0,'said'),(21,0,'no_'),(22,0,'stayed'),(22,6,'sea'),(23,0,'coco3'),(24,0,'quiet'),(25,0,'ask'),(26,0,'okay'),(27,0,'hungry'),(28,0,'notgreg')]
+SH=[(0,0,'open_'),(0,8,'except_'),(1,0,'coco1'),(1,6,'coco2'),(2,0,'loud'),(3,0,'teach1'),(5,0,'cat1'),(7,0,'greg1'),(8,0,'gregin'),(9,0,'m_skibhead'),(10,0,'games'),(10,7,'answers'),(11,0,'sixty'),(12,0,'tiny'),(13,0,'wish'),(14,0,'around'),(15,0,'search'),(15,6,'notteach'),(15,10,'notpol'),(16,0,'rosa1'),(17,0,'rlaugh'),(18,0,'rinside'),(19,0,'sitnext'),(19,8,'areyou'),(20,0,'sure'),(21,0,'said'),(22,0,'no_'),(23,0,'stayed'),(23,6,'sea'),(24,0,'coco3'),(25,0,'quiet'),(26,0,'ask'),(27,0,'okay'),(28,0,'hungry'),(29,0,'notgreg')]
 def tb(x,z,k=1.,y=.1,tail=1,col=(.90,.90,.94)):
     """thought bubble; things can be parented to it"""
     e=emp((x,y,z));e.scale=(k,)*3;m=mat('bubl%.2f'%col[2],col,.9);[sph((a,.10,b),(p,.12,q),m,e,seg=26) for a,b,p,q in((0,0,.62,.36),(-.42,.02,.34,.26),(.42,.02,.34,.26),(-.18,.20,.36,.26),(.22,.20,.36,.24),(0,-.18,.45,.24))];[sph((.28*tail*(1+i*.12),.05,-.48-.15*i),(.09-.025*i,)*3,m,e,seg=16) for i in range(2)];return e
@@ -149,3 +149,6 @@ def notgreg():
     square('dusk',ox=.6);h=captain((-.45,-.2,0),.1);g=greg((.40,.0,0),-.1);light((0,-2.,2.),(0,0,1.),26,.5,(1,.85,.65));c=S_(((.0,-3.5,1.3),(0,0,1.2)),((0,-3.1,1.3),(0,0,1.22)),39)
     def u(k,t,T): g.pose((.1,.1),(.1,.1),head=(.1,0,.1));g.face('sad',0,g.idle(T));g.look(-.6);h.pose((.1,.1),(2.1,-.35),head=(.06,.04,0));say(h,'K',T,'neutral','shut' if k>.5 else None);h.look(.5);c(k,T)
     return u
+# ---- meme guests
+import memes as MM
+m_skibhead=MM.minibowls

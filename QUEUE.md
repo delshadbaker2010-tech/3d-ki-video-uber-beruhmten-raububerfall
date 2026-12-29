@@ -52,7 +52,8 @@ Done: Antwerp, Mona Lisa, Alcatraz
 19. [ ] The lemon juice bank robber: McArthur Wheeler 1995, thought juice made him invisible to cameras; armed robbery, so no jokes about the staff
 20. [ ] The golden toilet, Blenheim Palace 2019: gone in about five and a half minutes, never recovered; two men jailed 2025
 21. [ ] The maple syrup heist, Quebec 2011-12: about 3,000 t, worth almost 18 million dollars, barrels refilled with water; ringleader 8 years
-22. [ ] China vs. USA ("Who would win?" part 3), scenario
+22. [rendering] China vs. USA ("Who would win?" part 3), scenario, folder episodes/usa_china, cheeky acted voice
+23. [ ] Max Headroom signal hijack, Chicago 1987 (two TV stations in one evening, never solved): mystery in the Cooper style
 
 ## Voice (owner's wish, 28 Dec 2026)
 Emotional, never on one level: whispering, shouting, laughing, dry lines and a few "mhm"/"hmm". Recorded in one take with an expressive speech model (stage directions in [brackets], one or two cents of free credit per episode), then `acted.py` (cuts, tempo) and `align.py`. In `master()` use `comp=.18, duck=.6` so whispers stay quiet and shouts loud. New episodes: record the voice first, then set CUTS from words.json; `warp.json` is only for changing the voice after rendering.
@@ -63,3 +64,4 @@ Pick topics people argue about. Every episode: one opinion question in the middl
 ## Numbers, 29 Dec 2026
 YouTube views: Goldsboro 1182 (20 h), Cooper 1176 (23 h), Trump vs. world 566 and rising (15 h), Mona Lisa 89, Antwerp 48, Lego 3 (13 h, hardly shown at all). TikTok average watch time / finished: Trump 16.4 s / 4.8 %, Mona Lisa 14.8 s / 7.1 % (marked "not eligible for the For You feed"), Lego 8.9 s / 1.3 %, Antwerp 4.2 s / 0 %.
 Learned: danger, unsolved mysteries and what-if beat plain heists. Lego lost people early even with the new voice. Next: Max Headroom signal hijack 1987 (unsolved). Space uploads at least 5 hours apart.
+No on-screen "COMMENT ..." begging texts any more: questions belong in the story. Voice from now on: less serious, teasing, giggling (user request, 29 Dec 2026).

@@ -10,7 +10,7 @@ A=so.OfflineRecognizer.from_transducer(encoder=g('encoder'),decoder=g('decoder')
 SR=48000;SAY=dict({'Tung':'Toong'},**getattr(ST,'SAY',{}))
 # who -> (speaker 0-4 female 5-9 male, semitones, speed, middle pitch in Hz before the shift)
 V={'K':(5,2.2,1.02,142),'G':(6,-.6,.92,100),'R':(8,3.4,1.04,125),'M':(4,0,1.,169),'T':(3,.6,1.,189),'C':None}
-V.update({'gta':{'S':(7,-1.5,1.,107)},'power':{'D':(0,0,.98,177)},'secret':{'D':(9,0,.95,100)},'window':{'O':(1,2.,.95,186)},'thought':{'O':(1,2.6,.96,186),'Q':(6,-2.5,.9,100)},'name':{'O':(1,2.6,.98,186)},'black':{'B':(6,-1.8,.9,100)},'task':{'H':(9,-1.5,.88,100)},'dream':{'S':(7,-3.,.92,107)},'siren':{'D':(7,-6.,.92,107)},'door':{'N':(4,0,1.,169)},'search':{'Q':(6,-2.5,.95,100)}}.get(n,{}))
+V.update({'gta':{'S':(7,-1.5,1.,107)},'power':{'D':(0,0,.98,177)},'secret':{'D':(9,0,.95,100)},'window':{'O':(1,2.,.95,186)},'thought':{'O':(1,2.6,.96,186),'Q':(6,-2.5,.9,100)},'name':{'O':(1,2.6,.98,186)},'black':{'B':(6,-1.8,.9,100)},'task':{'H':(9,-1.5,.88,100)},'dream':{'S':(7,-3.,.92,107)},'siren':{'D':(7,-6.,.92,107)},'door':{'N':(4,0,1.,169)},'search':{'Q':(1,1.4,1.,188)}}.get(n,{}))
 # feeling -> speed, pitch above the usual middle (semitones), wanted liveliness (semitones std), loudness dB, drive, brightness, tag in front of the text
 EMO=dict(plain=(1.,.5,5.6,0,0,0,''),hook=(.70,2.8,6.,3.4,.3,.14,''),fun=(1.05,1.8,6.4,.5,0,.05,''),hype=(1.10,3.2,6.6,2.5,.3,.12,''),angry=(1.07,2.6,6.4,3.5,.9,.22,''),shout=(1.,4.4,5.6,4.5,.8,.22,''),
  scared=(1.12,3.4,6.6,.5,0,.05,'<breath> '),sad=(.84,-2.2,3.8,-1.5,0,-.12,''),cry=(.78,-1.2,4.6,-1.,0,-.08,'<sigh> '),warm=(.90,-.6,4.8,-.5,0,-.05,''),low=(.90,-2.4,4.2,-1.,0,0,''),laugh=(1.04,2.4,6.4,1.,0,.05,'<laugh> '),sigh=(.94,-1.2,4.8,0,0,0,'<sigh> '))

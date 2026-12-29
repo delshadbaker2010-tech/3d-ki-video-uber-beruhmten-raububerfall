@@ -11,7 +11,7 @@ LINES=[('K',"In this town, one person disappears every night. And in the morning
 ('K',"But she was crying. And she didn't know why.",.40,.94),
 ('K',"Then I looked under the second bed. And I found a note.",.30,1.),
 ('K',"Find her. Midnight. Lighthouse.",.36,.92),
-('K',"It was my own handwriting.",.50,.92),
+('K',"It was my own handwriting. Bro, what?",.50,.92),
 ('K',"So at midnight, I followed the music.",.34,1.),
 ('K',"The whole town was asleep. But one man was walking. With his eyes closed.",.34,1.),
 ('K',"Straight into the lighthouse.",.36,.95),

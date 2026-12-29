@@ -6,7 +6,7 @@ D=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,D);n=sys.argv[1];
 ST=importlib.import_module(n);F=ImageFont.truetype(D+'/fonts/Fredoka.ttf',118);F.set_variation_by_axes([700,100] if F.get_variation_axes()[0]['name'] in(b'Weight','Weight') else [100,700])
 CC=dict(dict(K=(255,255,255),G=(255,214,70),R=(190,225,255),C=(255,150,60),M=(255,170,205),T=(190,255,170),H=(150,200,255),O=(255,190,120),S=(255,170,205)),**getattr(ST,'COL',{}))
 EM=getattr(ST,'EMO',{});LOUD=('angry','shout');NEW=getattr(ST,'NEW',0)
-if NEW: CC={k:(202,255,20) for k in CC};CC.update(getattr(ST,'COL',{}))
+if NEW: CC={k:(202,255,20) for k in [*CC,*(l['who'] for l in J['lines'])]};CC.update(getattr(ST,'COL',{}))
 def sprite(w,c):
     x0,y0,x1,y1=F.getbbox(w,stroke_width=13);p=30;im=Image.new('L',(x1-x0+2*p,190+2*p),0);d=ImageDraw.Draw(im);d.text((p-x0,p+8),w,font=F,fill=255,stroke_width=13);o=np.asarray(im,np.float32)/255;im=Image.new('L',im.size,0);ImageDraw.Draw(im).text((p-x0,p+8),w,font=F,fill=255);f=np.asarray(im,np.float32)[...,None]/255
     sh=cv2.GaussianBlur(np.roll(o,9,0),(0,0),7)*.6;a=np.maximum(o,sh)[...,None];g=np.linspace(1.04,.90,f.shape[0])[:,None,None];rgb=np.clip(np.array(c,np.float32)/255*g,0,1)*f+np.array((.05,.035,.05),np.float32)*(1-f);return np.dstack([rgb[...,::-1]*o[...,None]+0*(1-o[...,None]),a[...,0]])
@@ -58,7 +58,7 @@ for c in sorted((json.load(open(f)) for f in glob.glob(O+'cut_*.json')),key=lamb
     if c['cut'] and c['emo'] not in('sad','cry','warm','low'): CT.append((c['cut'],'punch',1))
 CY=getattr(Q,'CAPY',{});CA=sorted((c['a'],c['shot']) for c in (dict(json.load(open(f)),shot=os.path.basename(f)[4:-5]) for f in glob.glob(O+'cut_*.json')))
 def capy(t0,t1):                                                             # words move up or down in shots with a sign to read
-    m=(t0+t1)*12;return CY.get(([b for a,b in CA if a<=m] or [''])[-1],1300)
+    m=(t0+t1)*12;return CY.get(([b for a,b in CA if a<=m] or [''])[-1],1430 if NEW else 1300)
 if not NEW: CT.append((K0,'zoom',1))
 def wind():
     """sound of the flight: wind that rises, gulls, then a soft boom when we land next to Captain"""

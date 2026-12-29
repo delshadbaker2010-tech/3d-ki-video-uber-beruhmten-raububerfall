@@ -173,13 +173,112 @@ def tree(x,y,s=1.,c=(.12,.42,.12)):
 def lamp(x,y,on=False):
     m=mat('lampm',(.05,.07,.08),.5);cyl((x,y,1.1),.045,2.2,m,v=10);cyl((x,y,.08),.12,.16,m,v=12);box((x,y,2.32),(.24,.24,.30),mat('lampg%d'%on,(1,.80,.45),.4,emit=6 if on else .5),None,.05);box((x,y,2.50),(.32,.32,.06),m,None,.02)
 PAL=[(.95,.55,.42),(.98,.80,.45),(.55,.78,.72),(.92,.68,.72),(.60,.72,.90),(.96,.88,.74)]
-def square(mood='day',ox=0,houses=True):
+def one(make):
+    """builds something with make() and joins it into one mesh, so that it can be placed many times for free"""
+    a=set(lib.S.collection.objects);make();N=[o for o in lib.S.collection.objects if o not in a]
+    bpy.ops.object.select_all(action='DESELECT');[o.select_set(True) for o in N];bpy.context.view_layer.objects.active=N[0];bpy.ops.object.convert(target='MESH');bpy.ops.object.join();o=bpy.context.view_layer.objects.active
+    bpy.ops.object.transform_apply(location=True,rotation=True,scale=True);me=o.data;bpy.data.objects.remove(o);return me
+def put(me,x,y,z=0,rz=0,s=1.): o=bpy.data.objects.new('i',me);lib.S.collection.objects.link(o);o.location=(x,y,z);o.rotation_euler[2]=rz;o.scale=(s,)*3;return o
+def sm(x,a,b): x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)
+def hill(x,y): return 13*sm(abs(x),1.6+max(0,y-13)*.06,9.5)*sm(y,8.2,25)
+def bigtown(ox=0,lit=False,front=False):
+    """the whole harbour town: streets of houses that climb the hills on both sides of the bay. front: also the part behind the camera, for flights"""
+    r=random.Random(11);RF=((.62,.16,.08),(.14,.28,.42),(.50,.22,.10),(.70,.30,.10),(.10,.34,.32));H=[one(lambda:house(0,0,PAL[i%6],2.1+.2*(i%2),2.3+.5*(i%4),RF[i%5],i,lit)) for i in range(10)]
+    T=[one(lambda:tree(0,0,1.,c)) for c in((.12,.42,.12),(.20,.50,.10),(.92,.42,.55))];L=one(lambda:lamp(0,0,lit)) if front else None
+    n=40;V=[];F=[];g=mat('hillg',(.22,.50,.13) if not lit else (.10,.22,.10),.95)
+    for j in range(n+1):
+        for i in range(n+1): x=-42+84*i/n;y=8+34*j/n;V.append((x,y,hill(x,y)-.12))
+    for j in range(n):
+        for i in range(n):
+            a=j*(n+1)+i;xm=-42+84*(i+.5)/n
+            if abs(xm)>1.6+max(0,8+34*(j+.5)/n-13)*.06: F.append((a,a+1,a+n+2,a+n+1))
+    me=bpy.data.meshes.new('hill');me.from_pydata(V,[],F);[setattr(p,'use_smooth',True) for p in me.polygons];o=bpy.data.objects.new('hill',me);lib.S.collection.objects.link(o);me.materials.append(g);o.location=(ox,0,0)
+    mo=mat('mount%d'%lit,(.42,.60,.78) if not lit else (.26,.16,.34),1.,emit=.12);mw=mat('mountw',(.80,.88,.96) if not lit else (.60,.42,.55),1.,emit=.12)
+    for mx,mh,mr in((-34,15,15),(-20,20,15),(-7,13,11),(9,15,12),(22,22,16),(37,16,15)): cyl((ox+mx,62,mh/2),mr,mh,mo,v=7,r2=mr*.12);cyl((ox+mx,61.6,mh*.86),mr*.27,mh*.30,mw,v=7,r2=mr*.10)
+    k=0
+    def spot(x,y):
+        nonlocal k
+        k+=1;z=hill(x,y)
+        if r.random()<.13: put(T[r.randrange(3)],ox+x,y,z-.1,r.random()*6,1.2+.5*r.random())
+        else:
+            put(H[(k*7+r.randrange(3))%10],ox+x+r.uniform(-.25,.25),y+r.uniform(-.3,.3),z-.35*(y>9),r.uniform(-.09,.09),r.uniform(.92,1.12))
+            if r.random()<.45: put(T[r.randrange(3)],ox+x+1.65,y-1.2,hill(x+1.6,y-1.2)-.1,r.random()*6,.7+.4*r.random())
+    for j in range(8):
+        y=11+3.3*j
+        for i in range(13):
+            x=2.9+2.75*i+(j%2)*1.3
+            if x<2.7+max(0,y-13)*.09: continue
+            if j==3 or abs(x-11)<2.15: continue
+            for d in(-1,1):
+                if abs(x)<9.2 and y<11.5: continue
+                spot(d*x,y)
+    for sy,z0,x1 in((5.7,3.55,3.4),(9.0,5.3,4.)):
+        for i in range(15): q=i/14*2-1;box((ox+x1*q,sy,z0-.55*(1-q*q)),(.26,.02,.30),mat('bunt%d'%(i%4),((.92,.14,.12),(1,.76,.10),(.10,.45,.85),(.95,.94,.90))[i%4],.8),None,0,(0,pi/4,0))
+    for d in(-1,1): stall(ox+d*4.6,1.6,(1,2)[d>0],d)
+    CARS.clear();CM=[one(lambda:car(i)) for i in range(5)];hz=lambda x,y:hill(x-ox,y)-.02
+    road(ox-22,3.25,ox+22,3.25,1.5);zebra(ox,3.25,1.4,pi/2);put(CM[1],ox-3.0,3.0,.02,-pi/2,.92);put(CM[2],ox+3.3,3.5,.02,pi/2,.92);put(CM[0],ox+6.2,3.5,.02,pi/2,.92)
+    for d in(-1,1): road(ox+d*11,4.2,ox+d*11,38,1.9,.03,hz);road(ox+d*4.4,20.9,ox+d*40,20.9,1.9,.05,hz);[put(CM[(i*2+(d>0))%5],ox+d*(11+.42*(-1)**i),9.5+5.5*i,hz(ox+d*11,9.5+5.5*i)+.06,pi*(i%2)) for i in range(5)]
+    if front:
+        gr=mat('grass',(.24,.55,.14) if not lit else (.10,.24,.10),.95)
+        for d in(-1,1): box((ox+d*23,-15,-.052),(39,31,.12),gr,None,0);box((ox+d*26.5,4.5,-.052),(33,9,.12),gr,None,0)
+        road(ox,-3.4,ox,-46,3.4);[road(ox-38,y,ox+38,y,2.9,.016) for y in(-9.4,-21.1)];[box((ox,y,.03),(3.3,2.85,.01),mat('asphalt'),None,0) for y in(-9.4,-21.1)]
+        [zebra(ox,y,3.3) for y in(-4.3,-7.2,-11.6,-18.9,-23.3)];[zebra(ox+d*2.55,y,2.8,pi/2) for d in(-1,1) for y in(-9.4,-21.1)]
+        [signal(ox+d*2.15,y+q*1.75,0 if q<0 else pi) for d,q in((1,-1),(-1,1)) for y in(-9.4,-21.1)]
+        for i,(cx,cy,vx,vy) in enumerate(((.85,-34,0,1),(.85,-27.5,0,1),(-.85,-13.5,0,-1),(-.85,-25.5,0,-1),(.85,-15.5,0,1),(-9,-10.1,1,0),(8,-8.7,-1,0),(-12,-21.8,1,0),(9,-20.4,-1,0),(-.85,-38,0,-1))): CARS.append((put(CM[i%5],ox+cx,cy,.03,{(0,1):0,(0,-1):pi,(1,0):-pi/2,(-1,0):pi/2}[(vx,vy)]),cx+ox,cy,vx,vy))
+        for j in range(8):
+            y=-1.6-3.9*j
+            if j in(2,5): continue
+            for i in range(9):
+                for d in(-1,1): spot(d*(4.75+3.1*i),y)
+            for d in(-1,1): put(L,ox+d*2.75,y-1.6)
+        for i in range(6):
+            for d in(-1,1): spot(d*(10.4+3.1*i),2.6);spot(d*(10.4+3.1*i),6.4)
+        box((ox,-29,-.056),(60,34,.1),mat('walkw',(.80,.74,.66),.9),None,0)
+        for j in range(7):
+            for d in(-1,1):
+                if j not in(1,4) and r.random()<.8: stall(ox+d*3.05,-5.2-3.9*j+r.uniform(-.5,.5),(j*2+(d>0))%5,d)
+        for i in range(5): boat(ox-9+4.4*i+r.uniform(-.8,.8),24+r.uniform(-2,9),r)
+def stall(x,y,i,d):
+    c=((.90,.16,.12),(.10,.42,.80),(.98,.72,.10),(.20,.62,.30),(.85,.30,.62))[i];w=mat('stw',(.50,.26,.10),.8);e=emp((x,y,0),None,(0,0,-d*pi/2));box((0,0,.42),(1.5,.7,.84),w,e,.03)
+    for q in range(5): box((-.68+.34*q,-.08,1.86),(.34,1.15,.06),mat('aw%d'%(i if q%2==0 else 9),c if q%2==0 else WHITE,.8),e,.02,(.30,0,0))
+    [cyl((sx,sy,.95),.03,1.9,w,e,v=8) for sx in(-.72,.72) for sy in(-.38,.34)]
+    for q in range(6): sph((-.58+.23*q,-.12,.92),.11,mat('fr_%d'%((q+i)%3),((.95,.45,.05),(.85,.10,.08),(.35,.65,.12))[(q+i)%3],.5),e,seg=12)
+def road(x0,y0,x1,y1,w=3.,z=.012,f=None,dash=True):
+    """street with kerbs and a dashed line; f(x,y): height of the hill below it"""
+    L=math.hypot(x1-x0,y1-y0);ux,uy=(x1-x0)/L,(y1-y0)/L
+    def strip(a,b,c,d,h,m):
+        n=max(1,int((b-a)/1.0)) if f else 1;V=[];F=[]
+        for i in range(n+1):
+            t=a+(b-a)*i/n
+            for q in(c,d): px,py=x0+ux*t-uy*q,y0+uy*t+ux*q;V.append((px,py,z+h+(f(px,py) if f else 0)))
+        for i in range(n): F.append((2*i,2*i+2,2*i+3,2*i+1))
+        me=bpy.data.meshes.new('road');me.from_pydata(V,[],F);me.materials.append(m);o=bpy.data.objects.new('road',me);lib.S.collection.objects.link(o)
+        for p in me.polygons:
+            if p.normal.z<0: p.flip()
+    k=mat('walk',(.70,.68,.66),.9);[strip(0,L,d*(w/2+.02)-.17,d*(w/2+.02)+.17,.012,k) for d in(-1,1)];strip(0,L,-w/2,w/2,0,mat('asphalt',(.105,.11,.135),.9));m=mat('line',(.95,.94,.88),.8)
+    if dash: [strip(.4+1.9*i,1.4+1.9*i,-.055,.055,.016,m) for i in range(int(L/1.9))]
+def zebra(x,y,w=3.,rz=0):
+    m=mat('line',(.95,.94,.88),.8)
+    for i in range(7): q=-w/2+w*(i+.5)/7;box((x+q*cos(rz),y+q*sin(rz),.034),(w/14,1.15,.012),m,None,0,(0,0,rz))
+def car(i=0):
+    c=((.90,.10,.08),(.98,.74,.06),(.08,.40,.80),(.93,.94,.96),(.12,.62,.42))[i%5];m=mat('car%d'%i,c,.35);g=mat('carg',(.16,.26,.36),.15);bk=mat('tyre',(.05,.05,.06),.8)
+    box((0,0,.36),(.92,1.85,.42),m,None,.10);box((0,-.10,.74),(.80,1.05,.42),m,None,.10);box((0,-.10,.76),(.83,.80,.26),g,None,.03);box((0,-.10,.76),(.66,1.08,.26),g,None,.03)
+    [cyl((dx*.45,dy*.58,.20),.20,.14,bk,None,(0,pi/2,0),v=14) for dx in(-1,1) for dy in(-1,1)];[sph((dx*.30,.92,.40),.075,mat('head',(1,.95,.70),.3,emit=2.),seg=10) for dx in(-1,1)];[sph((dx*.30,-.92,.40),.065,mat('tail',(.95,.06,.04),.4,emit=.8),seg=10) for dx in(-1,1)]
+    if i==1: box((0,-.1,1.0),(.34,.18,.13),mat('taxi',(1,.95,.75),.5,emit=1.),None,.02)
+def signal(x,y,rz=0):
+    e=emp((x,y,0),None,(0,0,rz));m=mat('sigp',(.16,.17,.20),.6);cyl((0,0,.95),.035,1.9,m,e,v=8);box((0,0,2.05),(.24,.20,.62),m,e,.04)
+    for q,(n_,c) in enumerate((('r',(1,.08,.05)),('y',(1,.70,.05)),('g',(.10,.95,.25)))): sph((0,-.10,2.24-.19*q),.075,mat('sig'+n_,c,.4,emit=2.4 if n_=='g' else .15),e,seg=12)
+CARS=[]
+def boat(x,y,r):
+    w=mat('bw',(.42,.18,.08),.7);box((x,y,.22),(1.5,.6,.42),mat('bh%d'%r.randrange(3),((.80,.12,.08),(.08,.30,.60),(.92,.62,.10))[r.randrange(3)],.6),None,.12);cyl((x,y,1.3),.04,2.,w,v=8);box((x+.36,y,1.45),(.62,.03,1.1),mat('sail',(.95,.94,.90),.8),None,.01)
+def square(mood='day',ox=0,houses=True,front=False):
     """market square of a little harbour town"""
     if mood=='day': tone((.10,.42,.95),.62,(.62,.85,1));sun(e=4.3,col=(1,.90,.74));light((0,-4.5,2.4),(0,0,1),60,2.5,(1,.86,.72))
     else: tone((.28,.12,.38),.8,(1,.42,.18));sun((1.15,.2,.7),3.0,(1,.58,.30))
     box((0,6,-.05),(60,40,.1),mat('pave',(.86,.62,.38),.9),None,0);r=random.Random(2);t=mat('tileA',(.78,.52,.30),.9);[box((ox-3.4+.85*i+(j%2)*.42,-1.6+.85*j,.0),(.78,.78,.02),t,None,.01) for i in range(9) for j in range(9) if r.random()<.55]
     lit=mood!='day';box((0,30,-.02),(120,24,.1),mat('sea',(.03,.28,.46) if not lit else (.45,.16,.16),.15),None,0)
     if houses:
+        bigtown(ox,lit,front)
         for i,(x,y) in enumerate(((-4.5,6.6),(-2.2,7.4),(2.35,7.4),(4.7,6.6),(-6.9,5.2),(7.1,5.2))): house(ox+x,y,PAL[i],2.1,2.5+.45*(i%3),((.62,.16,.08),(.14,.28,.42),(.50,.22,.10))[i%3],i,lit)
         x=ox+.1;[cyl((x,19,1.+1.5*i),.95-.11*i,1.5,mat('lh%d'%(i%2),((.88,.10,.07),WHITE)[i%2],.7),r2=.84-.11*i) for i in range(5)];cyl((x,19,8.6),.42,.8,mat('lhg',(1,.85,.45),.3,emit=3));cyl((x,19,9.3),.62,.6,mat('lh0'),r2=.02);tree(ox-3.3,4.4,1.05);tree(ox+3.6,4.2,1.2,(.20,.48,.10));lamp(ox-1.6,4.6,lit);lamp(ox+1.75,4.6,lit)
     cc=(.97,.97,.98) if not lit else (1,.55,.45);cloud(ox-4,22,9.5,2.,cc);cloud(ox+4.5,24,11.5,2.4,cc);cloud(ox+.5,26,14,1.7,cc)

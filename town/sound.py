@@ -20,6 +20,10 @@ def strings(m,d):
 def shaker(): k=q(.06);return fl(nz(.06),6000,'high')*np.exp(-k*70)
 def kick(): k=q(.22);return np.sin(tau*(55*k+3*(1-np.exp(-k*40))))*np.exp(-k*14)
 FXS=dict(
+ dong=lambda:(lambda k:sum(a*np.sin(tau*196*f*k+f)*np.exp(-k*d) for f,a,d in((.5,.7,.8),(1,1.,1.1),(1.19,.6,1.5),(1.5,.4,1.8),(2,.7,2.2),(2.74,.4,3.),(4.1,.25,5.),(5.4,.18,7.)))*np.minimum(1,k*400)*.55)(q(2.6)),
+ moo=lambda:(lambda k:fl(np.tanh(2*(2*((150+45*np.sin(np.pi*k/1.0)-20*k)*k%1)-1)),900)*np.sin(np.pi*k)**.6*.6)(q(1.)),
+ fall=lambda:(lambda k:np.sin(tau*np.cumsum(1500-900*(k/.8)**1.3)/sr)*np.minimum(1,k*20)*np.minimum(1,(.8-k)*8)*.35)(q(.8)),
+ caw=lambda:np.concatenate([(lambda k:fl(np.tanh(3*np.sin(tau*(1250-2100*k)*k+2.5*np.sin(tau*95*k))),4200)*np.sin(np.pi*k/.16)*.45)(q(.16)),np.zeros(int(.07*sr))]*2),
  pop=lambda:(lambda k:np.sin(tau*(420*k+900*k*k*3))*np.exp(-k*26))(q(.16)),
  poof=lambda:(lambda k:fl(fl(nz(.55),2600),250,'high')*np.exp(-k*8)*np.minimum(1,k*60)*1.6)(q(.55)),
  shimmer=lambda:sum(np.pad(bell(m,1.)*.5,(int(i*.055*sr),0))[:int(1.5*sr)] if 0 else np.r_[np.zeros(int(i*.055*sr)),bell(m,1.),np.zeros(int((7-i)*.055*sr))][:int(1.38*sr)] for i,m in enumerate((84,88,91,96,93,98,100,103)))*.35,

@@ -47,8 +47,8 @@ def speak(i):
         q=[say(a,tx,'shout',sp,3) for a in((5,2.,1.,142),(1,1.,1.,186),(8,3.,1.,125),(3,3.,1.,189),(6,0,1.,100))];m_=int(np.median([len(y) for y in q]));q=[np.interp(np.linspace(0,len(y)-1,m_),np.arange(len(y)),y) for y in q];x=np.zeros(m_+1500);r=np.random.default_rng(1)
         for y in q: o=r.integers(0,900);x[o:o+len(y)]+=y*.42
         return x
-    if i==0 and tx.startswith('In this town,'):                       # the three words of the series get their own, stronger take
-        a=say(V[k],'In this town!','hook',1.,12);b=say(V[k],tx[13:].strip(),emo,sp,10);return np.r_[a,np.zeros(int(.06*SR)),b]
+    if i==0 and re.match('In this (town|world),',tx):                       # the three words of the series get their own, stronger take
+        q=tx.index(',');a=say(V[k],tx[:q]+'!','hook',1.,12);b=say(V[k],tx[q+1:].strip(),emo,sp,10);return np.r_[a,np.zeros(int(.06*SR)),b]
     return say(V[k],tx,emo,sp)
 def words(x,text):
     w=text.split();c=[re.sub(r"[^a-z']",'',a.lower()) for a in w];s=A.create_stream();y=resample_poly(np.r_[np.zeros(SR//4),x,np.zeros(SR//2)],1,3).astype(np.float32);s.accept_waveform(16000,y);A.decode_stream(s);r=s.result

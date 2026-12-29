@@ -12,7 +12,7 @@ def sprite(w,c):
 WD=[]
 for l in J['lines']:
     w=l['w'];g=[];i=0;e_=EM.get(l['i'],'plain');zz=1.16 if e_ in LOUD else 1.
-    if l['i']==0 and l['text'].startswith('In this town'):                 # the three words build up big and yellow
+    if l['i']==0 and l['text'].startswith(('In this town','In this world')):                 # the three words build up big and yellow
         hk=[0,max(w[1][1],.30),max(w[2][1],.52),w[3][1]]
         for j in range(3): WD.append((hk[j]-.04 if j else 0,hk[j+1]-.04,sprite(' '.join(a for a,_ in w[:j+1]).upper().strip(',.!'),(255,226,30)),1.28,2))
         i=3

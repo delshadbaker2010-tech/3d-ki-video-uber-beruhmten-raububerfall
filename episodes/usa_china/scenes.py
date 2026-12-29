@@ -106,7 +106,7 @@ def e_200():
 def f_chat():
     room((.05,.16,.14));f=ru.w2.old.bigphone(1.75,2.75,(.04,.08,.07));f.rotation_euler=(-.04,0,0);text('THE GROUP CHAT',(0,-.075,1.16),.125,WE(1.5),f,ext=.003);B=[]
     for i,(s,side,cc,dl) in enumerate((('USA: need backup',1,(.05,.20,.62),.55),('JAPAN: on my way',-1,(.72,.05,.08),1.75),('S. KOREA: same',-1,(.10,.28,.55),2.30),('AUSTRALIA: oi',-1,(.05,.42,.18),2.98))):
-        w=.10+.087*len(s);w=min(w,1.36);e=emp((side*(.67-w/2),-.09,.78-.46*i),f);box((0,0,0),(w,.03,.30),mat('bb%d'%i,cc,.5,emit=.35),e,bev=.012);text(s,(0,-.025,-.015),.115,WE(1.5),e,ext=.002);B.append((e,dl))
+        w=min(.14+.098*len(s),1.56);e=emp((side*(.79-w/2),-.09,.78-.46*i),f);box((0,0,0),(w,.03,.30),mat('bb%d'%i,tuple(x*.45 for x in cc),.6),e,bev=.012);text(s,(0,-.025,-.02),.135,WE(1.5),e,ext=.002);B.append((e,dl))
     c=None;key3((0,.4,1.5),.9)
     def u(p,t): [(grow(e,t,d)) for e,d in B];f.rotation_euler=(-.04,.03*sin(t*3)+.05*sum(math.exp(-(t-d)*14)*sin((t-d)*60) for _,d in B if t>d),0);camh(mix((.45,-2.9,1.5),(0,-2.55,1.56),ease(p)),(0,.4,1.55),25,t,.008)
     return u
@@ -132,7 +132,7 @@ def h_win():
     def u(p,t): c.pose(ra=(2.85,.15+.1*sin(t*12)),re=.2,la=(2.6,.3-.1*sin(t*12)),le=.3,head=(0,.1*sin(t*8),0));c.idle(1.);c.root.location.z=.55+.10*abs(sin(t*8));tr.location=(-.44+.03*sin(t*12),.58,2.36+.10*abs(sin(t*8)));tr.rotation_euler=(0,.12*sin(t*12),0);C(t);grow(T,t,.10);camh(mix((.5,-2.7,1.2),(0,-2.8,1.8),ease(p)),(0,.7,2.0),25,t,.015)
     return u
 def h_hmm():
-    room((.16,.04,.10));b=panda((0,.4,0),0,'smirk',1.05,True);key3((0,.4,1.5),.85);T=big('NOT SO FAST',(0,.35,2.55),.30,RG())
+    room((.16,.04,.10));b=panda((0,.4,0),0,'smirk',1.05,True);key3((0,.4,1.5),.85);T=big('NOT SO FAST',(0,.35,2.50),.225,RG())
     def u(p,t): b.pose(ra=(1.55,.05),re=1.30,la=(.95,-.55),le=1.7,head=(0,.16*sin(t*7),0));b.arm[1].rotation_euler.z=.25*sin(t*13);b.idle(1.);b.mouth('smirk' if t<.2 or sin(t*16)<0 else 'open');grow(T,t,.24);camh((mix(-.2,.05,p),mix(-2.0,-1.7,p),1.58),(0,.4,1.68),25,t,.006)
     return u
 # ================================================================ SHOPPING
@@ -204,7 +204,7 @@ def m_ring():
         [(q.pose(la=(1.35+.15*sin(t*9+i*pi),.02),ra=(1.35-.15*sin(t*9+i*pi),.02),le=1.5,re=1.5,brow=-.55,lid=.2),q.idle(1.),setattr(q.root.location,'z',.05*abs(sin(t*7+i)))) for i,q in enumerate((c,b))];grow(T,t,1.58);camh(mix((.3,-2.9,1.4),(0,-2.55,1.5),ease(p)),(0,.6,1.45),25,t,.010+.05*(math.exp(-abs(t-.45)*12)+math.exp(-abs(t-1.15)*12)))
     return u
 def n_end():
-    ring_();c=trump((.62,.6,0),-.15,'smirk',.98);b=panda((-.62,.6,0),.15,'smirk',.98);T=big('WHO YOU GOT?',(0,.4,2.72),.33,Y_(2.3));N=[big('AMERICA',(.50,-.28,.30),.155,BL()),big('CHINA',(-.50,-.28,.30),.19,RG())];Lc=light((.62,-.8,4.6),(.62,.6,.6),0,.15,(.6,.75,1),'SPOT',.36);Lb=light((-.62,-.8,4.6),(-.62,.6,.6),0,.15,(1,.5,.4),'SPOT',.36)
+    ring_();c=trump((.62,.6,0),-.15,'smirk',.98);b=panda((-.62,.6,0),.15,'smirk',.98);T=big('WHO YOU GOT?',(0,.4,2.86),.33,Y_(2.3));N=[big('USA',(.60,.2,2.22),.22,BL()),big('CHINA',(-.60,.2,2.22),.22,RG())];Lc=light((.62,-.8,4.6),(.62,.6,.6),0,.15,(.6,.75,1),'SPOT',.36);Lb=light((-.62,-.8,4.6),(-.62,.6,.6),0,.15,(1,.5,.4),'SPOT',.36)
     def u(p,t):
         A=1 if .65<t<1.55 else .5*(t>2.3);B=1 if t>=1.60 and t<2.35 else .5*(t>2.3);Lc.data.energy=1100*A;Lb.data.energy=1100*B
         for q,on,i in((c,A,0),(b,B,1)): q.pose(la=(mix(1.3,2.75,ease(on)),.2),ra=(mix(1.3,2.75,ease(on)),.2),le=mix(1.5,.3,ease(on)),re=mix(1.5,.3,ease(on)),brow=-.3,head=(0,.08*sin(t*6+i*pi),0));q.idle(1.);q.root.location.z=.08*on*abs(sin(t*9));q.mouth('open' if on==1 else 'smirk')

@@ -2,7 +2,7 @@
 import math,town
 from town import *
 from forget_shots import ENV,tk,S_,say,bounce
-KEEP=('cars','cowfly','signc','fall','cloudup','letterc','bird','shoe','cowfall','over','townsky','flowers','slow','lands','milk','rule2','milkcloud','dong_','swimcow')
+KEEP=('open_','cars','cowfly','signc','fall','cloudup','letterc','bird','shoe','cowfall','over','townsky','flowers','slow','lands','milk','rule2','milkcloud','dong_','swimcow')
 STILL=('letterc','milk')
 SH=[(0,0,'open_'),(0,5,'over'),(1,0,'cars'),(1,2,'cowfly'),(1,4,'gregfly'),(2,0,'gregup'),(3,0,'rule'),(4,0,'signc'),(5,0,'fall'),(6,0,'gpwait'),(7,0,'young'),(8,0,'flew'),(8,5,'cloudup'),(9,0,'never'),(10,0,'last'),(11,0,'jump'),(12,0,'swimroof'),(12,5,'swimcow'),(12,8,'teachfly'),(13,0,'homework'),(14,0,'there'),(14,4,'letterc'),
 (15,0,'wrong'),(16,0,'bird'),(17,0,'shoe'),(17,3,'cowfall'),(18,0,'early'),(19,0,'townsky'),(20,0,'scream'),(20,2,'nobody'),(21,0,'tobell'),(21,6,'headhit'),(22,0,'dong_'),(23,0,'umb'),(23,1,'umbopen'),(24,0,'flowers'),(25,0,'lands'),(25,2,'except_'),(26,0,'slow'),(26,5,'slow2'),(27,0,'reading'),(28,0,'ask'),(29,0,'says'),(29,5,'milk'),(30,0,'rule2'),(30,6,'bring'),(31,0,'again'),(31,5,'milkcloud')]
@@ -54,7 +54,7 @@ def junk(L,seed=5):
 def open_():
     square();h=captain();X=[folk(0,(-1.05,1.1,0),.1),folk(1,(1.05,1.1,0),-.1),folk(4,(-1.9,2.2,0),.2),folk(2,(1.7,2.3,0),-.2)];J=junk([(-2.4,3.2,.45),(2.0,3.4,.7),(-.6,2.4,.4),(.7,1.5,.8)]);c=S_(((-.4,-3.7,.8),(0,0,1.15)),((.1,-4.6,.6),(0,0,1.95)),32)
     def u(k,t,T):
-        a=ease((T-1.15)/1.0);J(T,-1.7*a);h.r.location.z=1.05*a;h.r.rotation_euler=(.12*a*sin(T*2),.22*a*sin(T*1.8),0);h.pose((.4,1.5+.4*sin(T*6)),(.4,1.5-.4*sin(T*6)),.4*a*sin(T*4),-.4*a*sin(T*4));say(h,'K',T,'shock' if a<.6 else 'joy')
+        a=ease((T-.95)/.8);J(T,-1.7*a);h.r.location.z=1.05*a;h.r.rotation_euler=(.12*a*sin(T*2),.22*a*sin(T*1.8),0);h.pose((.4,1.5+.4*sin(T*6)),(.4,1.5-.4*sin(T*6)),.4*a*sin(T*4),-.4*a*sin(T*4));say(h,'K',T,'shock' if a<.6 else 'joy')
         for i,p in enumerate(X): hover(p,T,i,a,'shock' if a<.5 else 'joy');p.r.location.z=(.7+.45*(i%3))*a*1.4+.15*a*sin(T*1.3+i)
         c(k,T)
     return u
@@ -63,14 +63,14 @@ def over():
     def u(k,t,T): J(T,-1.2*k);[hover(p,T,i) for i,p in enumerate(X)];c(k,T)
     return u
 def cars():
-    square();e=[emp((x,y,z),None,(.15*(-1)**i,.2,-pi/2+.25*i)) for i,(x,y,z) in enumerate(((-.5,.6,1.4),(1.5,2.6,2.6),(-1.8,3.0,3.1)))];[setattr(put(one(lambda:car(i)),0,0,-.4,0,1.15),'parent',q) for i,q in enumerate(e)];p=folk(2,(0,0,-.1));p.r.parent=e[0];p.r.location=(0,-.15,.25);p.r.rotation_euler=(0,0,pi/2);c=S_(((.2,-4.2,.5),(0,0,1.8)),((-.2,-3.8,.6),(0,0,1.95)),32)
+    square();e=[emp((x,y,z),None,(.15*(-1)**i,.2,-pi/2+.25*i)) for i,(x,y,z) in enumerate(((.05,.8,1.3),(1.7,3.0,2.9),(-1.7,3.4,3.3)))];[setattr(put(one(lambda:car(i)),0,0,-.4,0,1.15),'parent',q) for i,q in enumerate(e)];p=folk(2,(0,0,-.1));p.r.parent=e[0];p.r.location=(0,-.15,.25);p.r.rotation_euler=(0,0,pi/2);c=S_(((.2,-4.6,.5),(0,0,1.75)),((-.2,-4.2,.6),(0,0,1.85)),28)
     def u(k,t,T): 
-        for i,q in enumerate(e): q.location.x+=0;q.location.z=(1.4,2.7,3.2)[i]+.15*sin(T*2+i);q.rotation_euler=(.14*sin(T*1.8+i),.16*sin(T*1.4+i),-pi/2+.3*k-.2*i)
+        for i,q in enumerate(e): q.location.x+=0;q.location.z=(1.3,2.9,3.3)[i]+.15*sin(T*2+i);q.rotation_euler=(.14*sin(T*1.8+i),.16*sin(T*1.4+i),-pi/2+.3*k-.2*i)
         p.sit((1.4,.1),(1.4,.1));p.face('shock',.6);c(k,T)
     return u
 def cowfly():
-    square();e,h=cow((0,0,.9),.5,1.1);h2=cow((-1.4,2.6,2.4),-.6,1.)[0];c=S_(((.2,-3.6,.8),(0,0,1.7)),((-.1,-3.0,.9),(0,0,1.85)),34)
-    def u(k,t,T): e.location.z=.8+.4*k+.08*sin(T*3);e.rotation_euler=(.25*sin(T*2),.35*sin(T*1.7),.5+.5*k);h.rotation_euler=(.2*sin(T*7),0,.2*sin(T*4));h2.rotation_euler=(.4*T,.3,-.6);c(k,T)
+    square();e,h=cow((0,.2,.9),.5,1.);h2=cow((-1.4,2.6,2.4),-.6,1.)[0];c=S_(((.2,-4.2,.7),(.05,0,1.6)),((-.1,-3.7,.8),(.08,0,1.75)),30)
+    def u(k,t,T): e.location.z=.8+.4*k+.08*sin(T*3);e.rotation_euler=(.25*sin(T*2),.35*sin(T*1.7),.45+.25*k);h.rotation_euler=(.2*sin(T*7),0,.2*sin(T*4));h2.rotation_euler=(.4*T,.3,-.6);c(k,T)
     return u
 def gregfly():
     square();g=greg((0,0,1.1));c=S_(((.2,-3.8,.9),(0,0,1.9)),((0,-3.2,1.0),(0,0,2.05)),36)

@@ -59,3 +59,7 @@ Emotional, never on one level: whispering, shouting, laughing, dry lines and a f
 
 ## Comments (owner's wish, 28 Dec 2026)
 Pick topics people argue about. Every episode: one opinion question in the middle, one two-sided question at the end (A or B, no obvious answer), and a pinned comment that takes a side. Never bait with false facts. Best fits, in order: D.B. Cooper style "did he survive?" mysteries; Lustig ("genius or criminal?"); KitKat ("who did it?"); Wheeler ("dumbest robber ever?"); golden toilet ("is it even art?"); China vs. USA.
+
+## Numbers, 29 Dec 2026
+YouTube views: Goldsboro 1182 (20 h), Cooper 1176 (23 h), Trump vs. world 566 and rising (15 h), Mona Lisa 89, Antwerp 48, Lego 3 (13 h, hardly shown at all). TikTok average watch time / finished: Trump 16.4 s / 4.8 %, Mona Lisa 14.8 s / 7.1 % (marked "not eligible for the For You feed"), Lego 8.9 s / 1.3 %, Antwerp 4.2 s / 0 %.
+Learned: danger, unsolved mysteries and what-if beat plain heists. Lego lost people early even with the new voice. Next: Max Headroom signal hijack 1987 (unsolved). Space uploads at least 5 hours apart.

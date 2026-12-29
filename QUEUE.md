@@ -52,7 +52,7 @@ Done: Antwerp, Mona Lisa, Alcatraz
 19. [ ] The lemon juice bank robber: McArthur Wheeler 1995, thought juice made him invisible to cameras; armed robbery, so no jokes about the staff
 20. [ ] The golden toilet, Blenheim Palace 2019: gone in about five and a half minutes, never recovered; two men jailed 2025
 21. [ ] The maple syrup heist, Quebec 2011-12: about 3,000 t, worth almost 18 million dollars, barrels refilled with water; ringleader 8 years
-22. [rendering] China vs. USA ("Who would win?" part 3), scenario, folder episodes/usa_china, cheeky acted voice
+22. [x] China vs. USA ("Who would win?" part 3), scenario, folder episodes/usa_china, cheeky acted voice
 23. [ ] Max Headroom signal hijack, Chicago 1987 (two TV stations in one evening, never solved): mystery in the Cooper style
 
 ## Voice (owner's wish, 28 Dec 2026)

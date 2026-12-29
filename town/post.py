@@ -21,7 +21,6 @@ for l in J['lines']:
         while k<len(w) and w[k][1]-w[i][1]<.17 and k-i<3 and len(' '.join(a for a,_ in w[i:k+1]))<15 and not re.search('[.!?,]$',w[k-1][0]): k+=1
         g.append((w[i][1],' '.join(a for a,_ in w[i:k])));i=k
     for a,(t,x) in enumerate(g): e=g[a+1][0] if a+1<len(g) else l['t1']+.12;WD.append((t-.04,e-.04,sprite(re.sub('[.,]$','',x).upper() if e_ in LOUD else re.sub('[.,]$','',x),(255,84,60) if e_ in LOUD and l['who']=='K' else CC[l['who']]),zz,1 if e_ in LOUD else 0))
-CUT={}
 def frame(i):
     a=cv2.imread(O+'frames/%05d.jpg'%i);a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)/255;a=np.clip(a+.55*(a-cv2.GaussianBlur(a,(0,0),1.5)),0,1)
     s=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA);l=s.max(2,keepdims=True);b=cv2.GaussianBlur(s*np.clip((l-.80)/.2,0,1),(0,0),9);a=1-(1-a)*(1-np.clip(cv2.resize(b,(W,H)),0,1)*.22)
@@ -43,7 +42,7 @@ def frame(i):
     t=i/24
     for t0,t1,s,zz,jt in WD:
         if t0<=t+1e-6<t1:
-            x=min(1,(t-t0)/.10+.25);z=min(zz,1000/s.shape[1])*(.82+.18*(1+2.2*(x-1)**3+1.2*(x-1)**2));o=cv2.resize(s,None,fx=z,fy=z,interpolation=cv2.INTER_LINEAR);h,w=o.shape[:2];w=min(w,W);o=o[:,:w];y0=int(1290-h/2+jt*4*np.sin(i*2.7));x0=int(np.clip((W-w)//2+jt*5*np.sin(i*3.9),0,W-w));r=a[y0:y0+h,x0:x0+w];r*=1-o[...,3:];r+=o[...,:3]
+            x=min(1,(t-t0)/.10+.25);z=min(zz,1000/s.shape[1])*(.82+.18*(1+2.2*(x-1)**3+1.2*(x-1)**2));o=cv2.resize(s,None,fx=z,fy=z,interpolation=cv2.INTER_LINEAR);h,w=o.shape[:2];w=min(w,W);o=o[:,:w];y0=int(capy(t0,t1)-h/2+jt*4*np.sin(i*2.7));x0=int(np.clip((W-w)//2+jt*5*np.sin(i*3.9),0,W-w));r=a[y0:y0+h,x0:x0+w];r*=1-o[...,3:];r+=o[...,:3]
     return (np.clip(a,0,1)*255+.5).astype(np.uint8).tobytes()
 Q=importlib.import_module(n+'_shots');import glob,random
 CT=[]
@@ -51,6 +50,9 @@ for c in sorted((json.load(open(f)) for f in glob.glob(O+'cut_*.json')),key=lamb
     r=random.Random(c['a']);e=EM.get(c['line'],'plain')
     if c['a']>0: CT.append((c['a'],'punch' if e in('sad','cry','warm','low','sigh') else r.choice(('whip','whip','tilt','zoom','punch')),r.choice((-1,1))))
     if c['cut'] and c['emo'] not in('sad','cry','warm','low'): CT.append((c['cut'],'punch',1))
+CY=getattr(Q,'CAPY',{});CA=sorted((c['a'],c['shot']) for c in (dict(json.load(open(f)),shot=os.path.basename(f)[4:-5]) for f in glob.glob(O+'cut_*.json')))
+def capy(t0,t1):                                                             # words move up or down in shots with a sign to read
+    m=(t0+t1)*12;return CY.get(([b for a,b in CA if a<=m] or [''])[-1],1290)
 if __name__=='__main__':
     if len(sys.argv)>2: cv2.imwrite(O+'post.jpg',cv2.resize(np.hstack([np.frombuffer(frame(int(k)),np.uint8).reshape(H,W,3) for k in sys.argv[2:]]),None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA));sys.exit()
     r=subprocess.run(['ffmpeg','-hide_banner','-i',O+'mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;g=-14-float(re.findall(r'I:\s+(-[\d.]+) LUFS',r)[-1])

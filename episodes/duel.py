@@ -126,3 +126,22 @@ def flg(k,p=None,s=1.,h=1.5):
     if k!='ru': return _flg1(k,p,s,h)
     e=emp((0,0,0),p);e.scale=(s,)*3;cyl((0,0,h/2),.028,h,STEEL(),e);sph((0,0,h+.02),.05,G(),e,seg=12);f=emp((0,0,h-.30),e);[box((.42,0,z),(.84,.02,.187),m,f,bev=0) for z,m in((.187,FW_()),(0,FB_()),(-.187,FR_()))];return e,f
 CHT=lambda:mat('cht',(1,.20,.12),.4,emit=2.4);INT=lambda:mat('int',(1,.52,.08),.4,emit=2.3)
+# ---------------------------------------------------------------- Japan
+NAT.update(jpn=('www',0))
+def jpn(loc,rz=0,mood='smirk',k=1.,gl=False):
+    """Japan: white jumper with the red sun, spiky anime hair, red and white headband"""
+    c=nat('jpn',loc,rz,mood,k);H=c.head;h=mat('jph',(.018,.016,.030),.4);sph((0,.06,.46),(.375,.335,.33),h,H,seg=36)
+    for x,y,z,a,b,L in((-.30,.02,.62,-.9,0,.34),(-.16,.0,.74,-.45,0,.40),(.02,.0,.80,.05,0,.44),(.20,.0,.74,.55,0,.40),(.32,.04,.60,1.0,0,.32),(-.10,.20,.72,-.3,.8,.36),(.14,.22,.70,.4,.8,.36)):
+        e=emp((x,y,z),H);e.rotation_euler=(-b,a,0);lathe([(.15,-.12),(.13,.05),(.07,.22),(.004,L)],h,e,14)
+    for i in range(5): e=emp((-.24+.12*i,-.27,.60),H);e.rotation_euler=(2.55,.22*(i-2),0);lathe([(.085,-.06),(.075,.05),(.003,.20)],h,e,12)
+    tor((0,.02,.50),.392,.036,WHT(),H);disc((0,-.415,.50),.055,FR_(),H,th=.03);disc((0,-.268,.86),.125,JM('r',REDC),c.body);c.gl=shades(H,gl);return c
+def warship(p=None,k=1.,c=(.36,.40,.44)):
+    """generic modern warship, bow toward -y"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;m=mat('wsp%d'%int(c[0]*99),c,.5);d=mat('wsd',(.12,.13,.15),.6)
+    V=[(-.28,1.5,0),(.28,1.5,0),(.30,-.7,0),(0,-1.55,0),(-.30,-.7,0),(-.36,1.55,.34),(.36,1.55,.34),(.38,-.8,.36),(0,-1.95,.46),(-.38,-.8,.36)];me=bpy.data.meshes.new('ws');me.from_pydata(V,[],[(0,1,6,5),(1,2,7,6),(2,3,8,7),(3,4,9,8),(4,0,5,9),(5,6,7,8,9),(4,3,2,1,0)]);me.materials.append(m);o=bpy.data.objects.new('ws',me);lib.S.collection.objects.link(o);o.parent=e
+    box((0,-.10,.52),(.44,.80,.36),m,e,bev=.04);box((0,-.28,.80),(.34,.36,.24),m,e,bev=.04);box((0,-.465,.82),(.28,.02,.07),d,e,bev=0);cap((0,-.1,.9),(0,-.1,1.45),.03,d,e);box((0,-.1,1.30),(.30,.04,.05),d,e,bev=0);box((0,.55,.50),(.26,.30,.32),d,e,bev=.03);sph((0,-1.05,.46),(.11,.13,.10),m,e,seg=14);cap((0,-1.1,.50),(0,-1.48,.56),.022,d,e);return e
+def sushi(p=None,k=1.,face=True):
+    """salmon sushi with a face"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;r=mat('rice',(.94,.93,.88),.8,noise=30);s=mat('slm',(1,.32,.12),.35);box((0,0,.20),(.92,.50,.38),r,e,bev=.16);box((0,0,.45),(1.06,.56,.16),s,e,bev=.07);[box((x,0,.535),(.03,.50,.012),mat('sll',(1,.72,.55),.4),e,bev=0,rot=(0,0,.35)) for x in(-.32,-.10,.12,.34)]
+    if face: [(sph((d*.17,-.25,.25),(.075,.04,.09),mat('eyew',(.95,.95,.95),.12),e,seg=16),sph((d*.17-.0,-.285,.25),(.035,.02,.045),BLK(),e,seg=12)) for d in(-1,1)];tube([(-.07,-.262,.13),(0,-.268,.10),(.07,-.262,.13)],.014,BLK(),e)
+    return e

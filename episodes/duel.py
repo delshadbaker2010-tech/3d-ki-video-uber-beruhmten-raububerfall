@@ -55,3 +55,47 @@ def seaday(amp=.07): W_((.22,.44,.80),1.,(.80,.88,.95));clouds(24,9,6,(.96,.96,.
 def night_(): W_((.02,.04,.10),.8,(.10,.12,.22));light((-3,-4,6),(0,1,1),420,.8,(.65,.80,1));light((3,-3,3),(0,1,1),220,.8,(1,.75,.55));return Sea(cy=10,w=46,d=44,amp=.09,col=(.01,.05,.10))
 def flash_(x=.6,n=1100): return light((x,-2.4,2.4),(0,.7,1.4),0,.2)
 GRT=lambda:mat('grt',(.35,.68,1),.4,emit=2.2);TRT=lambda:mat('trt',(1,.16,.14),.4,emit=2.4)
+# ---------------------------------------------------------------- Korea
+def disc(loc,r,m,p=None,a0=0,a1=2*pi,th=.012,n=32):
+    P=[(r*cos(a0+(a1-a0)*i/n),r*sin(a0+(a1-a0)*i/n)) for i in range(n+1)];k=n+1;me=bpy.data.meshes.new('ds');me.from_pydata([(x,-th/2,z) for x,z in P]+[(x,th/2,z) for x,z in P],[],[tuple(range(k)),tuple(range(2*k-1,k-1,-1))]);me.materials.append(m);o=bpy.data.objects.new('ds',me);lib.S.collection.objects.link(o);o.location=loc;o.parent=p;return o
+def taeg(loc,r,p=None,rot=-.55):
+    e=emp(loc,p);e.rotation_euler=(0,rot,0);R=FR_();B=FB_();disc((0,0,0),r,R,e,0,pi);disc((0,0,0),r,B,e,pi,2*pi);disc((-r/2,-.008,0),r/2,R,e);disc((r/2,-.008,0),r/2,B,e);return e
+_flg0=flg
+def flg(k,p=None,s=1.,h=1.5):
+    if k not in('kr','kp','cn','jp','in'): return _flg0(k,p,s,h)
+    e=emp((0,0,0),p);e.scale=(s,)*3;cyl((0,0,h/2),.028,h,STEEL(),e);sph((0,0,h+.02),.05,G(),e,seg=12);f=emp((0,0,h-.30),e);w=FW_();r=FR_();b=FB_();k_=BLK();y=mat('fly',(1,.72,.03),.6,emit=.25)
+    if k=='kr':
+        box((.42,0,0),(.84,.02,.56),w,f,bev=0);taeg((.42,-.016,0),.135,f)
+        for x,z,a in((.17,.17,.6),(.67,.17,-.6),(.17,-.17,-.6),(.67,-.17,.6)): q=emp((x,-.014,z),f);q.rotation_euler=(0,a+pi/2,0);[box((0,0,.032*i),(.12,.012,.018),k_,q,bev=0) for i in(-1,0,1)]
+    elif k=='kp': [box((.42,0,z),(.84,.02,h_),m,f,bev=0) for z,h_,m in((.235,.09,b),(.175,.03,w),(0,.32,r),(-.175,.03,w),(-.235,.09,b))];disc((.30,-.014,0),.125,w,f);star((.30,-.024,0),.115,r,f)
+    elif k=='cn': box((.42,0,0),(.84,.02,.56),r,f,bev=0);star((.16,-.014,.12),.095,y,f);[star((x,-.014,z),.035,y,f) for x,z in((.31,.21),(.36,.14),(.36,.05),(.31,-.02))]
+    elif k=='jp': box((.42,0,0),(.84,.02,.56),w,f,bev=0);disc((.42,-.014,0),.165,r,f)
+    elif k=='in': [box((.42,0,z),(.84,.02,.187),m,f,bev=0) for z,m in((.187,mat('flo',(1,.38,.03),.7,emit=.12)),(0,w),(-.187,mat('fln',(.02,.35,.05),.7,emit=.12)))];tor((.42,-.014,0),.075,.010,b,f,(pi/2,0,0));[cap((.42,-.014,0),(.42+.075*cos(a),-.014,.075*sin(a)),.004,b,f) for a in[i*pi/6 for i in range(12)]]
+    return e,f
+NAT.update(skr=('www',0),nkr=('hrh',0))
+def skr(loc,rz=0,mood='smirk',k=1.,gl=False):
+    """South Korea: white jumper with the red and blue circle, pastel hair and headphones"""
+    c=nat('skr',loc,rz,mood,k);H=c.head;h=mat('skh',(.62,.30,.75),.45);sph((0,.055,.46),(.375,.335,.33),h,H,seg=36);[sph((-.24+.12*i,-.17,.64+.03*sin(i*.8)),(.10,.17,.10),h,H,rot=(.45,.15*(i-2),.25)) for i in range(5)];taeg((0,-.268,.86),.125,c.body);d=mat('hps',(.03,.03,.04),.35);tor((0,.03,.44),.415,.035,d,H,(pi/2,0,0));[(cyl((x*.40,.03,.40),.115,.10,d,H,(0,pi/2,0),bev=.03),cyl((x*.455,.03,.40),.07,.02,mat('hpn',(.2,.8,1),.4,emit=2),H,(0,pi/2,0))) for x in(-1,1)];c.gl=shades(H,gl);return c
+def nkr(loc,rz=0,mood='smirk',k=1.,gl=False):
+    """North Korea: blue and red jumper with a star, big peaked cap (no resemblance to any leader)"""
+    c=nat('nkr',loc,rz,mood,k);H=c.head;hair0(H,mat('nkh',(.02,.012,.008),.5));g=mat('pkc',(.16,.20,.08),.75);cyl((0,.03,.56),.375,.14,mat('pkb',(.55,.02,.02),.6),H,bev=.02);cyl((0,.02,.71),.40,.15,g,H,r2=.56,bev=.03);cyl((0,.02,.80),.56,.05,g,H,bev=.02);sph((0,-.31,.50),(.26,.16,.03),BLK(),H,rot=(.25,0,0));star((0,-.52,.72),.075,G(),H);disc((0,-.262,.84),.125,JM('w',WHC),c.body);star((0,-.275,.84),.115,JM('r',REDC),c.body);c.gl=shades(H,gl);return c
+def tballoon(p=None,k=1.,c=(.90,.90,.92)):
+    """balloon with a rubbish bag"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;m=mat('bln%d'%int(c[1]*99),c,.25,emit=.05);sph((0,0,.62),(.30,.30,.37),m,e,seg=28);sph((0,0,.24),(.04,.04,.04),m,e,seg=10);cap((0,0,.24),(0,0,-.10),.007,WHT(),e);b=mat('tbg',(.05,.055,.06),.35);sph((0,0,-.28),(.18,.17,.18),b,e,seg=18);sph((0,0,-.09),(.05,.05,.07),b,e,seg=10);r=random.Random(int(k*99));[box((r.uniform(-.14,.14),r.uniform(-.16,-.05),-.18+r.uniform(-.05,.08)),(.08,.06,.05),mat('tr%d'%i,q,.7),e,bev=.01,rot=(r.random()*3,r.random()*3,0)) for i,q in enumerate(((.80,.70,.40),(.65,.10,.08),(.10,.40,.65)))];return e
+def biplane(p=None,k=1.):
+    """old generic biplane, nose toward -y"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;w=mat('bpw',(.58,.38,.18),.8,noise=6);g=mat('bpg',(.20,.24,.10),.8);o=lathe([(.01,-1.0),(.22,-.95),(.27,-.6),(.27,.1),(.18,.8),(.07,1.4),(.01,1.45)],g,e,24);o.rotation_euler=(-pi/2,0,0);[box((0,-.35,z),(L,.46,.04),w,e,bev=.015) for z,L in((.52,3.1),(-.14,2.5))];[cap((x,y,-.14),(x,y,.52),.02,w,e) for x in(-1.05,-.55,.55,1.05) for y in(-.50,-.20)];[cap((x,-.35,-.14),(x*1.9 if abs(x)<.6 else x*.52,-.35,.52),.008,BLK(),e) for x in(-1.05,-.55,.55,1.05)];box((0,1.25,.06),(1.0,.30,.03),w,e,bev=.01);box((0,1.30,.28),(.03,.30,.46),w,e,bev=.01);[cyl((x,-.55,-.52),.15,.08,BLK(),e,(0,pi/2,0),bev=.02) for x in(-.35,.35)];[cap((x*.6,-.45,-.15),(x,-.55,-.52),.022,DST(),e) for x in(-.35,.35)];q=emp((0,-1.02,0),e);box((0,0,0),(1.15,.03,.11),w,q,bev=.02);sph((0,0,0),(.07,.09,.07),BLK(),q,seg=12);return e,q
+def cannon(p=None,k=1.):
+    """generic long gun, barrel toward -y and up"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;g=mat('cng',(.17,.21,.09),.75);box((0,.3,.42),(.8,1.6,.34),g,e,bev=.06);[box((d*.44,.3,.30),(.22,1.8,.50),DST(),e,bev=.14) for d in(-1,1)];b=emp((0,.1,.72),e);b.rotation_euler=(-.55,0,0);cap((0,0,0),(0,-1.9,0),.075,g,b);cyl((0,-1.9,0),.11,.22,g,b,(pi/2,0,0),bev=.02);box((0,.1,0),(.42,.6,.32),g,b,bev=.05);fl=sph((0,-2.25,0),(.24,.40,.24),mat('mzf',(1,.62,.15),.4,emit=9),b,seg=14);return e,b,fl
+def skyline(n=26,seed=3,y=3.,w=7.,lit=False,h=(1.,3.2)):
+    r=random.Random(seed);A=[];wn=mat('cwl',(1,.80,.42),.4,emit=2.4) if lit else mat('cwd',(.35,.60,.80),.1,emit=.08)
+    for i in range(n):
+        x=-w/2+w*((i*.618)%1);yy=y+.35*(i%5)+r.uniform(0,.2);H=r.uniform(*h);b=r.uniform(.38,.62);box((x,yy,H/2),(b,.4,H),mat('cb%d'%(i%4),((.35,.42,.52),(.52,.50,.48),(.28,.33,.42),(.60,.58,.56))[i%4] if not lit else ((.05,.06,.10),(.07,.07,.10),(.04,.05,.09),(.06,.05,.08))[i%4],.6),None,bev=.01)
+        for zz in range(int(H/.24)-1):
+            for xx in(-1,0,1):
+                if r.random()<(.55 if lit else .95): A.append(box((x+xx*b*.29,yy-.205,.26+.24*zz),(b*.17,.012,.12),wn,None,bev=0))
+    return A
+def wire(y,x0=-2.4,x1=2.4,h=1.15):
+    m=STEEL();n=9;[cap((x0+(x1-x0)*i/(n-1),y,0),(x0+(x1-x0)*i/(n-1),y,h),.028,m) for i in range(n)];[cap((x0,y,h*z),(x1,y,h*z),.009,m) for z in(.25,.5,.75,.97)];tube([(x0+(x1-x0)*i/90,y+.10*cos(i*1.1),h+.10+.10*sin(i*1.1)) for i in range(91)],.008,m)
+SKT=lambda:mat('skt',(.45,.72,1),.4,emit=2.2);NKT=lambda:mat('nkt',(1,.16,.14),.4,emit=2.4);NVT=lambda:mat('dkb2',(.01,.09,.50),.5,emit=.3)

@@ -81,4 +81,10 @@ Next: Germany vs. France, then Argentina vs. England (football only), Canada vs.
 [x] Germany vs. France (episodes/ger_fra): Versailles 1871/1919 as the hook, jet break-up, friendship treaty
 [x] Argentina vs. England, football only (episodes/arg_eng): Hand of God as the hook, 1966 carpet, 2026 semi-final 2:1
 [x] USA vs. Mexico (episodes/usa_mexico): the stolen wooden leg as the hook, 1848, gold nine days earlier, the river that moved
+[on hold] Australia vs. New Zealand (episodes/aus_nzl): voice, scenes, sound done, not rendered (owner prefers war scenarios)
 [rendering] Canada vs. Denmark (episodes/can_den): the whisky war over Hans Island, 1984-2022
+
+## Owner's wish, 30 Dec 2026 (clear format)
+Country videos = "if they had a war, who would win?" for countries that are at odds (like Russia vs. USA, China vs. USA). Rounds: soldiers, tanks, air, sea, secret weapon, friends, twist, one short serious line, open question. NOT funny rivalry history (whisky war, underarm ball).
+[in work] Greece vs. Turkey (episodes/gre_tur)
+Next: North vs. South Korea, China vs. Japan, China vs. India, Morocco vs. Algeria.

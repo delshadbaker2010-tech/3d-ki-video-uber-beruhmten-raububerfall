@@ -50,7 +50,7 @@ def c_money():
         cross_(a);a.idle(1.);a.mouth('grin' if t>2.3 else 'smirk');sg.scale=(1 if t>3.65 else .001,)*3;b.pose(la=(.3,.1),ra=(1.2,.7),le=.4,re=1.2,brow=.7,look=(-.8,.2));b.idle(1.);titles(T,t);camh(mix(mix((1.0,-1.5,.45),(0,-2.7,1.6),ease(t/1.8)),(0,-2.55,2.15),ease((t-2.2)/.6)),(0,.8,mix(1.15,1.46,ease(t/1.8))),26,t,.009+.04*math.exp(-abs(t-2.4)*8))
     return u
 def d_sea():
-    s=seaday(.07);A=[carrier(None,.62),carrier(None,.62)];a=gbr((.1,-.25,.62),0,'smirk',.62);a.root.parent=A[0];T=[(big('ROUND 2',(0,.5,2.90),.36,RDK(),.02),.05,1.60),(big('2 GIANT CARRIERS!',(0,.5,2.90),.215,RDK(),.03),2.55,99)]
+    s=seaday(.07);A=[carrier(None,.62),carrier(None,.62)];a=gbr((.1,-.25,.62),0,'smirk',.62);a.root.parent=A[0];T=[(big('ROUND 2',(-.50,.5,1.80),.22,RDK(),.02),.05,1.60),(big('2 GIANT CARRIERS!',(0,.5,2.90),.215,RDK(),.03),2.55,99)]
     def u(p,t):
         s.set(t)
         for i,(o,x,y) in enumerate(zip(A,(-.62,.92),(2.0,3.2))): o.location=(x,y+7*(1-ease((t-.7-.9*i)/1.2))-.12*t,.05+.03*sin(t*2+i));o.rotation_euler=(.015*sin(t*2+i),.02*sin(t*1.6+i),0)
@@ -61,14 +61,14 @@ def d_zero():
     def u(p,t): s.set(t);D.location=(0,1.0,.04*sin(t*3));D.rotation_euler=(.05*sin(t*3),.09*sin(t*2.3),.15*sin(t*1.5));b.pose(la=(.8,.6),ra=(.8,.6),le=.6,re=.6,brow=.6);b.idle(1.);b.mouth('flat');titles(T,t);camh(mix((.9,-1.7,1.5),(0,-2.4,1.1),ease(p)),(0,.8,1.18),27,t,.007)
     return u
 def _cl(n=9): return [sph((0,0,-9),(1,1,1),mat('cl2',(.95,.96,.98),1),None,seg=14) for _ in range(n)]
-def _cm(C,t,v=9): [(setattr(o,'location',((-1.9 if i%2 else 1.9)+.5*sin(i*3),9-((i*1.7+t*v)%13),.3+.25*(i%4))),setattr(o,'scale',(.5,.8,.26))) for i,o in enumerate(C)]
+def _cm(C,t,v=9): [(setattr(o,'location',((-2.2 if i%2 else 2.2)+.5*sin(i*3),9.5-((i*1.7+t*v)%8.5),.3+.25*(i%4))),setattr(o,'scale',(.5,.8,.26))) for i,o in enumerate(C)]
 def _sky(): W_((.12,.34,.80),1.,(.75,.86,.98));clouds(30,8,5,(.97,.97,.98));light((-4,-5,7),(0,2,1),900,.8,(1,.93,.82));light((3,-3,1),(0,2,1),240,1,(.6,.8,1))
 def e_f16():
     _sky();C=_cl();J=[(jet(None,.86 if i==0 else .42),((0,1.3,1.05),(-1.0,2.7,1.5),(1.0,2.7,1.5),(-.75,3.6,2.1),(.75,3.6,2.1))[i],i) for i in range(5)];a=agn((0,.10,.16),0,'grin',.68);a.root.parent=J[0][0];T=[(big('ROUND 3',(0,.6,2.96),.36,RDK(),.02),.05,2.10),(big('NEW F-16s!',(0,.6,2.96),.32,NV2(),.03),3.10,4.10),(big('RESPECT!',(0,.6,2.96),.34,RDK(),.03),4.62,99)]
     def u(p,t):
         _cm(C,t)
-        for o,(x,y,q),i in J: k=ease((t-(1.9 if i==0 else 2.9)-.12*i)/.6);o.location=(x+.06*sin(t*3+i),mix(-4.5,y,k),q+.05*sin(t*4+i));o.rotation_euler=(-.08,.12*sin(t*2+i),0)
-        (yes(a) if t>3.0 and t<4.5 else a.pose(la=(.8,.3),ra=(2.3,-.5) if t>4.5 else (.8,.3),le=.5,re=1.5 if t>4.5 else .5,brow=.1));a.idle(1.);a.mouth('grin');titles(T,t);q=ease((t-1.8)/1.2);camh(mix((0,-2.7,.9),(0,-2.9,1.8),q),mix((0,2.0,1.9),(0,1.2,1.68),q),27,t,.014)
+        for o,(x,y,q),i in J: k=ease((t-(.10 if i==0 else 2.6)-.12*i)/.6);o.location=(x+.06*sin(t*3+i),mix(-4.5,y,k),q+.05*sin(t*4+i));o.rotation_euler=(-.08,.12*sin(t*2+i),0)
+        (yes(a) if t>3.0 and t<4.5 else a.pose(la=(.8,.3),ra=(2.3,-.5) if t>4.5 else (.8,.3),le=.5,re=1.5 if t>4.5 else .5,brow=.1));a.idle(1.);a.mouth('grin');titles(T,t);q=ease((t-.2)/1.4);camh(mix((0,-2.7,.9),(0,-2.9,1.8),q),mix((0,2.0,1.9),(0,1.2,1.68),q),27,t,.014)
     return u
 def e_stealth():
     W_((.03,.05,.14),.8,(.20,.20,.34));clouds(26,8,5,(.20,.22,.32));light((-4,-5,7),(0,2,1),600,.8,(.7,.82,1));light((3,-3,1),(0,2,1),260,1,(1,.6,.4));C=_cl();J=[(jet(None,.86 if i==0 else .42),((0,1.3,1.05),(-1.0,2.7,1.6),(1.0,2.7,1.6))[i],i) for i in range(3)];dk=mat('stl',(.035,.040,.050),.5)
@@ -78,8 +78,8 @@ def e_stealth():
     a=gbr((0,.10,.16),0,'smirk',.70);sg=shades(a.head,True);a.root.parent=J[0][0];T=[(big('BUT THE UK...',(0,.6,2.96),.26,GBT(),.02),.06,1.0),(big('STEALTH!',(0,.6,2.96),.38,WE(2.),.03),1.06,2.1),(big('+1000 AURA',(0,.6,2.96),.31,Y_(2.4),.03),2.18,99)]
     def u(p,t):
         _cm(C,t);r_=2*pi*ease((t-1.35)/.7)
-        for o,(x,y,q),i in J: k=ease((t-.75-.12*i)/.25);o.location=(x+.06*sin(t*3+i),y,mix(-5,q,k)+.05*sin(t*4+i));o.rotation_euler=(-.08,.12*sin(t*2+i)+(r_ if i==0 else 0),0)
-        cross_(a);a.idle(1.);sg.scale=(1 if t>2.1 else .001,)*3;titles(T,t);y=ease((t-2.0)/.3);camh(mix(mix((2.2,-1.4,.6),(0,-2.9,1.8),ease((t-.6)/1.)),(-.2,-1.9,1.55),y),mix((0,1.2,1.66),(0,1.2,1.92),y),27,t,.014)
+        for o,(x,y,q),i in J: k=ease((t-(.05 if i==0 else .85)-.12*i)/.25);o.location=(x+.06*sin(t*3+i),y,mix(-5,q,k)+.05*sin(t*4+i));o.rotation_euler=(-.08,.12*sin(t*2+i)+(r_ if i==0 else 0),0)
+        cross_(a);a.idle(1.);sg.scale=(1 if t>2.1 else .001,)*3;titles(T,t);y=ease((t-2.0)/.3);camh(mix(mix((1.6,-2.0,1.0),(0,-2.9,1.8),ease((t-.5)/1.)),(-.2,-1.9,1.55),y),mix((0,1.2,1.66),(0,1.2,1.92),y),27,t,.014)
     return u
 # ================================================================ PLOT TWISTS
 def g_win():

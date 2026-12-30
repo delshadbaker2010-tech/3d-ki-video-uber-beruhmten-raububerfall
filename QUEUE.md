@@ -89,7 +89,7 @@ Country videos = "if they had a war, who would win?" for countries that are at o
 [x] Greece vs. Turkey (episodes/gre_tur)
 [x] North vs. South Korea (episodes/nkr_skr): trash balloons and K-pop as the hook
 [x] China vs. India (episodes/chn_ind): no guns allowed at the border, the mountain is the final boss
-[in work] China vs. Japan (episodes/chn_jpn): China took back all the pandas
+[x] China vs. Japan (episodes/chn_jpn): China took back all the pandas
 [in work] Morocco vs. Algeria (episodes/mar_alg): lion against fennec, a football match cancelled over a shirt
 [in work] Egypt vs. Ethiopia (episodes/egy_eth): the Nile dam
 [in work] Spain vs. Morocco (episodes/esp_mar): the empty rock, World Cup together

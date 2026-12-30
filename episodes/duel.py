@@ -145,3 +145,31 @@ def sushi(p=None,k=1.,face=True):
     e=emp((0,0,0),p);e.scale=(k,)*3;r=mat('rice',(.94,.93,.88),.8,noise=30);s=mat('slm',(1,.32,.12),.35);box((0,0,.20),(.92,.50,.38),r,e,bev=.16);box((0,0,.45),(1.06,.56,.16),s,e,bev=.07);[box((x,0,.535),(.03,.50,.012),mat('sll',(1,.72,.55),.4),e,bev=0,rot=(0,0,.35)) for x in(-.32,-.10,.12,.34)]
     if face: [(sph((d*.17,-.25,.25),(.075,.04,.09),mat('eyew',(.95,.95,.95),.12),e,seg=16),sph((d*.17-.0,-.285,.25),(.035,.02,.045),BLK(),e,seg=12)) for d in(-1,1)];tube([(-.07,-.262,.13),(0,-.268,.10),(.07,-.262,.13)],.014,BLK(),e)
     return e
+# ---------------------------------------------------------------- Morocco (Atlas lion) and Algeria (fennec fox), the nicknames of their football teams
+def _shirt(c,m,m2=None):
+    f=_rad;o=lathe([(.01,.52)]+[(f(z)*1.045,z) for z in(.54,.62,.72,.82,.92,1.02,1.10)]+[(.10,1.17),(.01,1.18)],m,c.body,36);o.scale=(1,.87,1)
+    if m2: q=lathe([(f(z)*1.06,z) for z in(.80,.84,.88,.92,.96)],m2,c.body,36);q.scale=(1,.87,1)
+    for e in c.arm: cap((0,0,.0),(0,0,-.13),.092,m,e)
+def lion(loc,rz=0,mood='smirk',scale=1.05,gl=False):
+    """Morocco: Atlas lion with a big mane, red shirt and green star"""
+    f=mat('lif',(.80,.47,.16),.92,noise=22);w=FW();n=mat('lim',(.24,.085,.025),.95,noise=14);c,H=_beast(loc,rz,mood,scale,f,w);r=random.Random(3)
+    for q,(R,y,k,s) in enumerate(((.43,.10,15,.150),(.50,.20,17,.165))): [sph((R*cos(a)*1.0,y,.36+R*1.0*sin(a)),(s,.13,s),n,H,seg=16) for a in[2*pi*i/k+.2*q for i in range(k)]]
+    [sph((-.14+.07*i,-.12,.735),(.075,.13,.08),n,H,seg=14) for i in range(5)]
+    [sph((d*.075,-.285,.185),(.125,.115,.105),w,H,seg=28) for d in(-1,1)];sph((0,-.24,.10),(.15,.12,.08),w,H,seg=20);sph((0,-.405,.262),(.070,.042,.046),mat('lns',(.10,.035,.03),.35),H,seg=20)
+    [(sph((d*.27,-.03,.72),(.10,.06,.10),f,H,seg=20),sph((d*.27,-.08,.72),(.058,.03,.058),w,H,seg=14)) for d in(-1,1)];[cap((d*.13,-.385,.185+.028*j),(d*.33,-.36,.165+.055*j),.0045,w,H) for d in(-1,1) for j in(0,1)]
+    tube([(0,.22,.55),(.10,.42,.50),(.26,.50,.62),(.32,.48,.82)],.035,f,c.body);sph((.33,.475,.88),(.09,.09,.11),n,c.body,seg=14);_shirt(c,JM('mr',(.62,.012,.022)));g=mat('mgs',(.01,.34,.12),.6,emit=.1);star((0,-.30,.86),.12,g,c.body);c.gl=shades(H,gl);c.gl.location.y=-.03;return c
+def fennec(loc,rz=0,mood='smirk',scale=1.05,gl=False):
+    """Algeria: fennec fox with huge ears, green and white shirt with crescent and star"""
+    f=mat('fnf',(.86,.62,.34),.92,noise=22);w=FW();p=mat('fnp',(.86,.52,.42),.85);c,H=_beast(loc,rz,mood,scale,f,w)
+    for d in(-1,1): e=emp((d*.23,.05,.62),H);e.rotation_euler=(0,d*.36,0);a=lathe([(.02,-.05),(.15,.05),(.185,.20),(.14,.42),(.05,.62),(.005,.70)],f,e,22);a.scale=(1,.42,1);b=lathe([(.01,.02),(.10,.08),(.125,.21),(.09,.40),(.03,.56),(.004,.60)],p,e,18);b.scale=(1,.30,1);b.location=(0,-.045,0)
+    [sph((d*.19,-.20,.235),(.16,.13,.115),w,H,seg=22) for d in(-1,1)];lathe([(.15,-.02),(.115,.09),(.065,.17),(.02,.21)],w,H,20).rotation_euler=(pi/2+.10,0,0);H.children[-1].location=(0,-.24,.225);sph((0,-.455,.255),(.048,.040,.040),BLK(),H,seg=14)
+    [cap((d*.12,-.36,.19+.028*j),(d*.33,-.33,.165+.055*j),.0045,w,H) for d in(-1,1) for j in(0,1)]
+    tube([(0,.22,.55),(.14,.44,.52),(.32,.52,.70),(.36,.48,.95)],.085,f,c.body);sph((.365,.475,1.0),(.10,.10,.13),w,c.body,seg=14);_shirt(c,JM('aw',(.90,.90,.88)),JM('ag',(.01,.33,.12)));m=FR_();cres((-.03,-.30,.74),.085,m,c.body,.03);star((.035,-.31,.74),.048,m,c.body);c.gl=shades(H,gl);c.gl.location.y=-.03;return c
+_flg2=flg
+def flg(k,p=None,s=1.,h=1.5):
+    if k not in('ma','dz'): return _flg2(k,p,s,h)
+    e=emp((0,0,0),p);e.scale=(s,)*3;cyl((0,0,h/2),.028,h,STEEL(),e);sph((0,0,h+.02),.05,G(),e,seg=12);f=emp((0,0,h-.30),e);r=FR_();g=mat('flgn',(.01,.30,.09),.7,emit=.12)
+    if k=='ma': box((.42,0,0),(.84,.02,.56),r,f,bev=0);P=[(.42+.17*cos(pi/2+2*pi*i*2/5),-.018,.17*sin(pi/2+2*pi*i*2/5)) for i in range(6)];[cap(P[i],P[i+1],.013,g,f) for i in range(5)]
+    else: box((.21,0,0),(.42,.02,.56),g,f,bev=0);box((.63,0,0),(.42,.02,.56),FW_(),f,bev=0);cres((.40,-.016,0),.145,r,f);star((.49,-.024,0),.065,r,f)
+    return e,f
+MAT_=lambda:mat('mrt',(1,.14,.14),.4,emit=2.4);DZT=lambda:mat('dzt',(.15,1,.35),.4,emit=2.0)

@@ -210,3 +210,29 @@ def dam(p=None,k=1.,w=4.6,h=2.1):
     for i in range(n):
         x=-w/2+w*(i+.5)/n;me=bpy.data.meshes.new('dm');b=w/n*.49;P=[(-b,.0,0),(b,.0,0),(b,.9,0),(-b,.9,0),(-b,.62,h),(b,.62,h),(b,.9,h),(-b,.9,h)];me.from_pydata([(x+a,y,z) for a,y,z in P],[],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7),(3,2,1,0)]);me.materials.append(c);o=bpy.data.objects.new('dm',me);lib.S.collection.objects.link(o);o.parent=e;box((x+w/n/2,.60,h/2+.06),(.06,.66,h+.12),d,e,bev=.01)
     box((0,.74,h+.05),(w,.42,.10),d,e,bev=.01);[box((-w/2+.25+.5*i,.55,h+.16),(.04,.03,.14),d,e,bev=0) for i in range(int(w/.5))];wt=[box((-w/2+w*(i+.5)/n,.27,h/2),(w/n*.55,.05,h*1.02),W,e,bev=0,rot=(-.29,0,0)) for i in(3,4,5)];return e,wt
+# ---------------------------------------------------------------- Spain (bull) for Spain vs. Morocco
+def toro(loc,rz=0,mood='smirk',scale=.98,gl=False):
+    """Spain: chunky dark brown bull, short light horns, red shirt with a yellow band"""
+    f=mat('tof',(.075,.038,.024),.92,noise=22);w=mat('tow',(.62,.42,.31),.9,noise=18);hn=mat('toh',(.88,.80,.62),.4);c,H=_beast(loc,rz,mood,scale,f,w)
+    sph((0,-.27,.175),(.225,.17,.145),w,H,seg=32);[sph((d*.085,-.432,.215),(.034,.018,.026),mat('ton',(.05,.02,.018),.5),H,seg=14) for d in(-1,1)];r=tor((0,-.445,.145),.062,.011,G(),H,(pi/2-.2,0,0))
+    for d in(-1,1):
+        Q=[(d*(.22+.36*sin(q*1.35)),.02-.10*q,.56+.34*q*q) for q in[i/14 for i in range(15)]];[sph(q,(.085*(1-.75*i/14),)*3,hn if i>3 else mat('to2',(.30,.20,.13),.6),H,seg=14) for i,q in enumerate(Q)]
+        sph((d*.41,.05,.40),(.135,.045,.075),f,H,rot=(0,d*.25,0),seg=18)
+    [sph((-.12+.08*i,-.16,.70+.03*(i%2)),(.075,.10,.075),mat('toc',(.035,.017,.011),.95,noise=14),H,seg=14) for i in range(4)];tube([(0,.22,.50),(.12,.44,.44),(.30,.52,.36),(.42,.50,.18)],.024,f,c.body);sph((.43,.50,.13),(.06,.06,.09),mat('toc'),c.body,seg=12)
+    _shirt(c,mat('tsr',(.66,.012,.018),.85,noise=16))
+    for z in(.86,): q=lathe([(_rad(z-.09)*1.06,z-.09),(_rad(z)*1.07,z),(_rad(z+.09)*1.06,z+.09)],mat('tsy',(1,.60,.02),.8),c.body,36);q.scale=(1,.87,1)
+    c.gl=shades(H,gl);c.gl.location.y=-.02;return c
+_flg4=flg
+def flg(k,p=None,s=1.,h=1.5):
+    if k!='es': return _flg4(k,p,s,h)
+    e=emp((0,0,0),p);e.scale=(s,)*3;cyl((0,0,h/2),.028,h,STEEL(),e);sph((0,0,h+.02),.05,G(),e,seg=12);f=emp((0,0,h-.30),e);[box((.42,0,z),(.84,.02,w),m,f,bev=0) for z,w,m in((.21,.14,FR_()),(0,.28,mat('fly2',(1,.62,.02),.6,emit=.22)),(-.21,.14,FR_()))];return e,f
+SPT=lambda:mat('spt',(1,.66,.08),.4,emit=2.4)
+def submarine(p=None,k=1.):
+    """generic submarine, bow toward -y"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;m=mat('sbm',(.075,.085,.10),.38);d=mat('sbd',(.03,.034,.04),.5);sph((0,0,0),(.40,2.1,.40),m,e,seg=40);box((0,-.25,.52),(.24,.72,.50),m,e,bev=.09);[box((d_*.34,-.35,.58),(.44,.22,.04),m,e,bev=.015) for d_ in(-1,1)];cap((0,-.25,.7),(0,-.25,1.15),.028,d,e);box((0,-.29,1.15),(.09,.10,.06),d,e,bev=.01);[box((d_*.24,1.75,0),(.5,.26,.04),m,e,bev=.01) for d_ in(-1,1)];box((0,1.75,.24),(.04,.26,.5),m,e,bev=.01);[sph((d_*.10,-1.72,.17),(.05,.05,.03),mat('sbl',(1,.9,.5),.3,emit=3),e,seg=10) for d_ in(-1,1)];return e
+def casas(p=None,k=1.,lit=False,seed=2,n=11):
+    """little white seaside town"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;r=random.Random(seed);w=mat('csw',(.90,.86,.78),.85);t=mat('cst',(.62,.20,.08),.8);g=mat('csg',(1,.72,.30),.4,emit=3.2) if lit else mat('csb',(.08,.18,.28),.2)
+    for i in range(n):
+        x=-1.0+.40*(i%6)+.12*(i//6);y=.42*(i//6);h=.34+.34*r.random()+.18*(i//6);box((x,y,h/2),(.34,.34,h),w,e,bev=.01);q=cyl((x,y,h+.06),.27,.13,t,e,rot=(0,0,pi/4),v=4,r2=.03);[box((x+dx,y-.176,z),(.06,.01,.09),g,e,bev=0) for dx in(-.08,.08) for z in(h*.35,h*.72)]
+    box((.35,.55,.62),(.24,.24,1.24),w,e,bev=.01);cyl((.35,.55,1.33),.20,.24,t,e,rot=(0,0,pi/4),v=4,r2=.01);return e

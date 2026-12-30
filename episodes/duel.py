@@ -99,3 +99,30 @@ def skyline(n=26,seed=3,y=3.,w=7.,lit=False,h=(1.,3.2)):
 def wire(y,x0=-2.4,x1=2.4,h=1.15):
     m=STEEL();n=9;[cap((x0+(x1-x0)*i/(n-1),y,0),(x0+(x1-x0)*i/(n-1),y,h),.028,m) for i in range(n)];[cap((x0,y,h*z),(x1,y,h*z),.009,m) for z in(.25,.5,.75,.97)];tube([(x0+(x1-x0)*i/90,y+.10*cos(i*1.1),h+.10+.10*sin(i*1.1)) for i in range(91)],.008,m)
 SKT=lambda:mat('skt',(.45,.72,1),.4,emit=2.2);NKT=lambda:mat('nkt',(1,.16,.14),.4,emit=2.4);NVT=lambda:mat('dkb2',(.01,.09,.50),.5,emit=.3)
+# ---------------------------------------------------------------- mountains, helicopter, China vs. India
+def peak(loc,r=1.4,h=2.6,seed=1,snow_=.55,p=None):
+    """jagged mountain with a snow cap"""
+    R_=random.Random(seed);n=22;L=9;V=[];F=[];rk=mat('pkr',(.26,.24,.25),.95,noise=4);sn=mat('pks',(.88,.92,.98),.7,noise=8);J=[R_.uniform(.78,1.18) for _ in range(n)]
+    for l in range(L):
+        z=l/L;q=(1-z)**1.12
+        for i in range(n): a=2*pi*i/n;j=1+(J[i]-1)*(1-.3*z)+R_.uniform(-.07,.07);V.append((r*q*j*cos(a),r*q*j*sin(a),h*(z+R_.uniform(-.025,.025)*(l>0))))
+    V.append((0,0,h));f2=[]
+    for l in range(L-1):
+        for i in range(n): F.append((l*n+i,l*n+(i+1)%n,(l+1)*n+(i+1)%n,(l+1)*n+i));f2.append((l+.5)/L>snow_+.10*sin(i*2.1)+.05*sin(i*5.3))
+    for i in range(n): F.append(((L-1)*n+i,(L-1)*n+(i+1)%n,L*n));f2.append(True)
+    me=bpy.data.meshes.new('pk');me.from_pydata(V,[],F);me.materials.append(rk);me.materials.append(sn)
+    for q,b in zip(me.polygons,f2): q.material_index=int(b)
+    o=bpy.data.objects.new('pk',me);lib.S.collection.objects.link(o);o.location=loc;o.parent=p;return o
+def ridge(y=5.,n=7,w=9.,h=(2.4,4.2),seed=3): r=random.Random(seed);return [peak((-w/2+w*i/(n-1)+r.uniform(-.3,.3),y+r.uniform(-.6,.9),-.1),r.uniform(1.5,2.1),r.uniform(*h),seed*20+i) for i in range(n)]
+def alps(night=False):
+    if night: W_((.012,.018,.045),.6,(.05,.06,.12));light((-3,-4,6),(0,1,1),260,.9,(.6,.75,1))
+    else: W_((.10,.30,.78),1.,(.70,.84,.98));light((-4,-5,7),(0,2,1.4),900,.8,(1,.93,.82));light((4,-3,3),(0,2,1),220,1,(.6,.8,1))
+    box((0,10,-.06),(40,40,.1),mat('snf',(.84,.88,.95),.85,noise=6),None,bev=0)
+def heli(p=None,k=1.,m=None):
+    """generic helicopter, nose toward -x"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;m=m or mat('hlg',(.16,.24,.10),.6);sph((0,0,0),(.62,.34,.36),m,e,seg=28);sph((-.34,0,.05),(.32,.29,.27),mat('hlw',(.05,.09,.14),.05),e,seg=22);cap((.45,0,.08),(1.55,0,.20),.07,m,e);box((1.58,0,.38),(.20,.04,.42),m,e,bev=.01);[cap((-.45,d*.28,-.46),(.45,d*.28,-.46),.03,BLK(),e) for d in(-1,1)];[cap((x,d*.18,-.25),(x,d*.28,-.46),.02,BLK(),e) for x in(-.25,.25) for d in(-1,1)];cap((0,0,.3),(0,0,.52),.04,BLK(),e);q=emp((0,0,.53),e);[box((0,0,0),(2.5,.10,.02),BLK(),q,bev=0,rot=(0,0,a)) for a in(0,pi/2)];s=emp((1.60,-.05,.42),e);[box((0,0,0),(.42,.02,.05),BLK(),s,bev=0,rot=(0,a,0)) for a in(0,pi/2)];return e,q,s
+_flg1=flg
+def flg(k,p=None,s=1.,h=1.5):
+    if k!='ru': return _flg1(k,p,s,h)
+    e=emp((0,0,0),p);e.scale=(s,)*3;cyl((0,0,h/2),.028,h,STEEL(),e);sph((0,0,h+.02),.05,G(),e,seg=12);f=emp((0,0,h-.30),e);[box((.42,0,z),(.84,.02,.187),m,f,bev=0) for z,m in((.187,FW_()),(0,FB_()),(-.187,FR_()))];return e,f
+CHT=lambda:mat('cht',(1,.20,.12),.4,emit=2.4);INT=lambda:mat('int',(1,.52,.08),.4,emit=2.3)

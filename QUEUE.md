@@ -88,4 +88,5 @@ Next: Germany vs. France, then Argentina vs. England (football only), Canada vs.
 Country videos = "if they had a war, who would win?" for countries that are at odds (like Russia vs. USA, China vs. USA). Rounds: soldiers, tanks, air, sea, secret weapon, friends, twist, one short serious line, open question. NOT funny rivalry history (whisky war, underarm ball).
 [in work] Greece vs. Turkey (episodes/gre_tur)
 [in work] North vs. South Korea (episodes/nkr_skr): trash balloons and K-pop as the hook
-Next: China vs. Japan, China vs. India, Morocco vs. Algeria.
+[in work] China vs. India (episodes/chn_ind): no guns allowed at the border, the mountain is the final boss
+Next: China vs. Japan, Morocco vs. Algeria

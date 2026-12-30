@@ -91,4 +91,5 @@ Country videos = "if they had a war, who would win?" for countries that are at o
 [in work] China vs. India (episodes/chn_ind): no guns allowed at the border, the mountain is the final boss
 [in work] China vs. Japan (episodes/chn_jpn): China took back all the pandas
 [in work] Morocco vs. Algeria (episodes/mar_alg): lion against fennec, a football match cancelled over a shirt
-Next: Egypt vs. Ethiopia (Nile dam), Spain vs. Morocco, Venezuela vs. Guyana
+[in work] Egypt vs. Ethiopia (episodes/egy_eth): the Nile dam
+Next: Spain vs. Morocco, UK vs. Argentina

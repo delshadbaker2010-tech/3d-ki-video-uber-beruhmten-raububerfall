@@ -173,3 +173,40 @@ def flg(k,p=None,s=1.,h=1.5):
     else: box((.21,0,0),(.42,.02,.56),g,f,bev=0);box((.63,0,0),(.42,.02,.56),FW_(),f,bev=0);cres((.40,-.016,0),.145,r,f);star((.49,-.024,0),.065,r,f)
     return e,f
 MAT_=lambda:mat('mrt',(1,.14,.14),.4,emit=2.4);DZT=lambda:mat('dzt',(.15,1,.35),.4,emit=2.0)
+# ---------------------------------------------------------------- Egypt (pharaoh, nickname of the football team) and Ethiopia (Walia ibex, nickname of the football team)
+NAT.update(egy=('rwr',0))
+def egy(loc,rz=0,mood='smirk',k=1.,gl=False):
+    """Egypt: red, white and black jumper, striped gold and blue headdress"""
+    c=nat('egy',loc,rz,mood,k);H=c.head;g=mat('nmg',(.95,.60,.08),.32,.5);b=mat('nmb',(.02,.10,.42),.5)
+    sph((0,.055,.46),(.392,.350,.332),g,H,seg=40);[tube([(.398*cos(q)*sin(a),.055-.356*cos(a),.46+.338*sin(q)*sin(a)) for q in[pi*(.04+.92*i/16) for i in range(17)]],.013,b,H) for a in(.62,.86,1.10,1.36,1.62,1.9)]
+    for d in(-1,1):
+        e=emp((d*.375,.0,.20),H);e.rotation_euler=(0,-d*.10,0);[box((0,0,.20-.085*i),(.15+.012*i,.20,.080),g if i%2 else b,e,bev=.02) for i in range(7)]
+    tor((0,.015,.535),.378,.038,g,H);[sph((0,-.375-.02*i,.55+.055*i),(.032,.034,.04),b if i%2 else g,H,seg=12) for i in range(4)];cap((0,-.33,.02),(0,-.36,-.16),.036,b,H)
+    disc((0,-.268,.86),.105,mat('egd',(.85,.55,.08),.4,.4),c.body);star((0,-.280,.86),.075,JM('r',REDC),c.body);c.gl=shades(H,gl);return c
+def ibex(loc,rz=0,mood='smirk',scale=.98,gl=False):
+    """Ethiopia: Walia ibex with big ridged horns, green shirt with yellow and red bands"""
+    f=mat('ibf',(.36,.19,.085),.95,noise=24);w=mat('ibw',(.86,.78,.66),.95,noise=24);hn=mat('ibh',(.13,.085,.055),.6);c,H=_beast(loc,rz,mood,scale,f,w)
+    sph((0,-.25,.20),(.195,.19,.165),w,H,seg=30);sph((0,-.41,.285),(.090,.045,.045),mat('ibn',(.10,.05,.035),.5),H,seg=20);[sph((d*.40,.04,.42),(.150,.05,.070),f,H,rot=(0,d*.40,0),seg=20) for d in(-1,1)];lathe([(.005,-.34),(.045,-.22),(.075,-.06),(.06,.04)],f,H,16).location=(0,-.29,.05)
+    for d in(-1,1):
+        Q=[(d*(.13+.17*s),.02-.10*sin(s*2.4)+.42*s*s,.64+.62*sin(s*1.75)) for s in[i/22 for i in range(23)]];[sph(q,(.082*(1-.62*i/22),)*3,hn,H,seg=12) for i,q in enumerate(Q)];[tor(Q[i],.080*(1-.55*i/22),.016,hn,H,(.4+.05*i,0,0)) for i in range(2,20,3)]
+    _shirt(c,mat('ibs',(.01,.36,.10),.85,noise=16))
+    for z,m in((.92,mat('iby',(1,.66,.02),.8)),(.80,mat('ibr',(.72,.015,.02),.8))): q=lathe([(_rad(z-.055)*1.06,z-.055),(_rad(z)*1.07,z),(_rad(z+.055)*1.06,z+.055)],m,c.body,36);q.scale=(1,.87,1)
+    disc((0,-.292,.86),.088,mat('ibb',(.01,.14,.62),.6),c.body);star((0,-.302,.86),.072,mat('iby'),c.body);c.gl=shades(H,gl);return c
+_flg3=flg
+def flg(k,p=None,s=1.,h=1.5):
+    if k not in('eg','et'): return _flg3(k,p,s,h)
+    e=emp((0,0,0),p);e.scale=(s,)*3;cyl((0,0,h/2),.028,h,STEEL(),e);sph((0,0,h+.02),.05,G(),e,seg=12);f=emp((0,0,h-.30),e);M=(FR_(),FW_(),mat('flk',(.012,.012,.014),.7)) if k=='eg' else (mat('flgn',(.01,.30,.09),.7,emit=.12),mat('fly',(1,.72,.03),.6,emit=.25),FR_());[box((.42,0,z),(.84,.02,.187),m,f,bev=0) for z,m in zip((.187,0,-.187),M)]
+    if k=='eg': g=mat('egg',(.75,.48,.06),.4,.4);sph((.42,-.012,-.005),(.035,.012,.060),g,f,seg=12);[box((.42+d*.045,-.013,.012),(.055,.012,.075),g,f,bev=.01,rot=(0,d*.35,0)) for d in(-1,1)];sph((.42,-.014,.062),(.018,.012,.018),g,f,seg=10)
+    else: disc((.42,-.014,0),.125,FB_(),f);star((.42,-.022,0),.105,mat('fly'),f)
+    return e,f
+EGT=lambda:mat('egt',(1,.62,.10),.4,emit=2.4);ETT=lambda:mat('ett',(.20,1,.35),.4,emit=2.0)
+def pyramid(loc,k=1.):
+    m=mat('pyr',(.78,.54,.26),.9,noise=14);e=emp(loc);e.scale=(k,)*3;n=11
+    for i in range(n): s=2.2*(1-i/n);box((0,0,.14*i+.07),(s,s,.142),m,e,bev=.012)
+    return e
+def dam(p=None,k=1.,w=4.6,h=2.1):
+    """concrete gravity dam with spillways"""
+    e=emp((0,0,0),p);e.scale=(k,)*3;c=mat('dmc',(.52,.53,.54),.85,noise=7);d=mat('dmd',(.30,.31,.33),.8);W=mat('dmw',(.80,.92,1),.3,emit=.25);n=9
+    for i in range(n):
+        x=-w/2+w*(i+.5)/n;me=bpy.data.meshes.new('dm');b=w/n*.49;P=[(-b,.0,0),(b,.0,0),(b,.9,0),(-b,.9,0),(-b,.62,h),(b,.62,h),(b,.9,h),(-b,.9,h)];me.from_pydata([(x+a,y,z) for a,y,z in P],[],[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7),(3,2,1,0)]);me.materials.append(c);o=bpy.data.objects.new('dm',me);lib.S.collection.objects.link(o);o.parent=e;box((x+w/n/2,.60,h/2+.06),(.06,.66,h+.12),d,e,bev=.01)
+    box((0,.74,h+.05),(w,.42,.10),d,e,bev=.01);[box((-w/2+.25+.5*i,.55,h+.16),(.04,.03,.14),d,e,bev=0) for i in range(int(w/.5))];wt=[box((-w/2+w*(i+.5)/n,.27,h/2),(w/n*.55,.05,h*1.02),W,e,bev=0,rot=(-.29,0,0)) for i in(3,4,5)];return e,wt

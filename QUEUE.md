@@ -93,4 +93,5 @@ Country videos = "if they had a war, who would win?" for countries that are at o
 [in work] Morocco vs. Algeria (episodes/mar_alg): lion against fennec, a football match cancelled over a shirt
 [in work] Egypt vs. Ethiopia (episodes/egy_eth): the Nile dam
 [in work] Spain vs. Morocco (episodes/esp_mar): the empty rock, World Cup together
-Next: UK vs. Argentina
+[in work] UK vs. Argentina (episodes/uk_arg): penguin islands, 1982 part serious
+Next: check whether running conflicts are out before choosing more pairs

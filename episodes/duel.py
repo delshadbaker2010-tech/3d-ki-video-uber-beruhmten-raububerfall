@@ -236,3 +236,41 @@ def casas(p=None,k=1.,lit=False,seed=2,n=11):
     for i in range(n):
         x=-1.0+.40*(i%6)+.12*(i//6);y=.42*(i//6);h=.34+.34*r.random()+.18*(i//6);box((x,y,h/2),(.34,.34,h),w,e,bev=.01);q=cyl((x,y,h+.06),.27,.13,t,e,rot=(0,0,pi/4),v=4,r2=.03);[box((x+dx,y-.176,z),(.06,.01,.09),g,e,bev=0) for dx in(-.08,.08) for z in(h*.35,h*.72)]
     box((.35,.55,.62),(.24,.24,1.24),w,e,bev=.01);cyl((.35,.55,1.33),.20,.24,t,e,rot=(0,0,pi/4),v=4,r2=.01);return e
+# ---------------------------------------------------------------- UK and Argentina
+NAT.update(gbr=('bwb',0),agn=('sws',0))
+def gbr(loc,rz=0,mood='smirk',k=1.,gl=False):
+    """UK: blue jumper with a red and white cross badge, bowler hat"""
+    c=nat('gbr',loc,rz,mood,k);people.hat(c.head,mat('bwl',(.02,.02,.025),.6),kind='bowler');disc((0,-.268,.86),.115,WHT(),c.body);box((0,-.276,.86),(.19,.012,.045),JM('r',REDC),c.body,bev=0);box((0,-.276,.86),(.045,.012,.19),JM('r',REDC),c.body,bev=0);c.gl=shades(c.head,gl);return c
+def agn(loc,rz=0,mood='smirk',k=1.,gl=False):
+    """Argentina: sky blue and white stripes, golden sun, dark curls"""
+    c=nat('agn',loc,rz,mood,k);_curl(c.head);g=mat('sun_',(1,.62,.03),.4,emit=.4);disc((0,-.272,.86),.062,g,c.body);[cap((.075*cos(a),-.274,.86+.075*sin(a)),(.115*cos(a),-.274,.86+.115*sin(a)),.010,g,c.body) for a in[i*pi/6 for i in range(12)]];c.gl=shades(c.head,gl);return c
+def _curl(H):
+    m=mat('crl_',(.018,.012,.010),.6);r=random.Random(3)
+    for i in range(46):
+        a=r.uniform(0,6.28);e=r.uniform(.05,1.45);x,y,z=.36*cos(a)*cos(e),.05+.34*sin(a)*cos(e),.50+.27*sin(e)
+        if y<-.12 and z<.60: continue
+        sph((x,y,z),r.uniform(.085,.12),m,H,seg=12)
+_flg5=flg
+def flg(k,p=None,s=1.,h=1.5):
+    if k not in('gb','ar'): return _flg5(k,p,s,h)
+    e=emp((0,0,0),p);e.scale=(s,)*3;cyl((0,0,h/2),.028,h,STEEL(),e);sph((0,0,h+.02),.05,G(),e,seg=12);f=emp((0,0,h-.30),e)
+    if k=='ar': S_=mat('fls',(.22,.55,.92),.7,emit=.14);[box((.42,0,z),(.84,.02,.187),m,f,bev=0) for z,m in((.187,S_),(0,FW_()),(-.187,S_))];disc((.42,-.014,0),.07,mat('sun_',(1,.62,.03),.4,emit=.4),f)
+    else:
+        box((.42,0,0),(.84,.02,.56),mat('flb2',(.01,.04,.32),.7,emit=.10),f,bev=0);a=math.atan2(.56,.84);L=.985
+        for d in(-1,1): box((.42,-.012,0),(L,.004,.085),FW_(),f,bev=0,rot=(0,d*a,0));box((.42,-.015,0),(L,.004,.032),FR_(),f,bev=0,rot=(0,d*a,0))
+        for s_,m,y in((.17,FW_(),-.018),(.10,FR_(),-.021)): box((.42,y,0),(.84,.004,s_),m,f,bev=0);box((.42,y,0),(s_,.004,.56),m,f,bev=0)
+    return e,f
+GBT=lambda:mat('gbt',(.40,.66,1),.4,emit=2.2);AGT=lambda:mat('agt',(.30,.85,1),.4,emit=2.0)
+class Pingu:
+    """round little penguin facing -y"""
+    def __init__(s,loc,k=1.,rz=0,p=None,f=0):
+        s.loc=Vector(loc);s.f=f;e=s.root=emp(loc,p);e.scale=(k,)*3;e.rotation_euler=(0,0,rz);s.rz=rz;B=mat('pgb',(.018,.022,.035),.55);W=mat('pgw',(.93,.92,.88),.7);O=mat('pgo',(1,.38,.03),.5);b=s.body=emp((0,0,0),e)
+        sph((0,.02,.46),(.33,.29,.44),B,b,seg=28);sph((0,-.075,.42),(.265,.235,.365),W,b,seg=26);H=s.head=emp((0,0,.92),b);sph((0,0,0),(.255,.235,.235),B,H,seg=26);[sph((d*.095,-.075,-.012),(.115,.172,.135),W,H,seg=20) for d in(-1,1)]
+        s.eye=[sph((d*.098,-.232,.03),(.036,.022,.045),BLK(),H,seg=14) for d in(-1,1)];[sph((d*.098-.012,-.253,.048),.011,WHT(),H,seg=8) for d in(-1,1)];s.jaw=lathe([(.0,-.10),(.025,-.07),(.048,.0)],O,H,14);s.jaw.location=(0,-.25,-.055);s.jaw.rotation_euler=(-pi/2+.2,0,0);q=lathe([(.0,-.13),(.03,-.085),(.060,.0)],O,H,14);q.location=(0,-.25,-.030);q.rotation_euler=(-pi/2,0,0)
+        s.w=[]
+        for d in(-1,1): a=emp((d*.30,.02,.66),b);sph((d*.035,0,-.20),(.055,.12,.24),B,a,seg=16);s.w.append(a)
+        [sph((d*.13,-.10,.03),(.10,.15,.035),O,e,seg=14) for d in(-1,1)]
+    def go(s,t,hop=.0,wob=1.,flap=.3,op=0,look=0):
+        q=t*9+s.f;s.root.location=s.loc+Vector((0,0,hop*abs(sin(q))));s.body.rotation_euler=(0,.09*wob*sin(q),0);s.head.rotation_euler=(0,0,look);s.jaw.rotation_euler=(-pi/2+.2+.45*op,0,0)
+        for d,a in zip((-1,1),s.w): a.rotation_euler=(0,-d*(.25+flap*abs(sin(q*1.3))),0)
+        b=(t*.6+s.f)%2.6<.10;[setattr(e,'scale',(.036,.022,.006 if b else .045)) for e in s.eye]

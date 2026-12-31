@@ -105,10 +105,10 @@ episodes/kit.py holds the shared rounds (ring, soldiers, stealth jets, flowers, 
 [x] Germany vs. Japan (episodes/ger_jpn): early and late trains, America against America
 Owner's wish, 31 Dec afternoon (reference video: map with the countries filled with their flags): show the countries on a MAP in every country video. episodes/geomap.py = 3D board-game map, flags as slabs, figures and numbers on top, camera flies from country to country. First used in Germany vs. Japan.
 Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the FIXED style for every new country video: 3D flag map for the rounds, strategy flight over the map, partners lighting up on the map, funny scenes in between, slang, strategy + partners.
-[in work] Brazil vs. Argentina (episodes/bra_arg)
+[x] Brazil vs. Argentina (episodes/bra_arg)
 
 ## Work list, 31 Dec 2026 (owner: "make a list and work through it, there are many countries"; all with the 3D map)
-1. [in work] Brazil vs. Argentina
+1. [x] Brazil vs. Argentina
 2. [in work] Romania vs. Canada (owner's request)
 3. [ ] Italy vs. Spain
 4. [ ] Poland vs. Germany
@@ -129,3 +129,4 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 19. [ ] UK vs. Germany
 20. [ ] Finland vs. Sweden
 Skip while a real war or fighting between the two is going on; check that before each one.
+Learned from a comment (31 Dec): when a line is about everyone, say "soldier" and not one nationality.

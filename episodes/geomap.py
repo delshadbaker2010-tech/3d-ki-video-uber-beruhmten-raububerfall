@@ -24,6 +24,11 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
     elif k=='ro': [d.rectangle((W*i/3,0,W*(i+1)/3,H),fill=q) for i,q in enumerate(((0,43,127),(252,209,22),(206,17,38)))]
     elif k=='es': d.rectangle((0,0,W,H),fill=(198,11,30));d.rectangle((0,H/4,W,H*3/4),fill=(255,196,0));q=.085*H;x=W*.34;y=H*.5;d.rounded_rectangle((x-q,y-q*.9,x+q,y+q*1.3),q*.5,fill=(170,20,30));d.rectangle((x-q*.8,y-q*1.5,x+q*.8,y-q),fill=(200,140,10))
     elif k=='pl': d.rectangle((0,H/2,W,H),fill=(214,20,55))
+    elif k=='us':
+        for i in range(13): d.rectangle((0,H*i/13,W,H*(i+1)/13),fill=(190,20,45) if i%2==0 else (240,240,240))
+        d.rectangle((0,0,W*.42,H*7/13),fill=(20,40,110));q=.019*W
+        for j in range(5):
+            for i in range(6 if j%2==0 else 5): x=W*.42*(i+.5+.5*(j%2))/6;y=H*7/13*(j+.5)/5;d.polygon([(x+q*(1 if n%2==0 else .42)*math.sin(n*math.pi/5),y-q*(1 if n%2==0 else .42)*math.cos(n*math.pi/5)) for n in range(10)],fill=(245,245,245))
     elif k=='ca':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W*.27,H),fill=(213,0,0));d.rectangle((W*.73,0,W,H),fill=(213,0,0));q=.19*min(W,H);x,y=W/2,H*.5
         L=[(0,-1.),(.18,-.66),(.42,-.78),(.32,-.22),(.62,-.52),(.68,-.36),(1.,-.42),(.88,-.10),(1.,0),(.52,.36),(.58,.56),(.06,.48),(.06,1.)];L=L+[(-a_,b_) for a_,b_ in L[::-1]];d.polygon([(x+a_*q,y+b_*q) for a_,b_ in L],fill=(213,0,0))

@@ -110,8 +110,8 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 ## Work list, 31 Dec 2026 (owner: "make a list and work through it, there are many countries"; all with the 3D map)
 1. [x] Brazil vs. Argentina
 2. [x] Romania vs. Canada (owner's request)
-3. [in work] Italy vs. Spain
-4. [ ] Poland vs. Germany
+3. [x] Italy vs. Spain
+4. [in work] Poland vs. Germany
 5. [ ] USA vs. Canada
 6. [ ] Turkey vs. Germany
 7. [ ] Sweden vs. Norway

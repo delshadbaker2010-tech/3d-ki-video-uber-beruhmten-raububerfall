@@ -104,3 +104,5 @@ episodes/kit.py holds the shared rounds (ring, soldiers, stealth jets, flowers, 
 [x] Canada vs. Australia (episodes/can_aus): the Emu War, one king for both
 [x] Germany vs. Japan (episodes/ger_jpn): early and late trains, America against America
 Owner's wish, 31 Dec afternoon (reference video: map with the countries filled with their flags): show the countries on a MAP in every country video. episodes/geomap.py = 3D board-game map, flags as slabs, figures and numbers on top, camera flies from country to country. First used in Germany vs. Japan.
+Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the FIXED style for every new country video: 3D flag map for the rounds, strategy flight over the map, partners lighting up on the map, funny scenes in between, slang, strategy + partners.
+[in work] Brazil vs. Argentina (episodes/bra_arg)

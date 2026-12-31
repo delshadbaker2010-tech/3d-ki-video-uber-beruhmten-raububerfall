@@ -99,7 +99,7 @@ Next: check whether running conflicts are out before choosing more pairs
 ## Owner's wishes, 31 Dec 2026
 Also pair countries that are NOT at odds, as a friendly debate. Viewer request: Russia vs. Japan. Every video gets a strategy part and a partners part.
 episodes/kit.py holds the shared rounds (ring, soldiers, stealth jets, flowers, ending).
-[rendering] Russia vs. Japan (episodes/rus_jpn): the peace treaty that was never signed
-[ready to render] UK vs. France (episodes/uk_fra): the submarine crash of 2009
+[x] Russia vs. Japan (episodes/rus_jpn): the peace treaty that was never signed
+[rendering] UK vs. France (episodes/uk_fra): the submarine crash of 2009
 [ready to render] Canada vs. Australia (episodes/can_aus): the Emu War, one king for both
 [ready to render] Germany vs. Japan (episodes/ger_jpn): early and late trains, America against America

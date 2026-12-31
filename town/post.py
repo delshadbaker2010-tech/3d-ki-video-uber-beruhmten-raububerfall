@@ -64,7 +64,7 @@ for c in sorted((json.load(open(f)) for f in glob.glob(O+'cut_*.json')),key=lamb
     if c['cut'] and c['emo'] not in('sad','cry','warm','low'): CT.append((c['cut'],'punch',1))
 CY=getattr(Q,'CAPY',{});CA=sorted((c['a'],c['shot']) for c in (dict(json.load(open(f)),shot=os.path.basename(f)[4:-5]) for f in glob.glob(O+'cut_*.json')))
 def capy(t0,t1):                                                             # words move up or down in shots with a sign to read
-    m=(t0+t1)*12;return CY.get(([b for a,b in CA if a<=m] or [''])[-1],1210 if CINE else 1430 if NEW else 1300)
+    m=(t0+t1)*12;return CY.get(([b for a,b in CA if a<=m] or [''])[-1],1350 if CINE else 1430 if NEW else 1300)
 if not NEW: CT.append((K0,'zoom',1))
 def wind():
     """sound of the flight: wind that rises, gulls, then a soft boom when we land next to Captain"""

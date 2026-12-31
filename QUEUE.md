@@ -113,8 +113,8 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 3. [x] Italy vs. Spain
 4. [x] Poland vs. Germany
 5. [x] USA vs. Canada
-6. [in work] Turkey vs. Germany
-7. [ ] Sweden vs. Norway
+6. [x] Turkey vs. Germany
+7. [in work] Sweden vs. Norway
 8. [ ] Mexico vs. Brazil
 9. [ ] Australia vs. Indonesia
 10. [ ] Egypt vs. Turkey

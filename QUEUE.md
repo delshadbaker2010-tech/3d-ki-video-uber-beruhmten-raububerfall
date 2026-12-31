@@ -130,3 +130,4 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 20. [ ] Finland vs. Sweden
 Skip while a real war or fighting between the two is going on; check that before each one.
 Learned from a comment (31 Dec): when a line is about everyone, say "soldier" and not one nationality.
+Check every take: the voice once invented a whole extra round (Italy vs. Spain, "A109"); always compare the transcript with the script and cut extra parts out of take.wav.

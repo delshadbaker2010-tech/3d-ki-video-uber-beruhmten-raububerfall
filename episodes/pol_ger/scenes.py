@@ -36,7 +36,7 @@ def b_vs(): return D.vs(.05,.90,.64)
 def b_who(): return D.who()
 def b_chat():
     room((.07,.09,.20));a=pol((-.42,.75,0),.35,'flat',.95);b=ger((.42,.75,0),-.35,'flat',.95);key3((0,.7,1.4),1.25);W=('POLAND!!','GERMANY!!','NO WAY','COOKED','CAP!!','L TAKE','BRO...','W!!');BB=[];bl=mat('bub',(.95,.95,.97),.5,emit=.35)
-    for i,(x,z) in enumerate(((-.62,2.45),(.62,2.45),(-.55,2.74),(.60,2.74),(-.66,3.02),(.55,3.02)))): e=emp((x,.55,z));box((0,0,0),(.13+.082*len(W[i]),.05,.23),bl,e,bev=.05);text(W[i],(0,-.032,-.005),.105,(RED(),BLK())[i%2],e,ext=.002);BB.append((e,1.35+.17*i,z))
+    for i,(x,z) in enumerate(((-.62,2.45),(.62,2.45),(-.55,2.74),(.60,2.74),(-.66,3.02),(.55,3.02))): e=emp((x,.55,z));box((0,0,0),(.13+.082*len(W[i]),.05,.23),bl,e,bev=.05);text(W[i],(0,-.032,-.005),.105,(RED(),BLK())[i%2],e,ext=.002);BB.append((e,1.35+.17*i,z))
     H=hud(('JUST A SCENARIO',.29,WE(2.),.05,.62),('NEIGHBORS!',.38,Y_(2.3),.68,1.30),y=.88)
     def u(p,t):
         o=t>1.3

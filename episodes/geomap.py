@@ -1,0 +1,97 @@
+"""3D board-game map: the countries of an episode are raised slabs with their flag on top, everything else is one borderless land mass.
+Figures, pawns, tanks and subs stand on it; the camera flies from country to country. Outlines: Natural Earth 1:50m (public domain, geo50.json)."""
+import os,json
+from PIL import Image,ImageDraw
+_D=os.path.dirname(os.path.abspath(__file__));_G=None
+def data():
+    global _G
+    if _G is None: _G=json.load(open(os.path.join(_D,'../geo50.json')))
+    return _G
+def bind(ns): own=set(globals());globals().update({k:v for k,v in ns.items() if not k.startswith('__') and k not in own})
+def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
+    """flag as a picture; c,r: centre and radius of a disc in shares of width and height"""
+    im=Image.new('RGB',(W,H),(240,240,240));d=ImageDraw.Draw(im);S_=dict(de=('h',((18,18,20),(205,8,14),(255,190,0))),ru=('h',((240,240,240),(0,50,160),(205,30,24))),fr=('v',((0,36,125),(240,240,240),(225,20,40))),it=('v',((0,135,65),(240,240,240),(205,30,40))))
+    if k in S_:
+        o,C=S_[k]
+        for i,q in enumerate(C): d.rectangle((0,H*i//3,W,H*(i+1)//3) if o=='h' else (W*i//3,0,W*(i+1)//3,H),fill=q)
+    elif k=='jp': x,y=c[0]*W,(1-c[1])*H;q=r*H;d.ellipse((x-q,y-q,x+q,y+q),fill=(200,0,32))
+    else: raise KeyError(k)
+    f='/tmp/keyhole_flag_%s_%d.png'%(k,os.getpid());im.save(f);return f
+def _fmat(k,box_,em=.10,**a):
+    x0,x1,y0,y1=box_;m=bpy.data.materials.new('fm'+k);m.use_nodes=True;n=m.node_tree;b=next(q for q in n.nodes if q.type=='BSDF_PRINCIPLED');c=n.nodes.new('ShaderNodeTexCoord');g=n.nodes.new('ShaderNodeMapping');t=n.nodes.new('ShaderNodeTexImage')
+    a.setdefault('H',int(900*(y1-y0)/(x1-x0)));f=_flag(k,**a);im=bpy.data.images.load(f);im.pack();os.remove(f);t.image=im;t.extension='EXTEND';g.inputs['Scale'].default_value=(1/(x1-x0),1/(y1-y0),1);g.inputs['Location'].default_value=(-x0/(x1-x0),-y0/(y1-y0),0)
+    n.links.new(c.outputs['Object'],g.inputs[0]);n.links.new(g.outputs[0],t.inputs[0]);n.links.new(t.outputs[0],b.inputs['Base Color']);n.links.new(t.outputs[0],b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=em;b.inputs['Roughness'].default_value=.55;return m
+def _poly(R,z0,z1,m,p=None,line=None,lw=.022):
+    """filled outline from z0 to z1; line: glowing edge on top"""
+    e=emp((0,0,0),p)
+    for fill in(True,False):
+        if not fill and line is None: break
+        c=bpy.data.curves.new('gm','CURVE');c.dimensions='2D' if fill else '3D'
+        if fill: c.fill_mode='BOTH';c.extrude=(z1-z0)/2
+        else: c.bevel_depth=lw;c.bevel_resolution=1
+        for r in R:
+            s=c.splines.new('POLY');s.points.add(len(r)-1);s.use_cyclic_u=True
+            for q,(x,y) in zip(s.points,r): q.co=(x,y,0,1)
+        c.materials.append(m if fill else line);o=bpy.data.objects.new('gm',c);lib.S.collection.objects.link(o);o.parent=e;o.location=(0,0,(z0+z1)/2 if fill else z1)
+    return e
+SAND_=('Algeria','Libya','Egypt','Tunisia','Morocco','Western Sahara','Mauritania','Mali','Niger','Chad','Sudan','Saudi Arabia','Yemen','Oman','United Arab Emirates','Qatar','Kuwait','Iraq','Iran','Jordan','Syria','Turkmenistan','Uzbekistan','Kazakhstan','Mongolia','Afghanistan','Pakistan','Israel','Australia')
+class Map:
+    """b: lon0,lon1,lat0,lat1 to build; hot: {country: (flag code, options)}; u: units per degree of latitude"""
+    def __init__(s,b,hot,u=.40,lat=45.,top=.16,skip=()):
+        s.u=u;s.kx=u*math.cos(math.radians(lat));s.top=top;s.c={};G_=data();s.hot=hot;W_((.035,.06,.12),.8,(.09,.15,.26));sm=mat('gsea',(.018,.085,.17),.42,noise=3);cx,cy,_=s.P((b[0]+b[1])/2,(b[2]+b[3])/2);box((cx,cy,-.10),((b[1]-b[0])*s.kx+60,(b[3]-b[2])*u+60,.1),sm,None,bev=0)
+        L=(mat('glnd',(.15,.23,.085),.95,noise=4),mat('gsnd',(.40,.30,.15),.95,noise=4));wl=mat('gwl',(1,1,1),.5,emit=1.6)
+        for n,R in G_.items():
+            if n in hot or n in skip: continue
+            q=[r for r in R if max(p[0] for p in r)>b[0] and min(p[0] for p in r)<b[1] and max(p[1] for p in r)>b[2] and min(p[1] for p in r)<b[3]]
+            if q: s.c[n]=_poly([s._r(r) for r in q],-.06,.05,L[n in SAND_])
+        for n,(k,o) in hot.items():
+            R=[r for r in G_[n] if max(p[0] for p in r)>b[0] and min(p[0] for p in r)<b[1] and max(p[1] for p in r)>b[2]];M=R[:o.get('main',1)];X=[p[0] for r in M for p in r];Y=[p[1] for r in M for p in r];x0,x1,y0,y1=min(X)*s.kx,max(X)*s.kx,min(Y)*u,max(Y)*u;a={}
+            if 'disc' in o: lo,la,rd=o['disc'];a=dict(c=((lo*s.kx-x0)/(x1-x0),(la*u-y0)/(y1-y0)),r=rd*u/(y1-y0))
+            s.c[n]=_poly([s._r(r) for r in R],-.06,top,_fmat(k,(x0,x1,y0,y1),**a),None,wl)
+    def _r(s,r): return [(x*s.kx,y*s.u) for x,y in r]
+    def P(s,lo,la,z=0.): return Vector((lo*s.kx,la*s.u,z))
+    def inside(s,n,lo,la):
+        for r in data()[n]:
+            c=False;j=len(r)-1
+            for i in range(len(r)):
+                (x1,y1),(x2,y2)=r[i],r[j]
+                if (y1>la)!=(y2>la) and lo<(x2-x1)*(la-y1)/(y2-y1)+x1: c=not c
+                j=i
+            if c: return True
+        return False
+    def grid(s,n,d,avoid=(),ra=.4,m=.10):
+        """points on a country, d units apart, sorted from front to back; avoid: figures"""
+        X=[p for r in data()[n] for p in r];x0,x1=min(p[0] for p in X),max(p[0] for p in X);y0,y1=min(p[1] for p in X),max(p[1] for p in X);O=[];j=0;y=y0
+        while y<y1:
+            x=x0+(j%2)*d/2/s.kx
+            while x<x1:
+                q=s.P(x,y,s.top)
+                if all(s.inside(n,x+a*m/s.kx,y+c*m/s.u) for a,c in((0,0),(1,0),(-1,0),(0,1),(0,-1))) and all((q-Vector((v[0],v[1],q[2]))).length>ra for v in avoid): O.append(q)
+                x+=d/s.kx
+            y+=d*.86/s.u;j+=1
+        return O
+    def peaks(s,P_):
+        a=mat('gpk',(.30,.27,.25),.95,noise=8);w=mat('gsn',(.92,.94,.97),.8)
+        for lo,la,h in P_: x,y,_=s.P(lo,la);cyl((x,y,.05+h/2),h*.62,h,a,None,v=7,r2=.012);cyl((x,y,.05+h*.80),h*.62*.42,h*.42,w,None,v=7,r2=.004)
+def sun(): l=bpy.data.lights.new('gs','SUN');l.energy=5.0;l.angle=.06;l.color=(1,.94,.84);o=bpy.data.objects.new('gs',l);lib.S.collection.objects.link(o);o.rotation_euler=(.70,-.45,0);return o
+def look(T,D,el,sx=0.,lens=27,t=0,amt=.008):
+    """camera D away from T, el radians above the ground, sx: sideways angle"""
+    camh((T[0]+D*cos(el)*sin(sx),T[1]-D*cos(el)*cos(sx),T[2]+D*sin(el)),tuple(T),lens,t,amt*D/3)
+def fly(A,B,k,up=6.):
+    """between two (T,D,el,sx) views over a high arc"""
+    q=ease(k);h=sin(pi*min(1,max(0,k)));return (Vector(A[0]).lerp(Vector(B[0]),q),A[1]+(B[1]-A[1])*q+up*h,A[2]+(B[2]-A[2])*q+.18*h,A[3]+(B[3]-A[3])*q)
+def hud(*A,y=.80):
+    """titles fixed to the camera, so they are never cropped: (text, size, material, start, end[, y])"""
+    O=[];cam((0,-3,2),(0,0,0),27)
+    for a in A: q,h,m,d,e=a[:5];o=text(q,(0,a[5] if len(a)>5 else y,-2.),h*.62,m,lib.S.camera,(0,0,0),ext=.012);O.append((o,d,e))
+    return O
+def lean(c,a=-.34):
+    """tips a figure back a little, so that the high camera sees its face"""
+    c.root.rotation_mode='YXZ' if 0 else 'XYZ';c.root.rotation_euler=(a,0,c.root.rotation_euler[2]);return c
+def num(loc,vals,size,m,t0,dt=.045,tilt=.95,end=99):
+    """number that counts up on the map; the last value stays"""
+    O=[]
+    for i,v in enumerate(vals): O.append((text(v,loc,size,m,None,(tilt,0,0),ext=.02),t0+i*dt,end if i==len(vals)-1 else t0+(i+1)*dt))
+    def u(t):
+        for i,(o,a,b) in enumerate(O): o.scale=((1 if i<len(O)-1 else 1+.35*math.exp(-max(0,t-a)*9)) if a<=t<b else .001,)*3
+    return u

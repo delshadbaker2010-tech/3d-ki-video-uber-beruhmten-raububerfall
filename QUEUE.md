@@ -103,3 +103,4 @@ episodes/kit.py holds the shared rounds (ring, soldiers, stealth jets, flowers, 
 [x] UK vs. France (episodes/uk_fra): the submarine crash of 2009
 [rendering] Canada vs. Australia (episodes/can_aus): the Emu War, one king for both
 [ready to render] Germany vs. Japan (episodes/ger_jpn): early and late trains, America against America
+Owner's wish, 31 Dec afternoon (reference video: map with the countries filled with their flags): show the countries on a MAP in every country video. episodes/geomap.py = 3D board-game map, flags as slabs, figures and numbers on top, camera flies from country to country. First used in Germany vs. Japan.

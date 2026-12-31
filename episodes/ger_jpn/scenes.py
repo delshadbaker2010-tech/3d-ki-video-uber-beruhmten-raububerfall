@@ -4,6 +4,12 @@ _s=importlib.util.spec_from_file_location('kit',os.path.join(os.path.dirname(os.
 globals().update({k:v for k,v in vars(K).items() if not k.startswith('__')})
 _c=_load('chn_jpn','chn_jpn/scenes.py');deep_=_c.deep_;Bub_=_c.Bub_
 _g=_load('ger_fra','ger_fra/scenes.py');trn=_g.trn;track=_g.track;pretz=_g.pretz
+gm=_load('geomap','geomap.py');gm.bind(globals());Map=gm.Map;hud=gm.hud;num=gm.num;look=gm.look;fly=gm.fly;sun=gm.sun;lean=gm.lean
+HOT_=dict(Germany=('de',{}),Japan=('jp',dict(main=4,disc=(138.2,36.3,1.75))))
+EUR=(-14,40,33,68);ASI=(112,156,20,56);ALL=(-14,156,18,70)
+ALPS=((7.2,45.9,.26),(8.4,46.3,.30),(9.8,46.5,.27),(11.2,46.7,.30),(12.6,46.9,.25))
+def GE(M,z=None): return M.P(10.4,51.1,M.top if z is None else z)
+def JA(M,z=None): return M.P(138.0,37.0,M.top if z is None else z)
 def rails():
     L=track(0);[setattr(q.location,'y',-1.5+.45*i) for i,q in enumerate(L)];box((0,20,-.08),(60,60,.1),mat('bal',(.16,.15,.14),.95,noise=14),None,bev=0)
 def clock(loc,k=1.):
@@ -32,7 +38,22 @@ def a_beast():
         for i,q in enumerate(J): q.location=((-.9,.9,-1.7,1.7)[i],mix(9,1.8,min(1,t/2.1))+.6*i,3.0+.25*(i%2));q.rotation_euler=(0,.2*sin(t*3+i),0)
         titles(T,t);camh(mix((-.8,-1.9,.35),(0,-2.9,1.35),ease(t/1.3)),(0,.6,mix(1.3,1.62,ease(t/1.3))),28,t,.014+.07*math.exp(-abs(t-1.38)*8))
     c0=[g.root.scale[0],j.root.scale[0]];return u
-def b_vs(): return vs(ger,jpn,'GERMANY','JAPAN',DEY(),JPT(),.09,.75,2.34,1,(.225,.27))
+def panels(ka=1.32):
+    """both countries as standing flag panels"""
+    A=[]
+    for n,x,w in(('Germany',-.66,1.02),('Japan',.66,1.16)):
+        R=gm.data()[n];kx=cos(math.radians(51 if x<0 else 37));k,o=HOT_[n];Q=[[(a*kx,b) for a,b in r] for r in R if max(q[1] for q in r)>30];X=[q[0] for r in Q for q in r];Y=[q[1] for r in Q for q in r];x0,x1,y0,y1=min(X),max(X),min(Y),max(Y);f=min(w/(x1-x0),1.24/(y1-y0));cx,cy=(x0+x1)/2,(y0+y1)/2;Q=[[((a-cx)*f,(b-cy)*f) for a,b in r] for r in Q];a={}
+        if 'disc' in o: lo,la,rd=o['disc'];a=dict(c=((lo*kx-x0)/(x1-x0),(la-y0)/(y1-y0)),r=rd*1.15/(y1-y0))
+        e=emp((x,1.35,2.74));e.rotation_euler=(pi/2,0,0);gm._poly(Q,-.05,.05,gm._fmat(k,((x0-cx)*f,(x1-cx)*f,(y0-cy)*f,(y1-cy)*f),.55,**a),e,mat('gwl',(1,1,1),.5,emit=1.6),.010);A.append(e)
+    return A
+def b_vs():
+    M=N=Map(ALL,HOT_);sun();M.peaks(ALPS+((138.2,35.5,.38),));g=ger(GE(M)+Vector((0,-.55,0)),0,'grin',.92);j=jpn(N.P(139.2,35.9,N.top),0,'grin',.92);[lean(c) for c in(g,j)];H=hud(('GERMANY',.40,DEY(),.09,.70),('JAPAN',.46,JPT(),.75,99));A=(GE(M,.55),4.9,.66,-.25);B=(N.P(138.5,37.6,.55),5.9,.66,.2)
+    def u(p,t):
+        for i,(c,d) in enumerate(((g,1),(j,-1))): fists(c,t,i,d);c.idle(1.);c.mouth('open' if (t<.7)==(i==0) and t<2.2 else 'smirk')
+        titles(H,t)
+        if t<.60: look(*(A[0],mix(7.4,5.5,ease(t/.5)),A[2],A[3]),t=t,amt=.010)
+        else: v=fly((A[0],5.5,A[2],A[3]),B,(t-.52)/.42,5.);look(*(v[0],v[1]+.5-.5*sm(1.1,2.2,t),v[2],v[3]),t=t,amt=.010)
+    return u
 def b_pals():
     room((.10,.07,.20));g=ger((-.52,.7,0),.3,'grin',.95);j=jpn((.52,.7,0),-.3,'grin',.95);a=sushi(None,.34);b=pretz(None,.42);key3((0,.7,1.4),1.2);T=TT(('JUST A SCENARIO',.20,WE(1.9),.05,.95),("THEY'RE FRIENDS",.205,Y_(2.3),1.0,1.95),('BUT IT GETS CLOSE!',.18,RG(),2.05,99),z=2.94)
     def u(p,t):
@@ -42,28 +63,43 @@ def b_pals():
         titles(T,t);camh(mix(mix((-1.2,-1.8,1.2),(0,-2.7,1.6),ease(t/1.3)),(0,-1.85,1.65),sm(1.95,2.3,t)),(0,.6,1.70),27,t,.007+.05*math.exp(-abs(t-2.1)*8))
     return u
 # ================================================================ ROUNDS
-def c_sold(): return soldiers(('w',36,5),('y',30,5),'JAPAN','GERMANY',JPT(),DEY(),(('ROUND 1',.36,Y_(2.3),.05,1.10),('220,000',.40,JPT(),2.12,3.15),('185,000',.40,DEY(),4.14,4.84),('1 : 0 JAPAN!',.29,Y_(2.4),4.92,99)),3.20,4.82)
-def d_money():
-    W_((.02,.03,.055),.7);floor((.10,.12,.18),.5);cm=mat('coi',(1,.66,.12),.25,.8);cn=mat('coj',(.80,.45,.06),.3,.8);A=[];r=random.Random(4)
-    for x0,n,d0,dd in((-.62,60,.9,.024),(.70,32,.15,.02)):
-        for i in range(n): q=emp((x0-.30+.30*(i%3)+r.uniform(-.015,.015),1.15+.30*((i//3)%2),.035+.07*(i//6)));cyl((0,0,0),.135,.062,cm if (i//6)%2 else cn,q,v=26,bev=.008);A.append((q,d0+dd*i))
-    g=ger((-.62,.30,0),0,'grin',.66);j=jpn((.70,.30,0),0,'flat',.66);sg=shades(g.head,True);N=[sph((0,0,-9),(.1,)*3,mat('x_',(1,1,1),1),None,seg=6) if 0 else box((0,0,-9),(.22,.01,.11),mat('bll',(.20,.55,.22),.7),None,bev=0) for _ in range(26)];stage_l(1.2);T=TT(('ROUND 2: MONEY',.17,Y_(2.3),.05,1.42),('GERMANY: x2!!',.255,DEY(),2.60,3.36),('1 : 1',.52,WE(2.),4.78,99),y=.6,z=2.42)+TT(('RICH KID ENERGY',.165,Y_(2.4),3.42,4.70),x=-.36,y=.6,z=2.42)
+def crowd(M,n,k,col,avoid,s):
+    G_=M.grid(n,.36,avoid,.42);random.Random(3).shuffle(G_);G_=G_[:k];return [(pawn(col,q,s),i) for i,q in enumerate(sorted(G_,key=lambda q:q[1]))]
+def c_sold():
+    M=Map(ALL,HOT_);sun();M.peaks(ALPS+((138.2,35.5,.38),));gp=GE(M)+Vector((.0,-1.05,0));jp=M.P(140.0,36.3,M.top);g=ger(gp,0,'smirk',.72);j=jpn(jp,0,'smirk',.72);[lean(c) for c in(g,j)];PJ=crowd(M,'Japan',22,'r',(jp,),.62);PG=crowd(M,'Germany',18,'g',(gp,),.62)
+    H=hud(('ROUND 1',.42,Y_(2.3),.05,1.05),('JAPAN',.42,JPT(),1.10,3.20),('GERMANY',.38,DEY(),3.27,4.86),('1 : 0 JAPAN!',.36,Y_(2.4),4.92,99));na=num(tuple(M.P(139.0,32.6,.42)),['40,000','90,000','150,000','190,000','220,000'],.62,WE(1.9),1.95,end=4.8);nb=num(tuple(M.P(10.2,46.0,.62)),['30,000','80,000','130,000','160,000','185,000'],.50,WE(1.9),4.0);VJ=(M.P(138.6,36.6,.3),6.3,.74,-.10);VG=(M.P(10.4,49.9,.3),4.9,.70,.12)
     def u(p,t):
-        [setattr(q,'scale',(pops(t,d,12),)*3) for q,d in A];o=t>3.38;sg.scale=(1 if o else .001,)*3;(g.pose(la=(1.5,.25+.2*sin(t*14)),ra=(1.5,.25-.2*sin(t*14)),le=.7+.4*sin(t*16),re=.7-.4*sin(t*16),brow=-.2) if o else (yes(g) if t>2.4 else cross_(g)));g.idle(1.);cross_(j,look=(-.8,.3));j.idle(1.);j.mouth('smirk' if t<2.4 else 'flat')
-        for i,q in enumerate(N): z=(t*.8+i/26)%1;q.location=(-1.2+1.3*((i*.377)%1)+.1*sin(t*5+i),.2+.9*((i*.61)%1),2.6*(1-z)) if o else (0,0,-9);q.rotation_euler=(t*4+i,t*3+i*2,i)
-        titles(T,t);k=sm(.6,1.7,t);camh(mix(mix((-.9,-2.3,.8),(0,-2.9,1.5),k),mix((-.35,-2.2,1.35),(0,-2.9,1.6),sm(4.6,4.85,t)),sm(3.3,3.6,t)),mix(mix((-.15,.9,1.12),(.02,.9,1.12),k),mix((-.35,.7,1.35),(.02,.9,1.18),sm(4.6,4.85,t)),sm(3.3,3.6,t)),28,t,.010+.05*math.exp(-abs(t-4.82)*8))
+        for i,(L,d) in enumerate(((PJ,.85),(PG,3.30))): [setattr(o,'scale',(.62*pops(t,d+.045*q,9)*(1+.12*max(0,sin(t*9+q))),)*3) for o,q in L]
+        (yes(j) if 1.9<t<3.1 or t>4.9 else cross_(j));(yes(g) if 4.<t<4.85 else cross_(g));[c.idle(1.) for c in(g,j)];g.mouth('flat' if t>4.8 else 'smirk');j.mouth('open' if t>4.9 else 'smirk');titles(H,t);na(t);nb(t)
+        if t<3.05: v=(VJ[0],mix(9.5,VJ[1],ease(t/1.1)),VJ[2],mix(-.5,VJ[3],ease(t/1.6)))
+        elif t<4.75: v=fly(VJ,VG,(t-3.05)/.42,8.)
+        else: v=fly(VG,(jp+Vector((0,0,.7)),3.6,.50,.12),(t-4.75)/.42,8.)
+        look(*v,t=t,amt=.008)
+    return u
+def d_money():
+    M=Map(ALL,HOT_);sun();M.peaks(ALPS);cm=mat('coi',(1,.66,.12),.25,.6);cn=mat('coj',(.80,.45,.06),.3,.6);A=[];gp=M.P(10.2,48.9,M.top);jp=M.P(140.0,36.3,M.top);g=ger(gp,0,'grin',.72);j=jpn(jp,0,'smirk',.72);sg=shades(g.head,True);[lean(c) for c in(g,j)]
+    for (lo,la,sp),n,d0,dd in(((138.5,37.0,.30),18,.10,.03),((9.9,51.6,.40),66,1.75,.013)):
+        for i in range(n): c_=i%3 if n<30 else i%6;q=emp(M.P(lo,la,M.top+.045+.09*(i//(3 if n<30 else 6)))+Vector(((c_%3-1)*.36 if n>30 else (-.62-.02*c_ if c_<1 else -.28+.0*c_ if c_<2 else -.45),(c_//3)*.36 if n>30 else (.30 if c_==2 else 0),0)));cyl((0,0,0),.165,.085,cm if (i//6)%2 else cn,q,v=22,bev=.008);A.append((q,d0+dd*i))
+    N=[box((0,0,-9),(.22,.01,.11),mat('bll',(.20,.55,.22),.7),None,bev=0) for _ in range(26)];H=hud(('ROUND 2: MONEY',.27,Y_(2.3),.05,1.40),('GERMANY',.38,DEY(),1.48,2.55),('ALMOST DOUBLE!',.265,Y_(2.4),2.60,3.36),('RICH KID ENERGY',.25,Y_(2.4),3.42,4.70),('1 : 1',.62,WE(2.),4.78,99));na=num(tuple(M.P(139.0,32.6,.42)),['$20 BN','$45 BN','$62 BN'],.62,WE(1.9),.55);nb=num(tuple(M.P(10.2,45.6,.62)),['$40 BN','$62 BN','$80 BN','$100 BN','$114 BN'],.52,WE(1.9),2.45,end=3.42);VJ=(M.P(138.4,36.6,.3),5.8,.72,-.1);VG=(M.P(10.4,50.2,.4),5.2,.62,.15)
+    def u(p,t):
+        [setattr(q,'scale',(pops(t,d,12),)*3) for q,d in A];o=t>3.38;sg.scale=(1 if o else .001,)*3;(g.pose(la=(1.5,.25+.2*sin(t*14)),ra=(1.5,.25-.2*sin(t*14)),le=.7+.4*sin(t*16),re=.7-.4*sin(t*16),brow=-.2) if o else (yes(g) if t>2.4 else cross_(g)));g.idle(1.);cross_(j);j.idle(1.)
+        for i,q in enumerate(N): z=(t*.8+i/26)%1;q.location=gp+Vector((-.9+1.8*((i*.377)%1)+.1*sin(t*5+i),-.6+1.2*((i*.61)%1),2.4*(1-z))) if o else (0,0,-9);q.rotation_euler=(t*4+i,t*3+i*2,i)
+        titles(H,t);na(t);nb(t)
+        if t<1.30: v=(VJ[0],mix(7.5,VJ[1],ease(t/.9)),VJ[2],VJ[3])
+        else: v=fly(VJ,VG,(t-1.30)/.45,8.);k=sm(3.3,3.6,t);w=sm(4.62,4.85,t);T_=gp+Vector((0,0,.80));v=(Vector(v[0]).lerp(T_,k).lerp(Vector(VG[0]),w),mix(mix(v[1],2.9,k),5.4,w),mix(mix(v[2],.34,k),.75,w),v[3]-.25*k)
+        look(*v,t=t,amt=.008)
     return u
 def e_sea():
-    s=seaday(.05);A=[];B=[]
-    for i in range(6): A.append((submarine(None,.165),-1.02+.36*(i%3),1.1+.95*(i//3),-.2+.16*i))
-    for i in range(23): B.append((submarine(None,.165),.20+.25*(i%4),.85+.62*(i//4),3.1+.045*i))
-    T=[big('ROUND 3: THE SEA',(-.42,1.6,2.62),.185,RDK(),.02),big('GERMANY: 6',(-.45,1.6,2.75),.29,BLK(),.03),big('JAPAN: 23!!',(0,1.6,2.95),.36,RDK(),.03)];T=list(zip(T,(.05,2.38,3.96),(2.30,3.90,99)));fa=flg('jp');fb=None
-    f=fa[0] if isinstance(fa,(tuple,list)) else fa;f.location=(1.25,3.9,.1)
+    mat('sbm',(.36,.40,.46),.38)
+    M=Map(ALL,HOT_);sun();M.peaks(((138.2,35.5,.38),));A=[];B=[];gp=M.P(9.8,52.6,M.top);jp=M.P(139.6,36.4,M.top);g=ger(gp,0,'smirk',.66);j=jpn(jp,0,'smirk',.66);[lean(c) for c in(g,j)]
+    for i in range(6): A.append((submarine(None,.105),M.P(3.6+1.55*(i%3),54.6+1.35*(i//3)),1.55+.13*i))
+    for i in range(23): x=i%6;y=i//6;B.append((submarine(None,.105),M.P(136.6+1.45*x+.7*(y%2),34.0-1.45*y-(.6 if x<2 else 0)),3.42+.028*i))
+    H=hud(('ROUND 3: THE SEA',.25,Y_(2.3),.05,1.48),('GERMANY',.38,DEY(),1.54,3.30),('JAPAN',.42,JPT(),3.40,99));na=num(tuple(M.P(5.4,58.3,.35)),['1','2','3','4','5','6'],1.0,WE(1.9),2.05,.07);nb=num(tuple(M.P(145.6,37.2,.35)),['3','7','11','16','20','23'],1.05,WE(1.9),3.95,.05);VG=(M.P(7.2,54.6,.2),5.6,.80,-.10);VJ=(M.P(140.3,34.0,.2),6.6,.80,.10)
     def u(p,t):
-        s.set(t)
         for L in(A,B):
-            for i,(e,x,y,d) in enumerate(L): k=ease((t-d)/.45);e.location=(x,y,-.55+.60*k+.02*sin(t*3+i));e.rotation_euler=(.25*(1-k)+.03*sin(t*2+i),0,0)
-        titles(T,t);k=ease(t/2.0);camh(mix(mix((-1.2,-1.7,1.1),(-.50,-2.2,2.3),k),(.10,-2.7,3.0),sm(3.0,3.6,t)),mix(mix((-.5,1.8,1.25),(-.42,1.6,1.25),k),(.03,1.8,1.30),sm(3.0,3.6,t)),29,t,.012+.05*math.exp(-abs(t-4.05)*8))
+            for i,(e,q,d) in enumerate(L): k=ease((t-d)/.40);e.location=q+Vector((0,0,-.30+.34*k+.012*sin(t*3+i)));e.rotation_euler=(.25*(1-k),0,-.5+.05*sin(t*2+i))
+        (yes(g) if 2.3<t<3.2 else cross_(g));(yes(j) if t>3.9 else cross_(j));[c.idle(1.) for c in(g,j)];titles(H,t);na(t);nb(t)
+        v=fly((VG[0],mix(9.,VG[1],ease(t/1.6)),VG[2],VG[3]),VJ,(t-3.02)/.42,8.);look(*v,t=t,amt=.008)
     return u
 def e_boo():
     deep_();A=submarine(None,.46);Bq=submarine(None,.46);g=ger((0,-.85,.33),0,'flat',1.25);j=jpn((0,-.85,.33),0,'grin',1.25);g.root.parent=A;j.root.parent=Bq;bb=Bub_(26,1,1.9,.8,3.6);light((0,-2.4,2.2),(0,1,1.2),330,.6,(.8,.93,1));mk=mat('nmk',(.03,.03,.05),.8);nm=emp((0,0,0),j.head);sph((0,-.02,.07),(.40,.385,.20),mk,nm);D=sweat(g);T=TT(('SO QUIET...',.17,WE(1.6),.05,.90),x=-.42,z=2.16)+TT(('BOO!!',.62,RG(),.96,1.52),('NINJA LEVEL!',.30,Y_(2.4),1.58,99),z=2.66)
@@ -72,13 +108,17 @@ def e_boo():
         (g.pose(la=(.4,.1),ra=(2.2,-.2),le=.4,re=1.2,brow=.2,look=(.8*sin(t*5),0)) if not o else g.pose(la=(2.7,.5),ra=(2.7,.5),le=.1,re=.1,brow=.9,look=(.8,0)));g.idle(1.);g.mouth('flat' if not o else 'open');drip(D,t if o else -9);(j.pose(la=(1.7,.7),ra=(1.7,.7),le=.5,re=.5,brow=-.4,look=(-.6,0)) if not n else cross_(j));j.idle(1.);j.mouth('open' if not n else 'grin');titles(T,t);camh(mix((-.5,-1.9,1.2),(0,-2.7,1.4),sm(.85,1.05,t)),mix((-.45,1.,1.25),(0,1.,1.45),sm(.85,1.05,t)),28,t,.006+.10*math.exp(-abs(t-1.0)*8))
     return u
 # ================================================================ STRATEGY
-def g_globe():
-    W_((.012,.016,.045),.9,(.04,.05,.13));P=emp((0,1.2,1.15));sph((0,0,0),(.86,)*3,mat('ocn',(.03,.20,.50),.9),P,seg=48);r=random.Random(9);gm=mat('lnd',(.16,.42,.12),.9,noise=10)
-    for i in range(26): a=r.uniform(0,2*pi);b=r.uniform(-1.2,1.2);v=Vector((cos(b)*cos(a),cos(b)*sin(a),sin(b)));q=sph(v*.80,(.10+.16*r.random(),.10+.14*r.random(),.085),gm,P,seg=14);q.rotation_euler=v.to_track_quat('Z','Y').to_euler()
-    g=ger((0,1.2,1.99),0,'flat',.42);H=emp((0,1.2,1.15));j=jpn((0,0,.84),0,'smirk',.42);j.root.parent=H;ck,h=clock((0,0,0),.52);D=sweat(g);st=mat('sta',(1,1,1),.5,emit=4);[sph((r.uniform(-4,4),7,r.uniform(-2,6)),(.018,)*3,st,None,seg=6) for _ in range(60)];light((-2.2,-2.6,3.6),(0,1.2,1.2),480,.5,WARM);light((2.6,-1.6,1.4),(0,1.2,1.2),260,.5,(.5,.7,1));T=TT(('THE STRATEGY',.135,Y_(2.3),.10,1.38),('9,000 KM APART',.225,WE(2.),1.44,3.48),('GOOD TIMING!',.265,RG(),3.52,99),z=3.42)
+def g_fly():
+    """the real distance, flown over the map"""
+    M=Map(ALL,HOT_);sun();r=random.Random(4);M.peaks(ALPS+tuple((r.uniform(74,100),r.uniform(28,36),r.uniform(.35,.75)) for _ in range(26))+tuple((r.uniform(84,112),r.uniform(46,52),r.uniform(.25,.45)) for _ in range(14))+tuple((59+r.uniform(-1,1),52+2*i,.30) for i in range(6)));A=M.P(10.4,51.1);B=M.P(138.6,36.6);jt=jet(None,.42);g=ger((0,.10,.16),0,'flat',.95);g.root.parent=jt;D=sweat(g);j=jpn(M.P(139.6,36.2,M.top),0,'smirk',.80);ck,h=clock((0,0,0),.85);dm=mat('dsh',(1,.8,.1),.5,emit=1.6);n=58;f=lambda k:A.lerp(B,k)+Vector((0,3.2*sin(pi*k),0));DS=[]
+    for i in range(1,n): q=f(i/n);w=f((i+.4)/n)-q;DS.append((box((q[0],q[1],.09),(.34,.09,.03),dm,None,bev=0,rot=(0,0,math.atan2(w[1],w[0]))),i/n))
+    km=[('%s KM'%format(1000*i,','),.40,WE(2.),1.50+.21*(i-1),1.50+.21*i if i<9 else 3.44) for i in range(1,10)];H=hud(('THE STRATEGY',.31,Y_(2.3),.10,1.42),*km,('GOOD TIMING!',.32,RG(),3.52,99))
     def u(p,t):
-        q=t*11;P.rotation_euler=(0,-.75*t,.2);H.rotation_euler=(0,2.15,0);g.root.rotation_euler=(0,0,pi/2-.45);g.root.location.z=1.99+.03*abs(sin(q));g.pose(la=(.9*sin(q),.1),ra=(-.9*sin(q),.1),le=.6,re=.6,brow=-.3,lean=.12);[setattr(l.rotation_euler,'x',s_*.7*sin(q)) for l,s_ in zip(getattr(g,'leg',()),(1,-1))];g.idle(1.);g.mouth('open' if t>1.4 else 'flat');drip(D,t if t>1.4 else -9);j.pose(la=(.4,.1),ra=(2.5,.3+.35*sin(t*9)),le=.4,re=.3,brow=.2);j.idle(1.)
-        ck.location=(-.72,.2,.52);ck.scale=(.52*pops(t,3.50),)*3;[setattr(x.rotation_euler,'y',t*w) for x,w in zip(h,(1.,6.,20.))];titles(T,t);k=sm(1.2,1.9,t);camh(mix(mix((-.7,-.9,2.4),(-.2,-1.6,2.3),ease(t/1.2)),(0,-3.6,1.7),k),mix((0,1.1,2.42),(0,1.1,1.88),k),27,t,.008);T[0][0].location=(-.05,.6,2.86)
+        k=sm(1.25,3.40,t) if 0 else min(1,max(0,(t-1.30)/2.10))**1.25;e=t>3.45;q=f(min(.965,k));w=f(min(1,k+.02))-f(max(0,k-.02));jt.location=q+Vector((0,0,mix(.42,1.25,min(1,k*9))-(.0 if not e else .0)));jt.rotation_euler=(-.10,.12*sin(t*6),math.atan2(w[1],w[0])+pi/2);g.root.rotation_euler=(0,0,-1.05)
+        (g.pose(la=(1.5,.3),ra=(1.5,.3),le=.2,re=.2,brow=.8 if t>1.4 else -.4));g.idle(1.);g.mouth('smirk' if t<1.3 else 'open');drip(D,t if t>1.4 else -9);[setattr(o,'scale',(1,1,1) if 0 else tuple(c*(1 if k>=x or t<1.25 and False else .001) for c in(1,1,1))) for o,x in()]
+        for o,x in DS: hid(o,x>k)
+        j.pose(la=(.4,.1),ra=(1.5,.5),le=.4,re=1.5,brow=-.5 if e else .1,look=(.5,.2));j.idle(1.);ck.location=M.P(143.6,34.6,.95);ck.rotation_euler=(-.55,0,0);ck.scale=(.95*pops(t,3.42),)*3;[setattr(x.rotation_euler,'y',t*w_) for x,w_ in zip(h,(1.,6.,20.))];titles(H,t)
+        T_=q+Vector((0,0,.9));a=(T_,mix(2.7,3.3,ease(t/1.2)),mix(.45,.62,ease(t/1.2)),mix(.5,.1,ease(t/1.2)));m_=sm(1.3,1.8,t)*(1-sm(3.0,3.4,t));v=(T_,a[1]+4.2*m_,a[2]+.20*m_,a[3]);z=sm(3.05,3.5,t);v=(Vector(v[0]).lerp(M.P(140.6,36.0,.75),z),mix(v[1],4.6,z),mix(v[2],.62,z),v[3]);look(*v,t=t,amt=.007)
     return u
 def station(c1,sg_):
     W_((.42,.55,.72),1.,(.92,.88,.82));clouds(22,9,6,(.95,.95,.94));rails();pf=mat('pfm',(.42,.42,.43),.9,noise=10);[box((d*1.75,6,.22),(2.1,20,.55),pf,None,bev=.03) for d in(-1,1)];[box((d*.78,6,.502),(.10,20,.012),Y_(.4),None,bev=0) for d in(-1,1)];[box((d*2.0,6,2.75),(1.7,14,.10),c1,None,bev=.02) for d in(-1,1)];[cyl((d*1.85,1.6+2.4*i,1.6),.06,2.3,STEEL()) for d in(-1,1) for i in range(4)];light((-3,-4,5),(0,1,1),520,.8,(1,.94,.84));light((3,-3,3),(0,1,1),220,.8,(.7,.82,1))
@@ -96,12 +136,16 @@ def g_ger():
         titles(T,t);camh(mix(mix((-1.0,-2.0,1.3),(0,-2.9,1.75),ease(t/1.2)),(0,-2.45,1.8),sm(3.7,3.9,t)),(-.02,.6,1.82),28,t,.007+.05*math.exp(-abs(t-3.88)*8))
     return u
 # ================================================================ PARTNERS
+NATO_=('France','United Kingdom','Italy','Spain','Portugal','Belgium','Netherlands','Luxembourg','Denmark','Norway','Sweden','Finland','Estonia','Latvia','Lithuania','Poland','Czechia','Slovakia','Hungary','Slovenia','Croatia','Albania','North Macedonia','Montenegro','Greece','Bulgaria','Romania','Turkey','Iceland')
 def h_call():
-    room((.04,.08,.20));g=ger((-.52,.55,0),.25,'open',.92);j=jpn((.52,.55,0),-.25,'open',.92);[handset(c) for c in(g,j)];N=[(eu(n,(x,y+.35,.72),0,'grin',.72),x,.85+.10*i) for i,(n,x,y) in enumerate((('fra',-1.02,1.5),('ita',-.58,1.5),('gbr',-.14,1.5),('nld',-.80,2.2),('swe',-.36,2.2)))];a=am((.52,1.75,1.12),0,'grin',.90);box((-.55,2.15,.36),(1.45,1.3,.72),mat('rsr',(.03,.06,.18),.7),None,bev=.03);box((.62,1.9,.56),(.85,.8,1.12),mat('rsr'),None,bev=.03);key3((0,.8,1.4),1.3);T=TT(('THE PARTNERS!',.235,Y_(2.3),.10,.82),('GERMANY: NATO',.235,DEY(),.90,2.12),('31 FRIENDS!',.31,Y_(2.4),2.18,3.08),('JAPAN: AMERICA!',.215,JPT(),3.14,99),z=3.12)
+    M=Map(ALL,HOT_,skip=NATO_);sun();nb=mat('nto',(.03,.16,.62),.55,emit=.10);wl=mat('gwl',(1,1,1),.5,emit=1.6);gl_=mat('glnd',(.15,.23,.085),.95,noise=4);S_=[]
+    for i,n in enumerate(sorted(NATO_,key=lambda n:abs(gm.data()[n][0][0][0]-10.4)+abs(gm.data()[n][0][0][1]-51))): R=[M._r(r) for r in gm.data()[n] if max(p[1] for p in r)>33 and max(p[0] for p in r)>-26 and min(p[1] for p in r)<72];gm._poly(R,-.06,.05,gl_);S_.append((gm._poly(R,-.06,.13,nb,None,wl,.014),1.62+.034*i))
+    gp=GE(M)+Vector((0,-.45,0));jp=M.P(138.2,36.0,M.top);g=ger(gp,0,'open',.92);j=jpn(jp,0,'open',.86);[handset(c) for c in(g,j)];[lean(c,-.22) for c in(g,j)];a=am(tuple(M.P(142.6,38.6,M.top)),0,'grin',.86);H=hud(('THE PARTNERS!',.29,Y_(2.3),.10,.82),('GERMANY CALLS...',.25,DEY(),.90,1.66),('NATO!',.52,WE(2.),1.70,2.14),('31 FRIENDS!',.36,Y_(2.4),2.18,3.06),('JAPAN CALLS...',.27,JPT(),3.13,3.96),('AMERICA!',.42,WE(2.),4.02,99));VG=(gp+Vector((0,0,.72)),4.1,.52,-.15);VJ=(M.P(140.0,37.0,.75),4.6,.62,.1)
     def u(p,t):
-        v=t>3.05;g.pose(la=(.4,.1),ra=(2.05,-.30),le=.4,re=1.95,brow=.3 if not v else .7,look=(.2,0) if not v else (.8,0));j.pose(la=(.4,.1),ra=(2.05,-.30),le=.4,re=1.95,brow=.7 if not v else -.2,look=(-.8,0) if not v else (0,0));[c.idle(1.) for c in(g,j)];g.mouth('open' if (.85<t<3 and sin(t*15)>0) else 'grin');j.mouth('open' if v and sin(t*15)>0 else 'flat')
-        for i,(c,x,d) in enumerate(N): c.root.location.z=mix(-2.2,.72+.42*(i>2),ease((t-d+.15)/.3))+.08*abs(sin(t*8+i))*(t>d+.2);yes(c) if t<3.1 else cross_(c);c.idle(1.)
-        a.root.location.z=mix(-2.4,1.12,sm(3.75,4.0,t));cross_(a);a.idle(1.);titles(T,t);camh(mix(mix((1.1,-1.8,1.2),(-.10,-2.9,1.75),ease(t/1.4)),(.10,-2.9,1.75),sm(3.,3.4,t)),mix((-.1,.8,1.72),(.06,.8,1.74),sm(3.,3.4,t)),28,t,.008+.05*math.exp(-abs(t-2.25)*8)+.05*math.exp(-abs(t-4.05)*8))
+        for e,d in S_: k=pops(t,d,6);e.location.z=-.30+.30*min(1.15,k);hid(e,t<d)
+        for i,(c,on) in enumerate(((g,.85<t<3.),(j,t>3.1))): c.pose(la=(.4,.1),ra=(2.05,-.30),le=.4,re=1.95,brow=.3,look=(0,0));c.idle(1.);c.mouth('open' if on and sin(t*15)>0 else 'grin')
+        z=sm(3.88,4.06,t);a.root.location.z=mix(5.,M.top,z**2);hid(a.root,t<3.85);yes(a) if t>4.05 else a.pose(la=(2.4,.4),ra=(2.4,.4),le=.2,re=.2);a.idle(1.);titles(H,t);o=sm(1.5,2.0,t);v=(Vector(VG[0]).lerp(M.P(12,50,.2),o),mix(VG[1],11.5,o),mix(VG[2],1.0,o),VG[3])
+        v=v if t<3.0 else fly(v,VJ,(t-3.0)/.42,6.);look(*v,t=t,amt=.007+.05*math.exp(-abs(t-4.06)*9))
     return u
 def h_usa():
     ring_();a=am((0,.7,0),0,'flat',.98);b=am((.55,.7,0),-.5,'open',.98);D=sweat(a);T=TT(('BUT WAIT...',.31,WE(1.9),.06,.80),('AMERICA IS IN NATO',.18,SKT(),.86,2.34),('AMERICA VS AMERICA',.185,RG(),2.40,3.56),('BRO, WHAT?!',.31,Y_(2.4),3.60,99),z=2.98)
@@ -115,6 +159,14 @@ def h_usa():
         drip(D,t if t>1.4 else -9);titles(T,t);camh(mix(mix((-.7,-1.5,1.4),(0,-2.1,1.75),ease(t/1.3)),(0,-2.8,1.7),k),(0,.6,1.80),27,t,.008+.05*math.exp(-abs(t-2.45)*8)+.05*math.exp(-abs(t-3.66)*8))
     return u
 def j_quiet(): return flowers(5.16,((.80,.80,.74),(.62,.45,.66)),1)
-def m_end(): return ending(ger,jpn,'GERMANY?','JAPAN?',DEY(),JPT(),.54,1.32,1.86,2.38,1,(.21,.25))
-CUTS=[(0,a_lock,'cut'),(3.20,a_beast,'whip'),(5.45,b_vs,'whip'),(8.65,b_pals,'cut'),(12.20,c_sold,'whip'),(18.25,d_money,'whip'),(23.85,e_sea,'whip'),(28.80,e_boo,'cut'),(31.10,g_globe,'whip'),(35.40,g_jap,'whip'),(38.65,g_ger,'cut'),(43.65,h_call,'whip'),(48.25,h_usa,'cut'),(52.55,j_quiet,'black'),(58.55,m_end,'whip')]
+def faceoff(T,q1=(9,9),q2=(9,9),s_=1):
+    """the two in front of their countries, standing as flag panels"""
+    W_((.02,.025,.06),.7);floor((.06,.07,.13),.35);P=panels();a=ger((-.60,.45,0),.3,'smirk',.95);b=jpn((.60,.45,0),-.3,'smirk',.95);light((-1.8,-2.8,3.4),(0,.8,1.3),360,.5,WARM);light((2.4,-2,2.4),(0,.8,1.3),220,.5,(.55,.7,1));light((0,2.6,4.2),(0,.5,1.3),240,.6,(.8,.85,1));H=hud(*T,y=.98)
+    def u(p,t):
+        for i,(c,(x,y),d) in enumerate(((a,q1,1),(b,q2,-1))): on=x<t<y;(yes(c) if on else fists(c,t,i,d));c.idle(1.);c.root.location.z=.14*abs(sin(t*10))*on+.03*abs(sin(t*7+i));c.mouth('open' if on else 'smirk');P[i].scale=(1+.14*on+.02*sin(t*4+i),)*3
+        titles(H,t);camh(mix((-1.2*s_,-1.8,.7),(0,-3.0,1.75),ease(t/(1.3 if s_>0 else .7))),(0,.5,mix(1.6,1.92,ease(t/(1.3 if s_>0 else .7)))),27,t,.009)
+    return u
+def b_who(): return faceoff((('WHO WINS?!',.42,Y_(2.3),.03,99),),s_=-1)
+def m_end(): return faceoff((('1 VS 1',.42,Y_(2.3),.54,1.28),('GERMANY?',.38,DEY(),1.32,1.84),('JAPAN?',.44,JPT(),1.86,2.34),('WHO YOU GOT?',.34,Y_(2.3),2.38,99)),(1.32,1.82),(1.82,2.38))
+CUTS=[(0,a_lock,'cut'),(3.20,a_beast,'whip'),(5.45,b_vs,'whip'),(7.73,b_who,'cut'),(8.65,b_pals,'cut'),(12.20,c_sold,'whip'),(18.25,d_money,'whip'),(23.85,e_sea,'whip'),(28.80,e_boo,'cut'),(31.10,g_fly,'whip'),(35.40,g_jap,'whip'),(38.65,g_ger,'cut'),(43.65,h_call,'whip'),(48.25,h_usa,'cut'),(52.55,j_quiet,'black'),(58.55,m_end,'whip')]
 END=62.4

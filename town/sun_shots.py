@@ -143,9 +143,9 @@ def Home3(mood='night'):
 # ------------------------------------------------------------------ 0
 def open_():
     """the whole world cut open: sun and villas above, the dark town below"""
-    u_=Under(z=None,near=False,shaft=False,roof=False,fogd=.0035);w3.FOG[0]=None;light_('day');nosun();zr=21.;st=mat('rusts',(.20,.15,.13),.7,.3);box((0,40,zr+.6),(150,117,1.6),st,None,0);[box((x,-18.7,zr+.55),(.55,.5,1.9),mat('rustq',(.12,.09,.08),.6,.4),None,.05) for x in range(-40,41,4)];[cyl((0,-18.9,zr+q),.13,150,mat('rustp',(.30,.14,.07),.5,.6),None,(0,pi/2,0),12) for q in(-.1,1.15)]
+    u_=Under(z=None,near=False,shaft=False,roof=False,fogd=.0035);w3.FOG[0]=None;q=MOOD['day'];sky(q[0],q[1],q[2],.80,None,cover=.50);zr=21.;st=mat('rusts',(.20,.15,.13),.7,.3);box((0,40,zr+.6),(150,117,1.6),st,None,0);[box((x,-18.7,zr+.55),(.55,.5,1.9),mat('rustq',(.12,.09,.08),.6,.4),None,.05) for x in range(-40,41,4)];[cyl((0,-18.9,zr+q),.13,150,mat('rustp',(.30,.14,.07),.5,.6),None,(0,pi/2,0),12) for q in(-.1,1.15)]
     box((0,40,zr+1.45),(150,117,.12),mat('gr3',(.20,.52,.10),.95),None,0);box((0,40,zr+1.49),(7,117,.12),mat('pvt',(.66,.56,.42),.7),None,0);[box((d*3.6,40,zr+1.55),(.3,117,.16),GOLD(),None,0) for d in(-1,1)]
-    G=emp((0,0,zr+1.5));old=set(lib.S.collection.objects);[villa(d*(8.4+.6*(i%2)),-9+9*i,-d*.75,.80) for i in range(4) for d in(-1,1)];[palm(d*4.7,-15+6*i,.95,0,i) for i in range(8) for d in(-1,1)];box((-8.3,-14.6,.03),(5.6,5.4,.08),water(),None,0);lounge(6.6,-14.6,.3);umbrella(7.9,-13.8);p=rich1((6.6,-14.6,0),.3);p.sit((.4,.4),(.4,.4),(0,0,0))
+    G=emp((0,0,zr+1.5));old=set(lib.S.collection.objects);[villa(d*(8.4+.6*(i%2)),-9+9*i,-d*.75,.80) for i in range(4) for d in(-1,1)];[palm(d*4.7,-15+6*i,.95,0,i) for i in range(8) for d in(-1,1)];box((-8.3,-14.6,.03),(5.6,5.4,.08),water(),None,0);lounge(1.25,-15.6,.25);umbrella(2.35,-14.7);p=rich1((1.25,-15.6,0),.25);p.sit((.4,.4),(.4,.4),(0,0,0));w_=one_(1,(-1.5,-15.2,0),.25);w_.pose((.2,2.4),(.2,.3));w_.face('joy',0,1,'happy')
     for o in set(lib.S.collection.objects)-old:
         if o.parent is None: o.parent=G
     box((0,86,7.5),(220,.4,27),mat('bkd',(.010,.013,.028),1.),None,0);[box((d*62,30,7.5),(.4,120,27),mat('bkd'),None,0) for d in(-1,1)]

@@ -29,6 +29,10 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         d.rectangle((0,0,W*.42,H*7/13),fill=(20,40,110));q=.019*W
         for j in range(5):
             for i in range(6 if j%2==0 else 5): x=W*.42*(i+.5+.5*(j%2))/6;y=H*7/13*(j+.5)/5;d.polygon([(x+q*(1 if n%2==0 else .42)*math.sin(n*math.pi/5),y-q*(1 if n%2==0 else .42)*math.cos(n*math.pi/5)) for n in range(10)],fill=(245,245,245))
+    elif k=='se': d.rectangle((0,0,W,H),fill=(0,82,160));q=.045*H;d.rectangle((.36*W-q,0,.36*W+q,H),fill=(255,198,0));d.rectangle((0,.52*H-q,W,.52*H+q),fill=(255,198,0))
+    elif k=='no':
+        d.rectangle((0,0,W,H),fill=(190,12,38));x,y=.155*W,.745*H     # the cross sits over the wide southern part
+        for q,c in((.040*H,(240,240,240)),(.020*H,(0,30,92))): d.rectangle((x-q,0,x+q,H),fill=c);d.rectangle((0,y-q,W,y+q),fill=c)
     elif k=='tr': d.rectangle((0,0,W,H),fill=(215,8,22));q=.30*H;x,y=.40*W,.5*H;d.ellipse((x-q,y-q,x+q,y+q),fill=(240,240,240));x+=.29*q;r_=.80*q;d.ellipse((x-r_,y-r_,x+r_,y+r_),fill=(215,8,22));x+=1.02*q;d.polygon([(x-q*.44*(1 if n%2==0 else .40)*math.cos(n*math.pi/5),y+q*.44*(1 if n%2==0 else .40)*math.sin(n*math.pi/5)) for n in range(10)],fill=(240,240,240))
     elif k=='ca':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W*.27,H),fill=(213,0,0));d.rectangle((W*.73,0,W,H),fill=(213,0,0));q=.19*min(W,H);x,y=W/2,H*.5

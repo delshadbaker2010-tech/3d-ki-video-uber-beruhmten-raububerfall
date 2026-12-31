@@ -1,6 +1,6 @@
 """3D board-game map: the countries of an episode are raised slabs with their flag on top, everything else is one borderless land mass.
 Figures, pawns, tanks and subs stand on it; the camera flies from country to country. Outlines: Natural Earth 1:50m (public domain, geo50.json)."""
-import os,json
+import os,json,math
 from PIL import Image,ImageDraw
 _D=os.path.dirname(os.path.abspath(__file__));_G=None
 def data():
@@ -14,6 +14,17 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
     if k in S_:
         o,C=S_[k]
         for i,q in enumerate(C): d.rectangle((0,H*i//3,W,H*(i+1)//3) if o=='h' else (W*i//3,0,W*(i+1)//3,H),fill=q)
+    elif k=='br':
+        d.rectangle((0,0,W,H),fill=(0,146,60));m=.09*min(W,H);d.polygon([(m,H/2),(W/2,m),(W-m,H/2),(W/2,H-m)],fill=(255,215,0));q=.20*min(W,H);d.ellipse((W/2-q,H/2-q,W/2+q,H/2+q),fill=(0,35,115));d.arc((W/2-1.35*q,H/2-.25*q,W/2+1.35*q,H/2+2.2*q),232,308,fill=(240,240,240),width=int(q*.17))
+    elif k in('ar','uy'):
+        n=3 if k=='ar' else 9;B=(108,172,228) if k=='ar' else (0,56,168)
+        for i in range(n): d.rectangle((0,H*i/n,W,H*(i+1)/n),fill=(240,240,240) if (i%2)==(1 if k=='ar' else 0) else B)
+        if k=='uy': d.rectangle((0,0,W*.45,H*5/9),fill=(240,240,240))
+        x,y,q=(c[0]*W,H/2,.075*H if H>W else .13*H) if k=='ar' else (W*.22,H*.27,H*.13);[d.line((x,y,x+1.75*q*math.cos(i*math.pi/8),y+1.75*q*math.sin(i*math.pi/8)),fill=(250,180,20),width=max(3,int(q*.16))) for i in range(16)];d.ellipse((x-q,y-q,x+q,y+q),fill=(250,180,20))
+    elif k=='ro': [d.rectangle((W*i/3,0,W*(i+1)/3,H),fill=q) for i,q in enumerate(((0,43,127),(252,209,22),(206,17,38)))]
+    elif k=='ca':
+        d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W*.27,H),fill=(213,0,0));d.rectangle((W*.73,0,W,H),fill=(213,0,0));q=.19*min(W,H);x,y=W/2,H*.5
+        L=[(0,-1.),(.18,-.66),(.42,-.78),(.32,-.22),(.62,-.52),(.68,-.36),(1.,-.42),(.88,-.10),(1.,0),(.52,.36),(.58,.56),(.06,.48),(.06,1.)];L=L+[(-a_,b_) for a_,b_ in L[::-1]];d.polygon([(x+a_*q,y+b_*q) for a_,b_ in L],fill=(213,0,0))
     elif k=='jp': x,y=c[0]*W,(1-c[1])*H;q=r*H;d.ellipse((x-q,y-q,x+q,y+q),fill=(200,0,32))
     else: raise KeyError(k)
     f='/tmp/keyhole_flag_%s_%d.png'%(k,os.getpid());im.save(f);return f

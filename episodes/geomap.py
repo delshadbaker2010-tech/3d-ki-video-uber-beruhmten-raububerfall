@@ -29,6 +29,7 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         d.rectangle((0,0,W*.42,H*7/13),fill=(20,40,110));q=.019*W
         for j in range(5):
             for i in range(6 if j%2==0 else 5): x=W*.42*(i+.5+.5*(j%2))/6;y=H*7/13*(j+.5)/5;d.polygon([(x+q*(1 if n%2==0 else .42)*math.sin(n*math.pi/5),y-q*(1 if n%2==0 else .42)*math.cos(n*math.pi/5)) for n in range(10)],fill=(245,245,245))
+    elif k=='tr': d.rectangle((0,0,W,H),fill=(215,8,22));q=.30*H;x,y=.40*W,.5*H;d.ellipse((x-q,y-q,x+q,y+q),fill=(240,240,240));x+=.29*q;r_=.80*q;d.ellipse((x-r_,y-r_,x+r_,y+r_),fill=(215,8,22));x+=1.02*q;d.polygon([(x-q*.44*(1 if n%2==0 else .40)*math.cos(n*math.pi/5),y+q*.44*(1 if n%2==0 else .40)*math.sin(n*math.pi/5)) for n in range(10)],fill=(240,240,240))
     elif k=='ca':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W*.27,H),fill=(213,0,0));d.rectangle((W*.73,0,W,H),fill=(213,0,0));q=.19*min(W,H);x,y=W/2,H*.5
         L=[(0,-1.),(.18,-.66),(.42,-.78),(.32,-.22),(.62,-.52),(.68,-.36),(1.,-.42),(.88,-.10),(1.,0),(.52,.36),(.58,.56),(.06,.48),(.06,1.)];L=L+[(-a_,b_) for a_,b_ in L[::-1]];d.polygon([(x+a_*q,y+b_*q) for a_,b_ in L],fill=(213,0,0))

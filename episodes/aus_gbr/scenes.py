@@ -32,7 +32,7 @@ D=Duel_(A_,B_,(-30,160,-50,64),.22,30.,())
 def a_fight():
     oval(60,4);a=aus((-.66,.95,0),.45,'flat',.96);b=gbr((.66,.95,0),-.45,'flat',.96);BT=[]
     for c,d in((a,1),(b,-1)): q=emp((0,-.05,-.50),c.arm[1 if d>0 else 0]);bt=bat(q,.80);bt.rotation_euler=(pi,0,0);bt.location=(0,0,.25);BT.append(q)
-    B=cball(.10);U=urn(None,.20);U.location=(0,.12,0);pd=cyl((0,.12,-.3),.17,.62,WHT(),None,v=40,bev=.02);SP=[star((0,0,-9),.10,Y_(2.),None) for _ in range(6)];H=hud(('140+ YEARS!!',.33,INK(),1.55,3.25),('OVER THIS?!',.34,RDK(),3.32,99),y=.92)
+    B=cball(.10);U=urn(None,.30);U.location=(0,.12,0);pd=cyl((0,.12,-.3),.17,.62,WHT(),None,v=40,bev=.02);SP=[star((0,0,-9),.10,Y_(2.),None) for _ in range(6)];H=hud(('140+ YEARS!!',.33,INK(),1.55,3.25),('OVER THIS?!',.34,RDK(),3.32,99),y=.92)
     def u(p,t):
         o=t>3.3;q=sin(t*9);hit=max(0,q)**6
         for c,d in((a,1),(b,-1)):
@@ -42,7 +42,7 @@ def a_fight():
             c.root.location.x=-d*(.66-.10*hit*(not o));c.root.location.y=.95+.75*sm(3.3,3.7,t);c.root.location.z=.05*abs(q)*(not o);c.idle(1.);c.mouth('open' if (not o and sin(t*13+d)>0) or o else 'flat')
         B.location=(.25*sin(t*9),.45,1.55+.30*abs(sin(t*9))) if not o else (0,0,-9);B.rotation_euler=(t*9,t*5,0)
         for i,x in enumerate(SP): f=(t*1.43+.25)%1;x.location=(.5*f*cos(i*pi/3),.42,1.75+.5*f*sin(i*pi/3)) if (f<.35 and not o) else (0,0,-9)
-        k=ease((t-3.15)/.3);U.location.z=mix(-.6,.01,k);pd.location.z=mix(-.9,-.30,k);titles(H,t);z=sm(3.3,3.75,t);camh(mix(mix((.9,-1.9,.9),(0,-2.9,1.55),ease(t/1.3)),(.05,-1.9,.62),z),mix((0,.9,1.42),(0,.5,.68),z),28,t,.012+.05*math.exp(-abs(t-3.35)*8))
+        k=ease((t-3.15)/.3);U.location.z=mix(-.6,.60,k);pd.location.z=mix(-.9,.29,k);titles(H,t);z=sm(3.3,3.75,t);camh(mix(mix((.9,-1.9,.9),(0,-2.9,1.55),ease(t/1.3)),(.05,-1.9,.62),z),mix((0,.9,1.42),(0,.5,.68),z),28,t,.012+.05*math.exp(-abs(t-3.35)*8))
     return u
 def a_cup():
     W_((.04,.02,.05),.8,(.30,.20,.28));box((0,3,2),(9,.1,6),mat('cwl',(.16,.03,.06),.9,noise=6),None,bev=0);floor((.10,.05,.05),.4);cyl((0,.6,.30),.52,.60,WHT(),None,v=60,bev=.04);sph((0,.6,.64),(.42,.42,.11),mat('vlv',(.20,.02,.22),.95,noise=18),None,seg=36);U=urn(None,.50);U.location=(0,.6,.70);a=aus((-.86,1.15,0),.45,'open',.92);b=gbr((.86,1.15,0),-.45,'open',.92);PF=puffs(9,.5);rl=emp((.42,.55,.70));box((0,0,.27),(.10,.03,.54),mat('rul',(.95,.80,.30),.6),rl,bev=.01);[box((-.02,-.018,.03+.053*i),(.045,.006,.008),INK(),rl,bev=0) for i in range(10)];light((0,-1.2,3.6),(0,.6,.9),420,.3,(1,.90,.72));light((-2.4,-2.6,2.6),(0,.9,1.2),300,.6,(1,.86,.76));light((2.4,-2.4,2.6),(0,.9,1.2),240,.6,(.8,.84,1))

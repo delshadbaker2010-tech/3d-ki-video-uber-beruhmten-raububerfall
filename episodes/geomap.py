@@ -41,6 +41,9 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         xm,ym=(x0+x1)/2,(y0+y1)/2
         for q,c in((w_*.95,(240,240,240)),(w_*.55,(200,16,46))): d.rectangle((xm-q,y0,xm+q,y1),fill=c);d.rectangle((x0,ym-q,x1,ym+q),fill=c)
         for x,y,r in((.30,.64,.062),(.72,.34,.036),(.64,.52,.036),(.80,.50,.036),(.72,.70,.036),(.76,.58,.022)): d.polygon([(x*W+r*H*1.3*(1 if n%2==0 else .5)*math.sin(n*math.pi/7),y*H-r*H*1.3*(1 if n%2==0 else .5)*math.cos(n*math.pi/7)) for n in range(14)],fill=(240,240,240))
+    elif k=='gr':
+        for i in range(9): d.rectangle((0,H*i/9,W,H*(i+1)/9),fill=(13,94,175) if i%2==0 else (240,240,240))
+        x1,y1=.44*W,H*5/9;d.rectangle((0,0,x1,y1),fill=(13,94,175));q=H/18;d.rectangle((x1/2-q,0,x1/2+q,y1),fill=(240,240,240));d.rectangle((0,y1/2-q,x1,y1/2+q),fill=(240,240,240))
     elif k=='eg':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W,H*.34),fill=(206,17,38));d.rectangle((0,H*.67,W,H),fill=(12,12,14));x,y,q=.42*W,.505*H,.135*H;g=(200,150,20)     # simplified golden eagle
         d.polygon([(x-q*.95,y-q*.85),(x-q*.30,y-q*.45),(x-q*.25,y-q),(x+q*.25,y-q),(x+q*.30,y-q*.45),(x+q*.95,y-q*.85),(x+q*.80,y+q*.45),(x+q*.35,y+q*.55),(x+q*.45,y+q),(x-q*.45,y+q),(x-q*.35,y+q*.55),(x-q*.80,y+q*.45)],fill=g)

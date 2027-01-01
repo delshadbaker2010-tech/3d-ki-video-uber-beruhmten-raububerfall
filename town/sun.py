@@ -37,3 +37,4 @@ FX=[(0,4,.0,'click',.6),(1,2,-.1,'creak',1.),(1,8,.0,'shimmer',.6),(2,5,.0,'dong
 EMO={0:'low',1:'low',2:'plain',3:'plain',4:'fun',5:'hype',6:'warm',7:'warm',8:'sad',9:'low',10:'low',11:'plain',12:'low',13:'warm',14:'sad',15:'warm',16:'hype',17:'low',18:'low',19:'low',20:'scared',21:'low',22:'low',23:'plain',24:'sad',25:'sad',26:'warm',27:'sad',28:'hype',29:'scared',30:'low',31:'cry'}
 COL={}
 DUCK=('pools',(-12.9,7.4,.02),.5,1.2)
+PART='PART 2?'

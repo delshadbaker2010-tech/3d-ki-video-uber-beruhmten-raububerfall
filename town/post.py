@@ -30,7 +30,11 @@ OFF=16;K0=round(J['lines'][0]['w'][3][1]*24)-1;NF=44
 if NEW: OFF=K0=0
 #                # every video starts with a flight over the town: OFF extra pictures, then until the fourth word
 VG=np.float32(1-.34*np.clip(np.hypot(*np.meshgrid(np.linspace(-.85,.85,W),np.linspace(-1,1,H)))-.45,0,1)**1.6)[...,None]
+PART=getattr(ST,'PART','');EXT=48 if PART else 0                            # a story that goes on ends with a dark still picture and e.g. PART 2?
+if PART:
+    F0=F;F=ImageFont.truetype(D+'/fonts/Montserrat.ttf',150);F.set_variation_by_axes([900]);PS=sprite(PART,(255,205,60));F=F0
 def frame(f):
+    if f>=N+OFF: return end_(f-N-OFF)
     i=f-OFF;fly=i<K0;q=(NF-1)*f/(OFF+K0-1)
     a=cv2.imread(D+'/out/fly/%s/%05d.jpg'%(FLY,round(q)) if fly else O+'frames/%05d.jpg'%i);a=cv2.resize(a,(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)/255;a=np.clip(a+.55*(a-cv2.GaussianBlur(a,(0,0),1.5)),0,1)
     s=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA);l=s.max(2,keepdims=True);b=cv2.GaussianBlur(s*np.clip((l-.80)/.2,0,1),(0,0),9);a=1-(1-a)*(1-np.clip(cv2.resize(b,(W,H)),0,1)*.22)
@@ -56,6 +60,12 @@ def frame(f):
         if t0<=t+1e-6<t1:
             x=min(1,(t-t0)/.10+.25);z=min(zz,1000/s.shape[1])*(.82+.18*(1+2.2*(x-1)**3+1.2*(x-1)**2));o=cv2.resize(s,None,fx=z,fy=z,interpolation=cv2.INTER_LINEAR);h,w=o.shape[:2];w=min(w,W);o=o[:,:w];y0=int(capy(t0,t1)-h/2+jt*4*np.sin(i*2.7));x0=int(np.clip((W-w)//2+jt*5*np.sin(i*3.9),0,W-w));r=a[y0:y0+h,x0:x0+w];r*=1-o[...,3:];r+=o[...,:3]
     return (np.clip(a,0,1)*255+.5).astype(np.uint8).tobytes()
+def end_(j):
+    u=j/EXT;a=np.frombuffer(frame(N+OFF-1),np.uint8).reshape(H,W,3).astype(np.float32)/255;d=min(1,(j+1)/4);y=(a@np.array([.114,.587,.299],np.float32))[...,None];a=(a+(y-a)*.55*d)*(1-.58*d);M=cv2.getRotationMatrix2D((W/2,H*.42),0,1+.07*u);a=cv2.warpAffine(a,M,(W,H),borderMode=cv2.BORDER_REFLECT)
+    k=j-4
+    if k>=0:                                                                # the words slam in, shake and then breathe
+        z=1.35*(1+.6*max(0,1-k/4)**2)*(1+.025*np.sin(k*.35));o=cv2.resize(PS,None,fx=z,fy=z,interpolation=cv2.INTER_LINEAR);h,w=o.shape[:2];c=max(0,(w-W)//2);o=o[:,c:c+W];w=o.shape[1];sh=14*np.exp(-k/4);y0=int(H*.40-h/2+sh*np.sin(k*2.9));x0=int(np.clip((W-w)//2+sh*np.sin(k*3.7),0,W-w));r=a[y0:y0+h,x0:x0+w];r*=1-o[...,3:];r+=o[...,:3]
+    return (np.clip(a,0,1)*255+.5).astype(np.uint8).tobytes()
 Q=importlib.import_module(n+'_shots');import glob,random
 CT=[]
 for c in sorted((json.load(open(f)) for f in glob.glob(O+'cut_*.json')),key=lambda c:c['a']):
@@ -70,6 +80,11 @@ def wind():
     """sound of the flight: wind that rises, gulls, then a soft boom when we land next to Captain"""
     import soundfile as sf;from scipy.signal import butter,sosfilt
     x,sr=sf.read(O+'mix.wav')
+    if EXT:                                                                 # the music stops, a deep boom under the words, then it rings out
+        m=int(EXT/24*sr);e=np.zeros((m,2));t=np.arange(m)/sr;r=np.random.RandomState(4);L=int(.25*sr);k=int(1.6*sr);ir=r.randn(k,2)*np.exp(-np.arange(k)/sr*3.4)[:,None]
+        for c in(0,1):
+            w=np.fft.irfft(np.fft.rfft(x[-L:,c],L+k)*np.fft.rfft(ir[:,c],L+k))[L:L+m];w=sosfilt(butter(2,2600,'low',fs=sr,output='sos'),w);e[:len(w),c]+=w/max(1e-6,np.abs(w).max())*.16
+        s0=int(4/24*sr);q=t[:m-s0];p=2*np.pi*(38*q+9*(1-np.exp(-q*9)));b=np.tanh(1.8*np.sin(p)*np.exp(-q*2.1))*.55+.20*np.sin(3*p)*np.exp(-q*7);h_=sosfilt(butter(2,[180,3200],'band',fs=sr,output='sos'),r.randn(len(q)))*np.exp(-q*11)*.45;e[s0:]+=(b+h_)[:,None];e*=np.minimum(1,(m/sr-t)/.25)[:,None];x=np.vstack([x,e])
     if NEW: return sf.write(O+'mixf.wav',x,sr)
     T=(OFF+K0)/24;m=int(T*sr);t=np.arange(m)/sr;r=np.random.RandomState(3);w=np.zeros((m+sr,2))
     for c in(0,1):
@@ -82,7 +97,7 @@ if __name__=='__main__':
     if len(sys.argv)>2: cv2.imwrite(O+'post.jpg',cv2.resize(np.hstack([np.frombuffer(frame(int(k)+OFF),np.uint8).reshape(H,W,3) for k in sys.argv[2:]]),None,fx=.45,fy=.45,interpolation=cv2.INTER_AREA));sys.exit()
     r=subprocess.run(['ffmpeg','-hide_banner','-i',O+'mix.wav','-af','ebur128','-f','null','-'],capture_output=True,text=True).stderr;g=-14-float(re.findall(r'I:\s+(-[\d.]+) LUFS',r)[-1])
     wind()
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','%dx%d'%(W,H),'-r','24','-i','-','-i',O+'mixf.wav','-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-pix_fmt','yuv420p','-af','volume=%.2fdB,alimiter=limit=0.80:level=0,aresample=48000'%g,'-c:a','aac','-b:a','192k','-movflags','+faststart','-t','%.4f'%((N+OFF)/24),D+'/out/%s.mp4'%n],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','%dx%d'%(W,H),'-r','24','-i','-','-i',O+'mixf.wav','-c:v','libx264','-preset','medium','-crf','20','-maxrate','8M','-bufsize','16M','-pix_fmt','yuv420p','-af','volume=%.2fdB,alimiter=limit=0.80:level=0,aresample=48000'%g,'-c:a','aac','-b:a','192k','-movflags','+faststart','-t','%.4f'%((N+OFF+EXT)/24),D+'/out/%s.mp4'%n],stdin=subprocess.PIPE)
     with Pool(4) as pool:
-        for f in pool.imap(frame,range(N+OFF),chunksize=4): p.stdin.write(f)
+        for f in pool.imap(frame,range(N+OFF+EXT),chunksize=4): p.stdin.write(f)
     p.stdin.close();sys.exit(p.wait())

@@ -127,7 +127,8 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 17. [x] Chile vs. Peru
 18. [ ] Vietnam vs. Thailand (moved behind 20 on 1 Jan 2027: the ceasefire between Thailand and Cambodia is fragile, check again)
 19. [x] UK vs. Germany
-20. [in work] Finland vs. Sweden
+20. [x] Finland vs. Sweden
+21. [in work] Italy vs. France (replaces 13)
 Skip while a real war or fighting between the two is going on; check that before each one.
 Learned from a comment (31 Dec): when a line is about everyone, say "soldier" and not one nationality.
 Check every take: the voice once invented a whole extra round (Italy vs. Spain, "A109"); always compare the transcript with the script and cut extra parts out of take.wav.

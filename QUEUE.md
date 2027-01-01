@@ -136,8 +136,8 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 ## Work list 2, 1 Jan 2027 (same rules, same map style; viewer and owner wishes always go first; check facts and current news before each one)
 1. [x] USA vs. UK (the Pig War of 1859: a whole crisis over one pig)
 2. [x] France vs. Spain (Pheasant Island changes its owner every six months)
-3. [in work] Norway vs. Finland (Norwegians wanted to give Finland a mountain top as a present)
-4. [ ] Brazil vs. Portugal (the capital of Portugal once moved to Rio)
+3. [x] Norway vs. Finland (Norwegians wanted to give Finland a mountain top as a present)
+4. [in work] Brazil vs. Portugal (the capital of Portugal once moved to Rio)
 5. [ ] Denmark vs. Sweden
 6. [ ] USA vs. Japan
 7. [ ] Mexico vs. Argentina

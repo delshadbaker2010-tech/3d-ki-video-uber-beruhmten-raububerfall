@@ -142,7 +142,7 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 3. [x] Norway vs. Finland (Norwegians wanted to give Finland a mountain top as a present)
 4. [x] Brazil vs. Portugal (the capital of Portugal once moved to Rio)
 5. [x] Denmark vs. Sweden
-6. [in work] USA vs. Japan
+6. [x] USA vs. Japan
 7. [in work] Mexico vs. Argentina
 8. [ ] Australia vs. UK
 9. [ ] Greece vs. Italy

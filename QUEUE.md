@@ -143,8 +143,8 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 4. [x] Brazil vs. Portugal (the capital of Portugal once moved to Rio)
 5. [x] Denmark vs. Sweden
 6. [x] USA vs. Japan
-7. [in work] Mexico vs. Argentina
-8. [ ] Australia vs. UK
+7. [x] Mexico vs. Argentina
+8. [in work] Australia vs. UK
 9. [ ] Greece vs. Italy
 10. [ ] Malaysia vs. Singapore
 11. [ ] Poland vs. Czechia (Poland moved into a Czech chapel by mistake in 2020)

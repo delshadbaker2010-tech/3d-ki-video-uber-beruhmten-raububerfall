@@ -20,7 +20,7 @@ B_=dict(n='Argentina',t='ARGENTINA',h=.33,flag=('ar',{}),f=agn,at=(-65.0,-33.5),
 D=Duel(A_,B_,(-132,-20,-58,52),.17,10.,tuple((-70.2+.35*sin(i*2.1),-50+3.0*i,.26+.10*(i%3)) for i in range(14)))
 # ================================================================ HOOK
 def a_shirt():
-    P=stad(False,60,3);W=Crowd(P);b=boxr((-.62,.95,0),.35,'flat',1.0);a=ten((.68,1.0,0),-.35,'grin',.90);s=tee(None,.80);s.location=(.12,.02,.07);s.rotation_euler=(-pi/2+.10,0,.35);S2=sweat(a);H=hud(('HE THREATENED...',.29,INK(),.05,1.96),('MESSI!!',.56,RDK(),2.02,2.66),('OVER A SHIRT?!',.33,RDK(),2.72,99),y=.92)
+    P=stad(False,60,3);W=Crowd(P);b=boxr((-.62,.95,0),.35,'flat',1.0);a=ten((.68,1.0,0),-.35,'grin',.90);s=tee(None,.80);s.location=(.12,.02,.07);s.rotation_euler=(-pi/2+.10,0,.35);S2=sweat(a);H=hud(('HE THREATENED...',.225,INK(),.05,1.96),('MESSI!!',.56,RDK(),2.02,2.66),('OVER A SHIRT?!',.33,RDK(),2.72,99),y=.92)
     def u(p,t):
         W(t);o=t>2.7;q=max(0,sin(t*11))
         b.pose(la=(1.55,-.15),ra=(1.55+.1*q,.05),le=.15+1.3*(1-q),re=.15+1.3*q,brow=-.95,lid=.25,look=(.7,0) if not o else (.5,-.7),lean=.10*q) if not o else b.pose(la=(.9,.1),ra=(1.35,.15),le=1.2,re=.1,brow=-.9,lid=.2,look=(.6,-.8))
@@ -87,7 +87,7 @@ def g_peng():
 # ================================================================ PARTNERS
 def h_call():
     W_((.04,.06,.14),.8,(.25,.28,.48));floor((.08,.10,.18),.4);box((0,3,2),(9,.1,6),mat('wl9',(.05,.10,.26),.85),None,bev=0);us=usa_((0,1.35,0),0,'grin',.98);mx=mex((-.84,.75,0),.35,'grin',.82);ar=agn((.84,.75,0),-.35,'grin',.82);hm=handset(mx,-1,False);ha=handset(ar,1,False);HT=[heart_(None,.14) for _ in range(6)];S2=sweat(us);RG_=[(tor((0,0,0),.10,.014,Y_(2.),None,(pi/2,0,0)),d,i) for d in(-1,1) for i in range(3)];light((-2.6,-3,3.6),(0,.9,1.3),500,.6,(1,.88,.74));light((2.6,-2.6,2.6),(0,.9,1.3),270,.6,(.75,.80,1))
-    H=hud(('THE PARTNERS!',.29,Y_(2.3),.05,.86),('ARGENTINA: US ALLY',.235,ART(),.92,3.04),('MEXICO: NEIGHBOR!',.245,MXT(),3.10,4.46),('BOTH CALL AMERICA',.245,WE(2.),4.52,99),y=.92)
+    H=hud(('THE PARTNERS!',.29,Y_(2.3),.05,.86),('ARGENTINA: US ALLY',.215,ART(),.92,3.04),('MEXICO: NEIGHBOR!',.245,MXT(),3.10,4.46),('BOTH CALL AMERICA',.215,WE(2.),4.52,99),y=.92)
     def u(p,t):
         x=.9<t<3.05;y=3.05<=t<4.5;o=t>=4.5;us.root.location.x=mix(mix(0,.14,sm(.9,1.2,t)),mix(-.14,0,sm(4.4,4.6,t)),sm(3.0,3.3,t))
         if x: us.pose(la=(.4,.1),ra=(1.4,.75),le=.3,re=.2,brow=.1,look=(.8,0))
@@ -124,7 +124,7 @@ def k_chat():
         for r,d in R: r.scale=(pops(t,d,9)+.001,)*3
         f.rotation_euler=(0,.02*sin(t*5),-.08);(c.pose(la=(2.5,.35),ra=(2.5,.35),le=.3,re=.3,brow=.95,look=(.6,.1)) if t<.95 else c.pose(la=(.4,.1),ra=(1.5,.85),le=.3,re=.2,brow=.2,look=(.8,.3)));c.root.location.z=.05*abs(sin(t*11))*(t>1.8);c.idle(1.);c.mouth('open' if t<.95 or sin(t*16)>0 else 'grin');titles(H,t);camh(mix((-.9,-1.6,1.5),(0,-2.75,1.50),ease(t/.8)),(mix(-.4,.02,ease(t/.8)),1.,1.42),28,t,.008+.05*math.exp(-abs(t-.15)*8)+.03*math.exp(-abs(t-1.9)*8))
     return u
-def k_f16(): return D.count(('ARGENTINA',.33,ART(),.03,.56),[dict(i=1,t=0,tt=[('12 F-16s!!',.42,WE(2.),.62,2.02)],kind='jet',n=12,ts=.30,dt=.07,k=1.15,org=(-74,-23.0,4,7.4,8.0),z=1.35,vals=['4','8','12'],tv=.95,ns=.95,ne=2.05)],(2.09,'2 : 1 ARGENTINA',.285,1))
+def k_f16(): return D.count(('ARGENTINA',.33,ART(),.03,.56),[dict(i=1,t=0,tt=[('12 F-16s!!',.42,WE(2.),.62,2.02)],kind='jet',n=12,ts=.30,dt=.07,k=1.15,org=(-74,-23.0,4,7.4,8.0),z=1.35,vals=['4','8','12'],tv=.66,ns=.80,ne=1.62)],(2.09,'2 : 1 ARGENTINA',.285,1))
 # ================================================================ THE 1970s (quiet)
 def l_flee():
     dusk();[box((d*2.6,5+2.6*i,1.5),(1.8,2.3,3.0+.5*(i%2)),mat('hsn%d'%i,(.05+.01*i,.055,.08),.95),None,bev=.02) for d in(-1,1) for i in range(3)];[cyl((x,y,1.2),.03,2.4,DST()) for x,y in((-1.45,3.3),(1.45,5.2))];[sph((x,y,2.45),(.09,)*3,mat('lmp',(1,.70,.30),.4,emit=9),None,seg=14) for x,y in((-1.45,3.3),(1.45,5.2))];light((-1.45,3.0,2.4),(-.6,1.6,.2),90,.2,(1,.66,.30));a=grown('pap',(-.30,1.,0),pi,'flat',.92);b=grown('mum',(.34,1.1,0),pi,'flat',.84,1);S1=scase(None,.95);S2=scase(None,.80);H=hud(('ARGENTINA, 1970s',.235,WE(1.5),.50,3.5),('THOUSANDS HAD TO FLEE',.185,WE(1.5),3.62,99),y=.90)

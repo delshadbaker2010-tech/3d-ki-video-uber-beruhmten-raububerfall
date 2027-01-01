@@ -58,6 +58,9 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         for A,B in(((0,0),(W,H)),((0,H),(W,0))): d.line((A,B),fill=w_,width=int(q));d.line((A,B),fill=r_,width=int(q*.36))
         for z,c in((.088*W,w_),(.052*W,r_)): d.rectangle((W/2-z,0,W/2+z,H),fill=c);d.rectangle((0,H/2-z,W,H/2+z),fill=c)
     elif k=='fi': d.rectangle((0,0,W,H),fill=(244,244,244));q=.055*H;d.rectangle((.42*W-q,0,.42*W+q,H),fill=(0,47,150));d.rectangle((0,.50*H-q,W,.50*H+q),fill=(0,47,150))
+    elif k=='vn':
+        d.rectangle((0,0,W,H),fill=(214,18,24));x,y,q=.43*W,.115*H,.15*W;d.polygon([(x+(q if i%2==0 else q*.4)*math.sin(i*math.pi/5),y-(q if i%2==0 else q*.4)*math.cos(i*math.pi/5)) for i in range(10)],fill=(255,215,0))
+    elif k=='th': [d.rectangle((0,H*a/6,W,H*b/6),fill=q) for a,b,q in((0,1,(190,18,38)),(1,2,(244,244,244)),(2,4,(38,34,92)),(4,5,(244,244,244)),(5,6,(190,18,38)))]
     elif k=='kr':
         d.rectangle((0,0,W,H),fill=(242,242,242));x,y,q=.5*W,.5*H,.25*min(W,H);b=(205,20,45);u_=(0,50,130);d.pieslice((x-q,y-q,x+q,y+q),180-33+66,360-33+66,fill=b);d.pieslice((x-q,y-q,x+q,y+q),0-33+66,180-33+66,fill=u_);a_=math.radians(33);h=q/2
         for s_,c in((-1,b),(1,u_)): X,Y=x+s_*h*math.cos(a_),y+s_*h*math.sin(a_);d.ellipse((X-h,Y-h,X+h,Y+h),fill=c)

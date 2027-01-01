@@ -132,3 +132,17 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 Skip while a real war or fighting between the two is going on; check that before each one.
 Learned from a comment (31 Dec): when a line is about everyone, say "soldier" and not one nationality.
 Check every take: the voice once invented a whole extra round (Italy vs. Spain, "A109"); always compare the transcript with the script and cut extra parts out of take.wav.
+
+## Work list 2, 1 Jan 2027 (same rules, same map style; viewer and owner wishes always go first; check facts and current news before each one)
+1. [ ] USA vs. UK (the Pig War of 1859: a whole crisis over one pig)
+2. [ ] France vs. Spain (Pheasant Island changes its owner every six months)
+3. [ ] Norway vs. Finland (Norwegians wanted to give Finland a mountain top as a present)
+4. [ ] Brazil vs. Portugal (the capital of Portugal once moved to Rio)
+5. [ ] Denmark vs. Sweden
+6. [ ] USA vs. Japan
+7. [ ] Mexico vs. Argentina
+8. [ ] Australia vs. UK
+9. [ ] Greece vs. Italy
+10. [ ] Malaysia vs. Singapore
+11. [ ] Poland vs. Czechia (Poland moved into a Czech chapel by mistake in 2020)
+12. [ ] Germany vs. Austria

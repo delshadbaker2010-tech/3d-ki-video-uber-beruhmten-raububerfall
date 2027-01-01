@@ -121,8 +121,8 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 11. [x] South Korea vs. Germany
 12. [x] Netherlands vs. Belgium
 13. [later] Nigeria vs. South Africa (skipped on 1 Jan 2027: real violence against migrants and a diplomatic row in 2026; ask the owner first)
-14. [in work] Portugal vs. Spain
-15. [ ] Switzerland vs. Austria
+14. [x] Portugal vs. Spain
+15. [in work] Switzerland vs. Austria
 16. [ ] India vs. Japan
 17. [ ] Chile vs. Peru
 18. [ ] Vietnam vs. Thailand

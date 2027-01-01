@@ -44,6 +44,13 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
     elif k=='gr':
         for i in range(9): d.rectangle((0,H*i/9,W,H*(i+1)/9),fill=(13,94,175) if i%2==0 else (240,240,240))
         x1,y1=.44*W,H*5/9;d.rectangle((0,0,x1,y1),fill=(13,94,175));q=H/18;d.rectangle((x1/2-q,0,x1/2+q,y1),fill=(240,240,240));d.rectangle((0,y1/2-q,x1,y1/2+q),fill=(240,240,240))
+    elif k in('my','sg'):
+        def cr(x,y,q,f,bg,o=.34): d.ellipse((x-q,y-q,x+q,y+q),fill=f);e=q*.84;d.ellipse((x-e+o*q,y-e,x+e+o*q,y+e),fill=bg)
+        def st(x,y,q,f,n=5,i_=.42): d.polygon([(x+q*(1 if i%2==0 else i_)*math.sin(i*math.pi/n),y-q*(1 if i%2==0 else i_)*math.cos(i*math.pi/n)) for i in range(2*n)],fill=f)
+        if k=='sg': d.rectangle((0,0,W,H/2),fill=(220,20,40));q=.17*H;cr(W*.25,H*.25,q,(245,245,245),(220,20,40),.42);[st(W*.25+q*.72+q*.50*math.sin(a*math.tau/5),H*.25-q*.50*math.cos(a*math.tau/5),q*.20,(245,245,245)) for a in range(5)]
+        else:     # the blue corner sits on the peninsula
+            for i in range(14): d.rectangle((0,H*i/14,W,H*(i+1)/14),fill=(204,0,1) if i%2==0 else (240,240,240))
+            d.rectangle((0,0,W*.30,H*8/14),fill=(1,0,102));q=.155*H;x,y=W*.095,H*.37;cr(x,y,q,(255,204,0),(1,0,102),.40);st(x+q*1.15,y,q*.72,(255,204,0),14,.5)
     elif k=='eg':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W,H*.34),fill=(206,17,38));d.rectangle((0,H*.67,W,H),fill=(12,12,14));x,y,q=.42*W,.505*H,.135*H;g=(200,150,20)     # simplified golden eagle
         d.polygon([(x-q*.95,y-q*.85),(x-q*.30,y-q*.45),(x-q*.25,y-q),(x+q*.25,y-q),(x+q*.30,y-q*.45),(x+q*.95,y-q*.85),(x+q*.80,y+q*.45),(x+q*.35,y+q*.55),(x+q*.45,y+q),(x-q*.45,y+q),(x-q*.35,y+q*.55),(x-q*.80,y+q*.45)],fill=g)

@@ -83,7 +83,7 @@ def islet(loc,k=1.,tree=True):
     if tree: box((.20,.10,.34),(.26,.24,.24),WHT(),e,bev=.02);sph((.20,.10,.46),(.12,.12,.10),mat('hsb',(.03,.16,.55),.6),e,seg=18)
     return e
 def g_miss():
-    S=coast();I0=islet((-.45,1.2,0),1.15,False);a=ita((-.45,1.15,.28),.2,'grin',.74);IS=[(islet((x,y,-1.),k),x,y,d) for x,y,k,d in((.88,1.7,.80,.05),(-1.6,3.0,.9,.95),(1.9,3.4,.9,1.02),(.2,4.0,1.0,1.09),(-3.0,5.2,1.,1.16),(3.2,5.6,1.,1.2),(1.1,6.2,1.,1.25),(-1.1,6.6,1.,1.3))];g=gre((.80,1.55,0),-.35,'grin',.50);f_=emp((.34,-.05,-.1),I0);cap((0,0,0),(0,0,1.25),.02,WHT(),f_);[box((.09+.15*j,0,1.08),(.15,.015,.30),m_,f_,bev=0) for j,m_ in enumerate((mat('flgn',(.01,.30,.09),.7,emit=.12),WHT(),RED()))];S2=sweat(a);H=hud(('MISSED ONE!',.34,RDK(),.10,.96),('AND ANOTHER ONE!',.235,INK(),1.02,99),y=.94)
+    S=coast();I0=islet((-.45,1.2,0),1.15,False);a=ita((-.45,1.15,.28),.2,'grin',.74);IS=[(islet((x,y,-1.),k),x,y,d) for x,y,k,d in((.88,1.7,.80,.05),(-1.6,3.0,.9,.95),(1.9,3.4,.9,1.02),(.2,4.0,1.0,1.09),(-3.0,5.2,1.,1.16),(3.2,5.6,1.,1.2),(1.1,6.2,1.,1.25),(-1.1,6.6,1.,1.3))];g=gre((.80,1.55,0),-.35,'grin',.50);f_=emp((.34,-.05,-.1),I0);cap((0,0,0),(0,0,1.25),.02,WHT(),f_);[box((.09+.15*j,0,1.08),(.15,.015,.30),m_,f_,bev=0) for j,m_ in enumerate((mat('flgn',(.01,.30,.09),.7,emit=.12),WHT(),RED()))];S2=sweat(a);H=hud(('MISSED ONE!',.31,RDK(),.10,.92),('AND ANOTHER ONE!',.215,INK(),1.10,99),y=.86)
     def u(p,t):
         S.set(t);o=t>.95
         for e,x,y,d in IS: k=ease((t-d)/.22);e.location.z=mix(-1.2,0,k)+.06*max(0,sin((t-d)*14))*math.exp(-(t-d)*4)*(t>d)
@@ -97,7 +97,7 @@ class Chariot:
         s.r=emp((0,0,0),p);s.r.scale=(k,)*3;g=mat('chg',(.80,.50,.10),.35,.6);r=mat('chr',(.52,.03,.05),.5);box((0,0,.42),(.80,.78,.07),OAK(),s.r,bev=.02);[box((-.06,d*.40,.72),(.72,.05,.56),r,s.r,bev=.03) for d in(-1,1)];box((-.42,0,.78),(.06,.82,.70),r,s.r,bev=.03);tor((-.42,0,1.14),.02,.02,g,s.r);cap((-.42,-.42,1.13),(-.42,.42,1.13),.04,g,s.r);cap((-.4,0,.42),(-1.5,0,.62),.04,OAK(),s.r);s.w=[]
         for d in(-1,1): q=emp((.05,d*.52,.36),s.r);tor((0,0,0),.34,.05,g,q,(pi/2,0,0));[cap((-.32*cos(a),0,-.32*sin(a)),(.32*cos(a),0,.32*sin(a)),.025,g,q) for a in(0,pi/3,2*pi/3)];s.w.append(q)
 def h_race():
-    P=track();R=emp((0,0,0));Ct=Chariot(R,.86);Ct.r.location=(.55,1.0,0);HS=[horse(R,.60) for _ in range(3)];[setattr(h[0],'location',(-.98-.05*i,.72+.42*i,0)) for i,h in enumerate(HS)];n=emperor((.55,.98,.42),-.25,'grin',.74);n.root.parent=R;DU=smoke(12,(.74,.60,.42),.5);L=[box((0,0,-9),(1.4,.01,.02),WHT(),None,bev=0) for _ in range(8)];sg=[box((0,0,-9),(.10,.10,1.1),MRB(),None,bev=.02) for _ in range(3)];H=hud(('PLOT TWIST!',.36,RDK(),.10,1.02),('ROME CHEATED?!',.285,INK(),1.08,2.50),('EMPEROR NERO',.29,INK(),2.56,3.68),('AT THE OLYMPICS!',.245,RDK(),3.74,99),y=.92)
+    P=track();R=emp((0,0,0));Ct=Chariot(R,.86);Ct.r.location=(.55,1.0,0);HS=[horse(R,.60) for _ in range(3)];[setattr(h[0],'location',(-.98-.05*i,.72+.42*i,0)) for i,h in enumerate(HS)];n=emperor((.55,.98,.42),-.25,'grin',.74);n.root.parent=R;DU=smoke(12,(.74,.60,.42),.5);L=[box((0,0,-9),(1.4,.01,.02),WHT(),None,bev=0) for _ in range(8)];sg=[box((0,0,-9),(.10,.10,1.1),MRB(),None,bev=.02) for _ in range(3)];H=hud(('PLOT TWIST!',.33,RDK(),.10,1.02),('ROME CHEATED?!',.235,INK(),1.08,2.50),('EMPEROR NERO',.29,INK(),2.56,3.68),('AT THE OLYMPICS!',.245,RDK(),3.74,99),y=.92)
     def u(p,t):
         R.location=(.10*sin(t*2)+mix(1.6,.12,ease(t/.7)),0,.03*abs(sin(t*13)))
         for i,(h,Lg) in enumerate(HS): h.location.z=.06*abs(sin(t*12+i));[setattr(q,'rotation_euler',(0,.75*sin(t*24+i*1.3+(j in(0,3))*pi),0)) for j,q in enumerate(Lg)]
@@ -106,7 +106,7 @@ def h_race():
         for i,o in enumerate(sg): o.location=(-6+((i*4.5+t*7)%13.5),4.2,.55)
         for i,o in enumerate(L): o.location=(-5+((i*1.7+t*13)%11),.1+.5*(i%4),.3+.35*(i%5))
         for i,x in enumerate(DU): f=(t*2+i/12)%1;x.location=(1.0+1.6*f,.9+.35*sin(i*2),.10+.4*f);x.scale=(.06+.20*f,)*3
-        n.pose(la=(1.35,-.15),ra=(2.5,.25+.2*sin(t*14)),le=.5,re=.3,brow=-.2,look=(-.3,0)) if t>1. else n.pose(la=(1.35,-.15),ra=(1.35,-.15),le=.5,re=.5,brow=-.4,look=(-.7,0));n.idle(1.);n.mouth('grin' if sin(t*9)>-.3 else 'open');titles(H,t);z=sm(2.45,2.8,t);camh(mix(mix((-1.6,-2.2,.9),(-.2,-3.1,1.5),ease(t/1.1)),(.35,-1.55,1.75),z),mix((-.3,1.,1.05),(.55,1.,1.62),z),30,t,.012)
+        n.pose(la=(1.35,-.15),ra=(2.5,.25+.2*sin(t*14)),le=.5,re=.3,brow=-.2,look=(-.3,0)) if t>1. else n.pose(la=(1.35,-.15),ra=(1.35,-.15),le=.5,re=.5,brow=-.4,look=(-.7,0));n.idle(1.);n.mouth('grin' if sin(t*9)>-.3 else 'open');titles(H,t);z=sm(2.45,2.8,t);camh(mix(mix((-1.0,-2.3,1.0),(.22,-3.3,1.5),ease(t/.8)),(.35,-1.55,1.75),z),mix((mix(-.1,.22,ease(t/.8)),1.,1.12),(.55,1.,1.62),z),30,t,.012)
     return u
 def h_fall():
     P=track();R=emp((0,0,0));Ct=Chariot(R,.86);Ct.r.location=(.55,1.5,0);HS=[horse(R,.60) for _ in range(3)];[setattr(h[0],'location',(-.98-.05*i,1.22+.42*i,0)) for i,h in enumerate(HS)];n=emperor((.35,.80,.5),0,'open',.90);DU=smoke(16,(.74,.60,.42),.55);ST=[star((0,0,-9),.07,Y_(2.),None) for _ in range(5)];fn=emp((-1.55,3.6,0));[cap((x,0,0),(x,0,2.1),.05,MRB(),fn) for x in(-.7,.7)];bn=box((0,0,2.0),(1.5,.05,.36),mat('fns',(.03,.16,.55),.6),fn,bev=.02);text('FINISH',(0,-.04,1.91),.24,WHT(),fn,ext=.004);H=hud(('HE FELL OFF!!',.31,RDK(),.08,.78),('NEVER FINISHED',.265,INK(),.84,99),y=.92)

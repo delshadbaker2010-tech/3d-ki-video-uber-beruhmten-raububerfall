@@ -134,8 +134,8 @@ Learned from a comment (31 Dec): when a line is about everyone, say "soldier" an
 Check every take: the voice once invented a whole extra round (Italy vs. Spain, "A109"); always compare the transcript with the script and cut extra parts out of take.wav.
 
 ## Work list 2, 1 Jan 2027 (same rules, same map style; viewer and owner wishes always go first; check facts and current news before each one)
-1. [in work] USA vs. UK (the Pig War of 1859: a whole crisis over one pig)
-2. [ ] France vs. Spain (Pheasant Island changes its owner every six months)
+1. [x] USA vs. UK (the Pig War of 1859: a whole crisis over one pig)
+2. [in work] France vs. Spain (Pheasant Island changes its owner every six months)
 3. [ ] Norway vs. Finland (Norwegians wanted to give Finland a mountain top as a present)
 4. [ ] Brazil vs. Portugal (the capital of Portugal once moved to Rio)
 5. [ ] Denmark vs. Sweden

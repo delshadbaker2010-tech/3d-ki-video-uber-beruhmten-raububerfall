@@ -61,7 +61,7 @@ def d_us():
         slp(S_,t,9);e.location=(0,mix(5.5,1.9,ease(t/1.1)),.03+.01*sin(t*40));[setattr(o,'location',((-1.6 if i%2 else 1.6),12-((i*2.5+t*11)%15),.9)) for i,o in enumerate(PL)];(yes(a) if t<2.4 else cross_(a));a.idle(1.);a.mouth('open' if t<2.4 else 'grin');titles(H,t);camh(mix((1.5,-1.3,.5),(.1,-2.5,1.9),ease(t/1.3)),mix((0,2.4,1.3),(0,2.,1.95),ease(t/1.2)),29,t,.014)
     return u
 def d_jp():
-    S_=rail_();e=trn(None,.86,(.92,.94,.97),(.04,.20,.62));j=jpn((0,.95,1.15),0,'smirk',.84);j.root.parent=e;sg=shades(j.head,True);r=random.Random(4);SP=[(box((0,0,-9),(.02,1.3,.02),mat('spl',(1,1,1),.5,emit=1.2),None,bev=0),r.uniform(-1.9,1.9),r.uniform(.4,3.0),r.random()) for _ in range(34)];H=hud(('AND JAPAN?',.37,INK(),.05,.92),('200 MPH!!',.37,RDK(),.98,1.98),('1 : 1',.72,INK(),2.04,99),y=1.0)
+    S_=rail_();e=trn(None,.86,(.92,.94,.97),(.04,.20,.62));j=jpn((0,.95,1.15),0,'smirk',.84);j.root.parent=e;sg=shades(j.head,True);r=random.Random(4);SP=[(box((0,0,-9),(.02,1.3,.02),mat('spl',(1,1,1),.5,emit=1.2),None,bev=0),r.uniform(-1.9,1.9),r.uniform(.4,3.0),r.random()) for _ in range(34)];H=hud(('AND JAPAN?',.37,INK(),.05,.92),('200 MPH!!',.33,RDK(),.98,1.98,.74),('1 : 1',.60,INK(),2.04,99,.72),y=1.0)
     def u(p,t):
         f=t>.9;v=6 if not f else 24;slp(S_,t,v);e.location=(0,mix(7.5,1.9,ease((t-.35)/.65)),.03+.012*sin(t*50));e.rotation_euler=(0,.02*sin(t*22),0);sg.scale=(1,)*3
         for o,x,z,q in SP: o.location=(x if abs(x)>.9 else x+1.4*(1 if x>0 else -1),9-((q*12+t*26)%12),z) if f else (0,0,-9)
@@ -99,14 +99,14 @@ def g_sub():
     return u
 # ================================================================ THEY ALREADY LIVE THERE
 def g_live():
-    M=D.map();jp=M.P(140.4,39.6,M.top);j=jpn(jp,0,'smirk',.44);lean(j);a=usa_(M.P(266,40,M.top),0,'grin',1.3);lean(a);G_=M.grid('Japan',.155,(jp,),.26,.05);random.Random(4).shuffle(G_);G_=G_[:30];PS=[(pawn('b',v,.44),i) for i,v in enumerate(G_)];S2=sweat(j);n=num(tuple(M.P(140.6,31.4,.42)),['10,000','30,000','50,000'],.42,UST(),1.38);H=hud(('BUT WAIT...',.38,Y_(2.3),.05,.78),('US SOLDIERS',.34,UST(),.84,2.68),('LIVE IN JAPAN?!',.31,Y_(2.3),2.74,99));v0=(M.P(138.4,35.9,.3),4.3,.80,-.05)
+    M=D.map();jp=M.P(140.4,39.6,M.top);j=jpn(jp,0,'smirk',.44);lean(j);a=usa_(M.P(266,40,M.top),0,'grin',1.3);lean(a);G_=M.grid('Japan',.155,(jp,),.26,.05);random.Random(4).shuffle(G_);G_=G_[:30];PS=[(pawn('b',v,.44),i) for i,v in enumerate(G_)];S2=sweat(j);n=num((0,0,-30),['10,000','30,000','50,000'],.33,UST(),1.38);H=hud(('BUT WAIT...',.38,Y_(2.3),.05,.78),('50,000',.58,UST(),.84,2.68,.98),('US SOLDIERS',.25,UST(),.90,2.68,.75),('LIVE IN JAPAN?!',.29,Y_(2.3),2.74,99));v0=(M.P(138.4,35.9,.3),4.3,.80,-.05)
     def u(p,t):
         for o,i in PS: o.scale=(.44*pops(t,1.05+.05*i,9)*(1+.14*max(0,sin(t*9+i))),)*3
         o=t>1.2;(cross_(j) if not o else j.pose(la=(2.6,.3),ra=(2.6,.3),le=.3,re=.3,brow=.95,look=(.9*sin(t*5),-.5)));j.idle(1.);j.mouth('smirk' if not o else 'open');drip(S2,t if o else -9);n(t);titles(H,t);k=sm(2.7,3.2,t);look(v0[0]+Vector((.0,.25*k,.22*k)),mix(mix(7.,v0[1],ease(t/1.)),3.3,k),mix(.80,.62,k),mix(-.5,.10,ease(p)),t=t,amt=.008)
     return u
 def g_sofa():
     W_((.10,.07,.06),.9,(.45,.32,.22));floor((.34,.28,.16),.6);box((0,3.0,2),(9,.1,6),mat('wlj',(.62,.52,.38),.9),None,bev=0);wd=mat('shj',(.20,.11,.05),.8);[box((x,2.93,1.5),(.05,.05,3.2),wd,None,bev=0) for x in(-2,-1.2,-.4,.4,1.2,2)];[box((0,2.93,z),(4.2,.05,.05),wd,None,bev=0) for z in(.6,1.3,2.0,2.7)];sf=mat('sof',(.10,.22,.42),.95,noise=12);box((.28,1.55,.26),(1.75,.75,.34),sf,None,bev=.10);box((.28,1.90,.62),(1.75,.24,.80),sf,None,bev=.10);[box((.28+d*.92,1.52,.40),(.22,.80,.56),sf,None,bev=.09) for d in(-1,1)]
-    S_=[soldier((x,1.42,.12),0,'grin',i) for i,x in enumerate((-.10,.66))];bk=mat('pcb',(.80,.06,.06),.6);b=emp((.28,1.02,.78));cyl((0,0,0),.15,.28,bk,b,r2=.20);[sph((.10*cos(i*2.4),.10*sin(i*2.4),.16+.03*(i%3)),(.055,)*3,mat('pcn',(1,.92,.62),.8),b,seg=10) for i in range(12)];P=[sph((0,0,-9),(.045,)*3,mat('pcn',(1,.92,.62),.8),None,seg=10) for _ in range(6)];j=jpn((-.92,.62,0),.45,'open',.92);light((-2.2,-2.6,3.4),(0,.9,1.2),430,.5,(1,.86,.70));light((2.4,-2.2,2.6),(0,.9,1.2),270,.5,(1,.85,.7));H=hud(('IN THE HOUSE?!',.34,Y_(2.3),.05,99),y=1.05)
+    S_=[soldier((x,1.42,.12),0,'grin',i) for i,x in enumerate((-.10,.66))];bk=mat('pcb',(.80,.06,.06),.6);b=emp((.28,1.02,.78));cyl((0,0,0),.15,.28,bk,b,r2=.20);[sph((.10*cos(i*2.4),.10*sin(i*2.4),.16+.03*(i%3)),(.055,)*3,mat('pcn',(1,.92,.62),.8),b,seg=10) for i in range(12)];P=[sph((0,0,-9),(.045,)*3,mat('pcn',(1,.92,.62),.8),None,seg=10) for _ in range(6)];j=jpn((-.92,.62,0),.45,'open',.92);light((-2.2,-2.6,3.4),(0,.9,1.2),430,.5,(1,.86,.70));light((2.4,-2.2,2.6),(0,.9,1.2),270,.5,(1,.85,.7));H=hud(('IN THE HOUSE?!',.31,Y_(2.3),.05,99),y=.80)
     def u(p,t):
         for i,c in enumerate(S_): c.pose(la=(1.1+.5*abs(sin(t*6+i)),-.2),ra=(2.3+.3*sin(t*10),.3) if i==1 else (1.0,-.2),le=1.4,re=.5 if i==1 else 1.2,brow=.1,look=(-.7,0));c.idle(1.);c.mouth('grin' if i else ('open' if sin(t*12)>0 else 'grin'))
         for i,o in enumerate(P): f=(t*1.1+i/6)%1;o.location=(.28+.5*sin(i*2.1)*f,1.0,.95+1.6*f*(1-f)*1.6)

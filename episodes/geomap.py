@@ -34,6 +34,13 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         d.rectangle((0,0,W,H),fill=(190,12,38));x,y=.155*W,.745*H     # the cross sits over the wide southern part
         for q,c in((.040*H,(240,240,240)),(.020*H,(0,30,92))): d.rectangle((x-q,0,x+q,H),fill=c);d.rectangle((0,y-q,W,y+q),fill=c)
     elif k=='mx': [d.rectangle((W*i/3,0,W*(i+1)/3,H),fill=q) for i,q in enumerate(((0,104,71),(240,240,240),(206,17,38)))];q=.10*H;d.ellipse((W/2-q,H*.45-q,W/2+q,H*.45+q),fill=(130,80,35));d.arc((W/2-1.3*q,H*.45-1.2*q,W/2+1.3*q,H*.45+1.5*q),20,160,fill=(0,104,71),width=int(q*.3))
+    elif k=='id': d.rectangle((0,0,W,H),fill=(238,238,238));d.rectangle((0,0,W,H*.52),fill=(206,17,38))
+    elif k=='au':
+        d.rectangle((0,0,W,H),fill=(0,20,110));x0,y0,x1,y1=.06*W,.16*H,.50*W,.50*H;w_=.055*H     # Union Jack moved a little so it sits on the land
+        for q,c in((w_,(240,240,240)),(w_*.45,(200,16,46))): d.line((x0,y0,x1,y1),fill=c,width=int(q));d.line((x0,y1,x1,y0),fill=c,width=int(q))
+        xm,ym=(x0+x1)/2,(y0+y1)/2
+        for q,c in((w_*.95,(240,240,240)),(w_*.55,(200,16,46))): d.rectangle((xm-q,y0,xm+q,y1),fill=c);d.rectangle((x0,ym-q,x1,ym+q),fill=c)
+        for x,y,r in((.30,.64,.062),(.72,.34,.036),(.64,.52,.036),(.80,.50,.036),(.72,.70,.036),(.76,.58,.022)): d.polygon([(x*W+r*H*1.3*(1 if n%2==0 else .5)*math.sin(n*math.pi/7),y*H-r*H*1.3*(1 if n%2==0 else .5)*math.cos(n*math.pi/7)) for n in range(14)],fill=(240,240,240))
     elif k=='tr': d.rectangle((0,0,W,H),fill=(215,8,22));q=.30*H;x,y=.40*W,.5*H;d.ellipse((x-q,y-q,x+q,y+q),fill=(240,240,240));x+=.29*q;r_=.80*q;d.ellipse((x-r_,y-r_,x+r_,y+r_),fill=(215,8,22));x+=1.02*q;d.polygon([(x-q*.44*(1 if n%2==0 else .40)*math.cos(n*math.pi/5),y+q*.44*(1 if n%2==0 else .40)*math.sin(n*math.pi/5)) for n in range(10)],fill=(240,240,240))
     elif k=='ca':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W*.27,H),fill=(213,0,0));d.rectangle((W*.73,0,W,H),fill=(213,0,0));q=.19*min(W,H);x,y=W/2,H*.5

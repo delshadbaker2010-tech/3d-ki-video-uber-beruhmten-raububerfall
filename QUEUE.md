@@ -2,6 +2,7 @@
 
 Retention lesson (USA vs. China): the steep loss was 0:04 to 0:09, during the spoken "Just a scenario. But the numbers? Real." From USA vs. Japan on: "just a scenario" only as a label on screen, round one by about 0:08, short ending.
 
+Second curve (USA vs. the world part 2, 699 views): the same loss at 0:04 to 0:07 during "This is just a scenario. But the numbers are real.", and a cliff from 54% to 39% at 0:56, exactly at "Who wins? Take a guess. Nobody." So: never resolve with "nobody wins" before the end, keep the score open (1:1) and play the deciding round last, then a very short serious line and the question.
 Length rule: every video is at least 1:00 and at most 1:35. New episodes aim for 65 to 80 seconds; if a topic needs more, pick another topic.
 Rules: English voice, 3D cartoon style, 9:16, facts checked with at least two sources, nothing invented as fact.
 Checklist from the Alcatraz review: action in the first second, faces never hidden, a guess question for viewers,

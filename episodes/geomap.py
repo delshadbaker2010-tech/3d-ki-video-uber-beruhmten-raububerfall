@@ -44,6 +44,12 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
     elif k=='eg':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W,H*.34),fill=(206,17,38));d.rectangle((0,H*.67,W,H),fill=(12,12,14));x,y,q=.42*W,.505*H,.135*H;g=(200,150,20)     # simplified golden eagle
         d.polygon([(x-q*.95,y-q*.85),(x-q*.30,y-q*.45),(x-q*.25,y-q),(x+q*.25,y-q),(x+q*.30,y-q*.45),(x+q*.95,y-q*.85),(x+q*.80,y+q*.45),(x+q*.35,y+q*.55),(x+q*.45,y+q),(x-q*.45,y+q),(x-q*.35,y+q*.55),(x-q*.80,y+q*.45)],fill=g)
+    elif k=='kr':
+        d.rectangle((0,0,W,H),fill=(242,242,242));x,y,q=.5*W,.5*H,.25*min(W,H);b=(205,20,45);u_=(0,50,130);d.pieslice((x-q,y-q,x+q,y+q),180-33+66,360-33+66,fill=b);d.pieslice((x-q,y-q,x+q,y+q),0-33+66,180-33+66,fill=u_);a_=math.radians(33);h=q/2
+        for s_,c in((-1,b),(1,u_)): X,Y=x+s_*h*math.cos(a_),y+s_*h*math.sin(a_);d.ellipse((X-h,Y-h,X+h,Y+h),fill=c)
+        for sx,sy in((-1,-1),(1,-1),(-1,1),(1,1)):
+            X,Y=x+sx*q*1.25,y+sy*q*1.35;t_=math.atan2(sy,sx);nx,ny=math.cos(t_),math.sin(t_)
+            for i in(-1,0,1): cx,cy=X+nx*i*q*.17,Y+ny*i*q*.17;d.line((cx-ny*q*.28,cy+nx*q*.28,cx+ny*q*.28,cy-nx*q*.28),fill=(15,15,18),width=max(2,int(q*.10)))
     elif k=='tr': d.rectangle((0,0,W,H),fill=(215,8,22));q=.30*H;x,y=.40*W,.5*H;d.ellipse((x-q,y-q,x+q,y+q),fill=(240,240,240));x+=.29*q;r_=.80*q;d.ellipse((x-r_,y-r_,x+r_,y+r_),fill=(215,8,22));x+=1.02*q;d.polygon([(x-q*.44*(1 if n%2==0 else .40)*math.cos(n*math.pi/5),y+q*.44*(1 if n%2==0 else .40)*math.sin(n*math.pi/5)) for n in range(10)],fill=(240,240,240))
     elif k=='ca':
         d.rectangle((0,0,W,H),fill=(240,240,240));d.rectangle((0,0,W*.27,H),fill=(213,0,0));d.rectangle((W*.73,0,W,H),fill=(213,0,0));q=.19*min(W,H);x,y=W/2,H*.5

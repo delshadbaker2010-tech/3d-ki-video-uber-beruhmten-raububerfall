@@ -119,8 +119,8 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 9. [x] Australia vs. Indonesia
 10. [x] Egypt vs. Turkey
 11. [x] South Korea vs. Germany
-12. [in work] Netherlands vs. Belgium
-13. [ ] Nigeria vs. South Africa
+12. [x] Netherlands vs. Belgium
+13. [in work] Nigeria vs. South Africa
 14. [ ] Portugal vs. Spain
 15. [ ] Switzerland vs. Austria
 16. [ ] India vs. Japan

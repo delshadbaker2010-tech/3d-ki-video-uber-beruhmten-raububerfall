@@ -124,9 +124,9 @@ Owner, 31 Dec evening: Germany vs. Japan is the favourite so far -> this is the 
 14. [x] Portugal vs. Spain
 15. [x] Switzerland vs. Austria
 16. [x] India vs. Japan
-17. [in work] Chile vs. Peru
-18. [ ] Vietnam vs. Thailand
-19. [ ] UK vs. Germany
+17. [x] Chile vs. Peru
+18. [ ] Vietnam vs. Thailand (moved behind 20 on 1 Jan 2027: the ceasefire between Thailand and Cambodia is fragile, check again)
+19. [in work] UK vs. Germany
 20. [ ] Finland vs. Sweden
 Skip while a real war or fighting between the two is going on; check that before each one.
 Learned from a comment (31 Dec): when a line is about everyone, say "soldier" and not one nationality.

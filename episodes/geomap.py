@@ -57,6 +57,7 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         w_,r_=(240,240,240),(200,16,46);d.rectangle((0,0,W,H),fill=(1,33,105));q=.085*W
         for A,B in(((0,0),(W,H)),((0,H),(W,0))): d.line((A,B),fill=w_,width=int(q));d.line((A,B),fill=r_,width=int(q*.36))
         for z,c in((.088*W,w_),(.052*W,r_)): d.rectangle((W/2-z,0,W/2+z,H),fill=c);d.rectangle((0,H/2-z,W,H/2+z),fill=c)
+    elif k=='dk': d.rectangle((0,0,W,H),fill=(200,16,46));q=.055*H;d.rectangle((.40*W-q,0,.40*W+q,H),fill=(245,245,245));d.rectangle((0,.50*H-q,W,.50*H+q),fill=(245,245,245))
     elif k=='fi': d.rectangle((0,0,W,H),fill=(244,244,244));q=.055*H;d.rectangle((.42*W-q,0,.42*W+q,H),fill=(0,47,150));d.rectangle((0,.50*H-q,W,.50*H+q),fill=(0,47,150))
     elif k=='vn':
         d.rectangle((0,0,W,H),fill=(214,18,24));x,y,q=.43*W,.115*H,.15*W;d.polygon([(x+(q if i%2==0 else q*.4)*math.sin(i*math.pi/5),y-(q if i%2==0 else q*.4)*math.cos(i*math.pi/5)) for i in range(10)],fill=(255,215,0))

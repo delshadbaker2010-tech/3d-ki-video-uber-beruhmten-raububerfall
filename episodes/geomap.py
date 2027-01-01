@@ -48,6 +48,8 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         d.rectangle((0,0,W,H),fill=(205,10,25));d.rectangle((0,0,W*.42,H),fill=(0,98,45));x,y,q=.44*W,.50*H,.17*min(W,H)*1.25;d.ellipse((x-q,y-q,x+q,y+q),outline=(255,205,20),width=int(q*.28));a_=q*.52;d.polygon([(x-a_,y-a_*1.05),(x+a_,y-a_*1.05),(x+a_,y+a_*.3),(x,y+a_*1.25),(x-a_,y+a_*.3)],fill=(205,10,25));a_*=.66;d.polygon([(x-a_,y-a_),(x+a_,y-a_),(x+a_,y+a_*.3),(x,y+a_*1.2),(x-a_,y+a_*.3)],fill=(240,240,240));[d.ellipse((x+u*a_*.5-a_*.17,y+v*a_*.5-a_*.17-a_*.05,x+u*a_*.5+a_*.17,y+v*a_*.5+a_*.17-a_*.05),fill=(0,40,140)) for u,v in((0,-1),(0,0),(0,1),(-1,0),(1,0))]
     elif k=='ch': d.rectangle((0,0,W,H),fill=(205,10,20));x,y,q=.50*W,.52*H,.30*H;a_=q*.32;d.rectangle((x-q,y-a_,x+q,y+a_),fill=(245,245,245));d.rectangle((x-a_,y-q,x+a_,y+q),fill=(245,245,245))
     elif k=='at': d.rectangle((0,0,W,H),fill=(205,10,28));d.rectangle((0,H*.36,W,H*.66),fill=(242,242,242))
+    elif k=='in':
+        [d.rectangle((0,H*i/3,W,H*(i+1)/3),fill=q) for i,q in enumerate(((255,120,20),(244,244,244),(10,120,20)))];x,y,q=c[0]*W,.5*H,.125*H;d.ellipse((x-q,y-q,x+q,y+q),outline=(0,0,128),width=int(.02*H));[d.line((x,y,x+q*math.cos(a*math.pi/12),y+q*math.sin(a*math.pi/12)),fill=(0,0,128),width=max(1,int(.005*H))) for a in range(24)]
     elif k=='kr':
         d.rectangle((0,0,W,H),fill=(242,242,242));x,y,q=.5*W,.5*H,.25*min(W,H);b=(205,20,45);u_=(0,50,130);d.pieslice((x-q,y-q,x+q,y+q),180-33+66,360-33+66,fill=b);d.pieslice((x-q,y-q,x+q,y+q),0-33+66,180-33+66,fill=u_);a_=math.radians(33);h=q/2
         for s_,c in((-1,b),(1,u_)): X,Y=x+s_*h*math.cos(a_),y+s_*h*math.sin(a_);d.ellipse((X-h,Y-h,X+h,Y+h),fill=c)

@@ -124,5 +124,7 @@ for (a,s),(b,_) in zip(seg,seg[1:]):
         t+=d;c+=1
 IR=np.stack([fl(fl(nz(1.8),5000),250,'high')*np.exp(-q(1.8)*3.6) for _ in(0,1)],1);IR/=np.sqrt((IR**2).sum(0));rv=lambda x:np.stack([fftconvolve(x[:,c],IR[:,c])[:N] for c in(0,1)],1)
 e=np.sqrt(np.convolve(V**2,np.ones(4800)/4800,'same'));e=np.clip(np.convolve(e,np.ones(7200)/7200,'same')/.07,0,1)[:,None]
+for i in {'battery':(5,)}.get(sys.argv[1],()): # whispered lines: voice up, music and effects down
+    l=json.load(open(O+'time.json'))['lines'][i];g=np.clip(np.minimum(q(N/sr)[:N]-l['t0']+.25,l['t1']+.25-q(N/sr)[:N])/.2,0,1);V=V*(1+.35*g);M=M*(1-.6*g[:,None]);F=F*(1-.6*g[:,None])
 v=V+.10*fl(V,3000,'high');v2=np.stack([v,v],1);X=v2*1.25+.05*rv(v2)+(M+.28*rv(M))*(1.25-.78*e)+(F+.18*rv(F))*(1.05-.50*e);X=np.tanh(X*1.3)/1.3;X[-600:]*=np.linspace(1,0,600)[:,None]
 sf.write(O+'mix.wav',X,sr);b=lambda x:round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1);print('voice',b(v*1.25),'music',b(M*1.0),'fx',b(F),'peak',round(float(abs(X).max()),2))

@@ -135,7 +135,7 @@ def h_ships():
     W_((.30,.46,.72),1.,(.95,.80,.62));clouds(20,8,5,(.96,.93,.92));w=Sea(cy=10,w=44,d=44,amp=.08);sun_l();R,F1=sailship(None,1.0);b=gbr((0,0,0),0,'smirk',.62);b.root.parent=R;S1=sweat(b);FS=[]
     for i in range(6): s,f=sailship(None,.92);FS.append(s);[setattr(q.children[0].data.materials,'x',0) if 0 else q.children[0].data.materials.__setitem__(0,mat('ffl',(.06,.14,.55),.6)) for q in f]
     f=fra((0,0,0),0,'grin',.62);f.root.parent=FS[0];a=usa_((0,0,0),0,'flat',.80);rf=emp((0,0,0));[cyl((-.45+.18*i,0,.06),.09,1.1,OAK(),rf,(pi/2,0,0)) for i in range(6)];a.root.parent=rf
-    H=hud(('PLOT TWIST!',.35,RDK(),.10,.90),('1781',.60,INK(),.98,2.02),('WHO HELPED?',.36,INK(),2.10,3.30),('FRANCE!!',.48,RDK(),3.38,4.18),('NO FRANCE...',.35,INK(),4.24,4.80),('NO AMERICA!',.36,RDK(),4.84,5.50),('AWKWARD...',.38,INK(),5.56,99),y=.91)
+    H=hud(('PLOT TWIST!',.35,RDK(),.10,.90),('1781',.60,INK(),.98,2.02),('WHO HELPED?',.30,INK(),2.10,3.30),('FRANCE!!',.48,RDK(),3.38,4.18),('NO FRANCE...',.31,INK(),4.24,4.80),('NO AMERICA!',.32,RDK(),4.84,5.50),('AWKWARD...',.31,INK(),5.56,99),y=.91)
     def u(p,t):
         w.set(t);o=t>3.32;q=t-3.32;z=t>5.5
         R.location=(mix(1.3,.95,t/3.3) if not o else .95+.9*max(0,q)*.9,2.6+.25*max(0,q),.02+.06*sin(t*2.3));R.rotation_euler=(.03*sin(t*2),.06*sin(t*1.9)+.14*(q>0)*math.exp(-max(0,q)*2)*sin(q*14),-.25 if not o else -.25-.9*ease(q/1.2));b.root.location=(0,-.85,.52);(b.pose(la=(.95,-.55),ra=(.95,-.55),le=1.7,re=1.7,brow=-.5,lid=.3,look=(-.8,-.3)) if not o else b.pose(la=(2.6,.3),ra=(2.6,.3),le=.3,re=.3,brow=.98,look=(-.9,.2)));b.idle(1.);b.mouth('smirk' if not o else 'open');drip(S1,t if o else -9)

@@ -1,0 +1,177 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: C,Inter Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,-1,0,1,11,5,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.42,0:00:00.81,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FOUR{\r} HUNDRED\NFOOTBALL
+Dialogue: 0,0:00:00.81,0:00:01.21,C,,0,0,0,,{\pos(540,1390)\fs96}FOUR {\c&H00D7FF&\fscx108\fscy108}HUNDRED{\r}\NFOOTBALL
+Dialogue: 0,0:00:01.21,0:00:01.57,C,,0,0,0,,{\pos(540,1390)\fs96}FOUR HUNDRED\N{\c&H00D7FF&\fscx108\fscy108}FOOTBALL{\r}
+Dialogue: 0,0:00:01.57,0:00:01.82,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FANS{\r} FLEW TO
+Dialogue: 0,0:00:01.82,0:00:02.00,C,,0,0,0,,{\pos(540,1390)\fs96}FANS {\c&H00D7FF&\fscx108\fscy108}FLEW{\r} TO
+Dialogue: 0,0:00:02.00,0:00:02.12,C,,0,0,0,,{\pos(540,1390)\fs96}FANS FLEW {\c&H00D7FF&\fscx108\fscy108}TO{\r}
+Dialogue: 0,0:00:02.12,0:00:02.20,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} WRONG\NCOUNTRY!
+Dialogue: 0,0:00:02.20,0:00:02.59,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}WRONG{\r}\NCOUNTRY!
+Dialogue: 0,0:00:02.59,0:00:03.24,C,,0,0,0,,{\pos(540,1390)\fs96}THE WRONG\N{\c&H3A3AFF&\fscx114\fscy114}COUNTRY!{\r}
+Dialogue: 0,0:00:03.24,0:00:03.36,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} FINAL WAS
+Dialogue: 0,0:00:03.36,0:00:03.69,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}FINAL{\r} WAS
+Dialogue: 0,0:00:03.69,0:00:03.83,C,,0,0,0,,{\pos(540,1390)\fs96}THE FINAL {\c&H00D7FF&\fscx108\fscy108}WAS{\r}
+Dialogue: 0,0:00:03.83,0:00:03.95,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}IN{\r} BUCHAREST
+Dialogue: 0,0:00:03.95,0:00:04.63,C,,0,0,0,,{\pos(540,1390)\fs96}IN {\c&H00D7FF&\fscx108\fscy108}BUCHAREST{\r}
+Dialogue: 0,0:00:04.63,0:00:04.79,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THEY{\r} FLEW TO
+Dialogue: 0,0:00:04.79,0:00:04.94,C,,0,0,0,,{\pos(540,1390)\fs96}THEY {\c&H00D7FF&\fscx108\fscy108}FLEW{\r} TO
+Dialogue: 0,0:00:04.94,0:00:05.10,C,,0,0,0,,{\pos(540,1390)\fs96}THEY FLEW {\c&H00D7FF&\fscx108\fscy108}TO{\r}
+Dialogue: 0,0:00:05.10,0:00:06.04,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H3A3AFF&\fscx114\fscy114}BUDAPEST!{\r}
+Dialogue: 0,0:00:06.04,0:00:06.11,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}I'M{\r} NOT EVEN
+Dialogue: 0,0:00:06.11,0:00:06.23,C,,0,0,0,,{\pos(540,1390)\fs96}I'M {\c&H00D7FF&\fscx108\fscy108}NOT{\r} EVEN
+Dialogue: 0,0:00:06.23,0:00:06.36,C,,0,0,0,,{\pos(540,1390)\fs96}I'M NOT {\c&H00D7FF&\fscx108\fscy108}EVEN{\r}
+Dialogue: 0,0:00:06.36,0:00:07.17,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}JOKING!{\r}
+Dialogue: 0,0:00:07.26,0:00:07.54,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARY{\r}\NVERSUS
+Dialogue: 0,0:00:07.54,0:00:07.83,C,,0,0,0,,{\pos(540,1390)\fs96}HUNGARY\N{\c&H00D7FF&\fscx108\fscy108}VERSUS{\r}
+Dialogue: 0,0:00:07.83,0:00:08.43,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROMANIA!{\r}
+Dialogue: 0,0:00:08.43,0:00:08.57,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WHO{\r} WINS?!
+Dialogue: 0,0:00:08.57,0:00:09.12,C,,0,0,0,,{\pos(540,1390)\fs96}WHO {\c&H3A3AFF&\fscx114\fscy114}WINS?!{\r}
+Dialogue: 0,0:00:09.12,0:00:09.30,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROUND{\r} ONE!
+Dialogue: 0,0:00:09.30,0:00:09.57,C,,0,0,0,,{\pos(540,1390)\fs96}ROUND {\c&H00D7FF&\fscx108\fscy108}ONE!{\r}
+Dialogue: 0,0:00:09.57,0:00:10.31,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}SOLDIERS!{\r}
+Dialogue: 0,0:00:10.31,0:00:10.83,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARY?{\r}
+Dialogue: 0,0:00:10.83,0:00:11.02,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}AROUND{\r} FORTY\NTHOUSAND
+Dialogue: 0,0:00:11.02,0:00:11.30,C,,0,0,0,,{\pos(540,1390)\fs96}AROUND {\c&H00D7FF&\fscx108\fscy108}FORTY{\r}\NTHOUSAND
+Dialogue: 0,0:00:11.30,0:00:11.88,C,,0,0,0,,{\pos(540,1390)\fs96}AROUND FORTY\N{\c&H00D7FF&\fscx108\fscy108}THOUSAND{\r}
+Dialogue: 0,0:00:11.88,0:00:12.42,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROMANIA?{\r}
+Dialogue: 0,0:00:12.42,0:00:12.72,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}AROUND{\r}\NSEVENTY
+Dialogue: 0,0:00:12.72,0:00:13.30,C,,0,0,0,,{\pos(540,1390)\fs96}AROUND\N{\c&H00D7FF&\fscx108\fscy108}SEVENTY{\r}
+Dialogue: 0,0:00:13.30,0:00:13.91,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THOUSAND!{\r}
+Dialogue: 0,0:00:13.91,0:00:14.06,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ONE{\r} ZERO!
+Dialogue: 0,0:00:14.06,0:00:14.68,C,,0,0,0,,{\pos(540,1390)\fs96}ONE {\c&H00D7FF&\fscx108\fscy108}ZERO!{\r}
+Dialogue: 0,0:00:14.68,0:00:14.89,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROUND{\r} TWO!
+Dialogue: 0,0:00:14.89,0:00:15.13,C,,0,0,0,,{\pos(540,1390)\fs96}ROUND {\c&H00D7FF&\fscx108\fscy108}TWO!{\r}
+Dialogue: 0,0:00:15.13,0:00:15.47,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FIGHTER{\r} JETS!
+Dialogue: 0,0:00:15.47,0:00:15.95,C,,0,0,0,,{\pos(540,1390)\fs96}FIGHTER {\c&H00D7FF&\fscx108\fscy108}JETS!{\r}
+Dialogue: 0,0:00:15.95,0:00:16.41,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARY?{\r}
+Dialogue: 0,0:00:16.41,0:00:17.03,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}EIGHTEEN{\r}
+Dialogue: 0,0:00:17.03,0:00:17.66,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROMANIA?{\r}
+Dialogue: 0,0:00:17.66,0:00:17.80,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}MORE{\r} THAN\NSIXTY!
+Dialogue: 0,0:00:17.80,0:00:17.95,C,,0,0,0,,{\pos(540,1390)\fs96}MORE {\c&H00D7FF&\fscx108\fscy108}THAN{\r}\NSIXTY!
+Dialogue: 0,0:00:17.95,0:00:18.84,C,,0,0,0,,{\pos(540,1390)\fs96}MORE THAN\N{\c&H3A3AFF&\fscx114\fscy114}SIXTY!{\r}
+Dialogue: 0,0:00:18.84,0:00:19.12,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}TWO{\r} ZERO!
+Dialogue: 0,0:00:19.12,0:00:19.87,C,,0,0,0,,{\pos(540,1390)\fs96}TWO {\c&H00D7FF&\fscx108\fscy108}ZERO!{\r}
+Dialogue: 0,0:00:19.87,0:00:20.60,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARY{\r} IS SO
+Dialogue: 0,0:00:20.60,0:00:20.92,C,,0,0,0,,{\pos(540,1390)\fs96}HUNGARY {\c&H00D7FF&\fscx108\fscy108}IS{\r} SO
+Dialogue: 0,0:00:20.92,0:00:21.47,C,,0,0,0,,{\pos(540,1390)\fs96}HUNGARY IS {\c&H00D7FF&\fscx108\fscy108}SO{\r}
+Dialogue: 0,0:00:21.47,0:00:22.22,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}COOKED!{\r}
+Dialogue: 0,0:00:22.22,0:00:22.47,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BUT{\r} HUNGARY\NHAS
+Dialogue: 0,0:00:22.47,0:00:22.77,C,,0,0,0,,{\pos(540,1390)\fs96}BUT {\c&H00D7FF&\fscx108\fscy108}HUNGARY{\r}\NHAS
+Dialogue: 0,0:00:22.77,0:00:22.94,C,,0,0,0,,{\pos(540,1390)\fs96}BUT HUNGARY\N{\c&H00D7FF&\fscx108\fscy108}HAS{\r}
+Dialogue: 0,0:00:22.94,0:00:22.97,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}A{\r} STRATEGY
+Dialogue: 0,0:00:22.97,0:00:23.91,C,,0,0,0,,{\pos(540,1390)\fs96}A {\c&H00D7FF&\fscx108\fscy108}STRATEGY{\r}
+Dialogue: 0,0:00:23.93,0:00:24.07,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} RUBIK'S\NCUBE!
+Dialogue: 0,0:00:24.07,0:00:24.63,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}RUBIK'S{\r}\NCUBE!
+Dialogue: 0,0:00:24.63,0:00:25.33,C,,0,0,0,,{\pos(540,1390)\fs96}THE RUBIK'S\N{\c&H3A3AFF&\fscx114\fscy114}CUBE!{\r}
+Dialogue: 0,0:00:25.33,0:00:25.37,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}A{\r} HUNGARIAN\NINVENTED
+Dialogue: 0,0:00:25.37,0:00:25.93,C,,0,0,0,,{\pos(540,1390)\fs96}A {\c&H00D7FF&\fscx108\fscy108}HUNGARIAN{\r}\NINVENTED
+Dialogue: 0,0:00:25.93,0:00:26.30,C,,0,0,0,,{\pos(540,1390)\fs96}A HUNGARIAN\N{\c&H00D7FF&\fscx108\fscy108}INVENTED{\r}
+Dialogue: 0,0:00:26.30,0:00:26.77,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}IT{\r}
+Dialogue: 0,0:00:26.77,0:00:26.90,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} WHOLE\NROMANIAN
+Dialogue: 0,0:00:26.90,0:00:27.12,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}WHOLE{\r}\NROMANIAN
+Dialogue: 0,0:00:27.12,0:00:27.51,C,,0,0,0,,{\pos(540,1390)\fs96}THE WHOLE\N{\c&H00D7FF&\fscx108\fscy108}ROMANIAN{\r}
+Dialogue: 0,0:00:27.51,0:00:27.90,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ARMY{\r} IS STUCK!
+Dialogue: 0,0:00:27.90,0:00:27.99,C,,0,0,0,,{\pos(540,1390)\fs96}ARMY {\c&H00D7FF&\fscx108\fscy108}IS{\r} STUCK!
+Dialogue: 0,0:00:27.99,0:00:28.83,C,,0,0,0,,{\pos(540,1390)\fs96}ARMY IS {\c&H3A3AFF&\fscx114\fscy114}STUCK!{\r}
+Dialogue: 0,0:00:28.83,0:00:28.98,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}SO{\r} ROMANIA\NSENDS
+Dialogue: 0,0:00:28.98,0:00:29.37,C,,0,0,0,,{\pos(540,1390)\fs96}SO {\c&H00D7FF&\fscx108\fscy108}ROMANIA{\r}\NSENDS
+Dialogue: 0,0:00:29.37,0:00:29.69,C,,0,0,0,,{\pos(540,1390)\fs96}SO ROMANIA\N{\c&H00D7FF&\fscx108\fscy108}SENDS{\r}
+Dialogue: 0,0:00:29.69,0:00:30.30,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}DRACULA{\r}
+Dialogue: 0,0:00:30.30,0:00:30.66,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}PLOT{\r} TWIST!
+Dialogue: 0,0:00:30.66,0:00:31.14,C,,0,0,0,,{\pos(540,1390)\fs96}PLOT {\c&H00D7FF&\fscx108\fscy108}TWIST!{\r}
+Dialogue: 0,0:00:31.14,0:00:31.27,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} REAL\NDRACULA?
+Dialogue: 0,0:00:31.27,0:00:31.51,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}REAL{\r}\NDRACULA?
+Dialogue: 0,0:00:31.51,0:00:32.22,C,,0,0,0,,{\pos(540,1390)\fs96}THE REAL\N{\c&H00D7FF&\fscx108\fscy108}DRACULA?{\r}
+Dialogue: 0,0:00:32.22,0:00:32.27,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}A{\r} HUNGARIAN\NKING
+Dialogue: 0,0:00:32.27,0:00:32.77,C,,0,0,0,,{\pos(540,1390)\fs96}A {\c&H00D7FF&\fscx108\fscy108}HUNGARIAN{\r}\NKING
+Dialogue: 0,0:00:32.77,0:00:33.06,C,,0,0,0,,{\pos(540,1390)\fs96}A HUNGARIAN\N{\c&H00D7FF&\fscx108\fscy108}KING{\r}
+Dialogue: 0,0:00:33.06,0:00:33.55,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}LOCKED{\r} HIM UP!
+Dialogue: 0,0:00:33.55,0:00:33.86,C,,0,0,0,,{\pos(540,1390)\fs96}LOCKED {\c&H00D7FF&\fscx108\fscy108}HIM{\r} UP!
+Dialogue: 0,0:00:33.86,0:00:34.57,C,,0,0,0,,{\pos(540,1390)\fs96}LOCKED HIM {\c&H3A3AFF&\fscx114\fscy114}UP!{\r}
+Dialogue: 0,0:00:34.66,0:00:34.74,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FOR{\r} LIKE TWELVE
+Dialogue: 0,0:00:34.74,0:00:34.86,C,,0,0,0,,{\pos(540,1390)\fs96}FOR {\c&H00D7FF&\fscx108\fscy108}LIKE{\r} TWELVE
+Dialogue: 0,0:00:34.86,0:00:35.18,C,,0,0,0,,{\pos(540,1390)\fs96}FOR LIKE {\c&H00D7FF&\fscx108\fscy108}TWELVE{\r}
+Dialogue: 0,0:00:35.18,0:00:35.87,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}YEARS!{\r}
+Dialogue: 0,0:00:35.87,0:00:36.68,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}AWKWARD{\r}
+Dialogue: 0,0:00:36.68,0:00:36.91,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROUND{\r} THREE!
+Dialogue: 0,0:00:36.91,0:00:37.26,C,,0,0,0,,{\pos(540,1390)\fs96}ROUND {\c&H00D7FF&\fscx108\fscy108}THREE!{\r}
+Dialogue: 0,0:00:37.26,0:00:37.91,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OLYMPICS!{\r}
+Dialogue: 0,0:00:37.91,0:00:38.75,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}PARIS{\r}
+Dialogue: 0,0:00:38.77,0:00:39.19,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROMANIA{\r}
+Dialogue: 0,0:00:39.19,0:00:39.41,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THREE{\r} GOLD\NMEDALS
+Dialogue: 0,0:00:39.41,0:00:39.59,C,,0,0,0,,{\pos(540,1390)\fs96}THREE {\c&H00D7FF&\fscx108\fscy108}GOLD{\r}\NMEDALS
+Dialogue: 0,0:00:39.59,0:00:40.10,C,,0,0,0,,{\pos(540,1390)\fs96}THREE GOLD\N{\c&H00D7FF&\fscx108\fscy108}MEDALS{\r}
+Dialogue: 0,0:00:40.10,0:00:40.51,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARY?{\r}
+Dialogue: 0,0:00:40.51,0:00:41.27,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H3A3AFF&\fscx114\fscy114}SIX!{\r}
+Dialogue: 0,0:00:41.27,0:00:41.52,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}TWO{\r} ONE!
+Dialogue: 0,0:00:41.52,0:00:42.00,C,,0,0,0,,{\pos(540,1390)\fs96}TWO {\c&H00D7FF&\fscx108\fscy108}ONE!{\r}
+Dialogue: 0,0:00:42.00,0:00:42.14,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} PARTNERS!
+Dialogue: 0,0:00:42.14,0:00:43.08,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}PARTNERS!{\r}
+Dialogue: 0,0:00:43.08,0:00:43.63,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROMANIA{\r} CALLS\NMOLDOVA
+Dialogue: 0,0:00:43.63,0:00:43.88,C,,0,0,0,,{\pos(540,1390)\fs96}ROMANIA {\c&H00D7FF&\fscx108\fscy108}CALLS{\r}\NMOLDOVA
+Dialogue: 0,0:00:43.88,0:00:44.68,C,,0,0,0,,{\pos(540,1390)\fs96}ROMANIA CALLS\N{\c&H00D7FF&\fscx108\fscy108}MOLDOVA{\r}
+Dialogue: 0,0:00:44.68,0:00:45.08,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARY{\r} CALLS\NPOLAND
+Dialogue: 0,0:00:45.08,0:00:45.33,C,,0,0,0,,{\pos(540,1390)\fs96}HUNGARY {\c&H00D7FF&\fscx108\fscy108}CALLS{\r}\NPOLAND
+Dialogue: 0,0:00:45.33,0:00:46.16,C,,0,0,0,,{\pos(540,1390)\fs96}HUNGARY CALLS\N{\c&H00D7FF&\fscx108\fscy108}POLAND{\r}
+Dialogue: 0,0:00:46.16,0:00:46.53,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}POLAND{\r} IS ON
+Dialogue: 0,0:00:46.53,0:00:46.70,C,,0,0,0,,{\pos(540,1390)\fs96}POLAND {\c&H00D7FF&\fscx108\fscy108}IS{\r} ON
+Dialogue: 0,0:00:46.70,0:00:46.98,C,,0,0,0,,{\pos(540,1390)\fs96}POLAND IS {\c&H00D7FF&\fscx108\fscy108}ON{\r}
+Dialogue: 0,0:00:46.98,0:00:47.04,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} WAY!
+Dialogue: 0,0:00:47.04,0:00:47.58,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H3A3AFF&\fscx114\fscy114}WAY!{\r}
+Dialogue: 0,0:00:47.58,0:00:47.76,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}AND{\r} LANDS IN
+Dialogue: 0,0:00:47.76,0:00:48.05,C,,0,0,0,,{\pos(540,1390)\fs96}AND {\c&H00D7FF&\fscx108\fscy108}LANDS{\r} IN
+Dialogue: 0,0:00:48.05,0:00:48.13,C,,0,0,0,,{\pos(540,1390)\fs96}AND LANDS {\c&H00D7FF&\fscx108\fscy108}IN{\r}
+Dialogue: 0,0:00:48.13,0:00:48.84,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BUCHAREST{\r}
+Dialogue: 0,0:00:48.84,0:00:49.33,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BRO!{\r}
+Dialogue: 0,0:00:49.33,0:00:49.84,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WRONG{\r} CITY!
+Dialogue: 0,0:00:49.84,0:00:50.70,C,,0,0,0,,{\pos(540,1390)\fs96}WRONG {\c&H3A3AFF&\fscx114\fscy114}CITY!{\r}
+Dialogue: 0,0:00:50.95,0:00:51.27,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NINETEEN{\r} EIGHTY
+Dialogue: 0,0:00:51.27,0:00:51.43,C,,0,0,0,,{\pos(540,1390)\fs96}NINETEEN {\c&H00D7FF&\fscx108\fscy108}EIGHTY{\r}
+Dialogue: 0,0:00:51.43,0:00:51.90,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NINE{\r}
+Dialogue: 0,0:00:51.90,0:00:52.31,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROMANIA'S{\r}\NDICTATOR
+Dialogue: 0,0:00:52.31,0:00:52.70,C,,0,0,0,,{\pos(540,1390)\fs96}ROMANIA'S\N{\c&H00D7FF&\fscx108\fscy108}DICTATOR{\r}
+Dialogue: 0,0:00:52.70,0:00:53.00,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WANTED{\r} A\NHUNGARIAN
+Dialogue: 0,0:00:53.00,0:00:53.03,C,,0,0,0,,{\pos(540,1390)\fs96}WANTED {\c&H00D7FF&\fscx108\fscy108}A{\r}\NHUNGARIAN
+Dialogue: 0,0:00:53.03,0:00:53.69,C,,0,0,0,,{\pos(540,1390)\fs96}WANTED A\N{\c&H00D7FF&\fscx108\fscy108}HUNGARIAN{\r}
+Dialogue: 0,0:00:53.69,0:00:54.16,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}PASTOR{\r} GONE
+Dialogue: 0,0:00:54.16,0:00:54.96,C,,0,0,0,,{\pos(540,1390)\fs96}PASTOR {\c&H00D7FF&\fscx108\fscy108}GONE{\r}
+Dialogue: 0,0:00:54.96,0:00:55.13,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HIS{\r} NEIGHBORS\NHELD
+Dialogue: 0,0:00:55.13,0:00:55.44,C,,0,0,0,,{\pos(540,1390)\fs96}HIS {\c&H00D7FF&\fscx108\fscy108}NEIGHBORS{\r}\NHELD
+Dialogue: 0,0:00:55.44,0:00:55.79,C,,0,0,0,,{\pos(540,1390)\fs96}HIS NEIGHBORS\N{\c&H00D7FF&\fscx108\fscy108}HELD{\r}
+Dialogue: 0,0:00:55.79,0:00:56.17,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HANDS{\r} AROUND\NHIS
+Dialogue: 0,0:00:56.17,0:00:56.37,C,,0,0,0,,{\pos(540,1390)\fs96}HANDS {\c&H00D7FF&\fscx108\fscy108}AROUND{\r}\NHIS
+Dialogue: 0,0:00:56.37,0:00:56.48,C,,0,0,0,,{\pos(540,1390)\fs96}HANDS AROUND\N{\c&H00D7FF&\fscx108\fscy108}HIS{\r}
+Dialogue: 0,0:00:56.48,0:00:57.11,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HOUSE{\r}
+Dialogue: 0,0:00:57.11,0:00:57.72,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARIANS{\r}\NAND
+Dialogue: 0,0:00:57.72,0:00:58.07,C,,0,0,0,,{\pos(540,1390)\fs96}HUNGARIANS\N{\c&H00D7FF&\fscx108\fscy108}AND{\r}
+Dialogue: 0,0:00:58.07,0:00:58.59,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROMANIANS{\r}
+Dialogue: 0,0:00:58.59,0:00:59.82,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}TOGETHER{\r}
+Dialogue: 0,0:00:59.82,0:01:00.04,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THAT{\r} STARTED A
+Dialogue: 0,0:01:00.04,0:01:00.36,C,,0,0,0,,{\pos(540,1390)\fs96}THAT {\c&H00D7FF&\fscx108\fscy108}STARTED{\r} A
+Dialogue: 0,0:01:00.36,0:01:00.39,C,,0,0,0,,{\pos(540,1390)\fs96}THAT STARTED {\c&H00D7FF&\fscx108\fscy108}A{\r}
+Dialogue: 0,0:01:00.39,0:01:01.38,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}REVOLUTION{\r}
+Dialogue: 0,0:01:01.38,0:01:01.66,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NOBODY{\r} NEEDS\NTHIS
+Dialogue: 0,0:01:01.66,0:01:01.88,C,,0,0,0,,{\pos(540,1390)\fs96}NOBODY {\c&H00D7FF&\fscx108\fscy108}NEEDS{\r}\NTHIS
+Dialogue: 0,0:01:01.88,0:01:02.06,C,,0,0,0,,{\pos(540,1390)\fs96}NOBODY NEEDS\N{\c&H00D7FF&\fscx108\fscy108}THIS{\r}
+Dialogue: 0,0:01:02.06,0:01:02.44,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WAR{\r}
+Dialogue: 0,0:01:02.44,0:01:02.64,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}SO{\r}
+Dialogue: 0,0:01:02.64,0:01:02.98,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}LAST{\r} ROUND!
+Dialogue: 0,0:01:02.98,0:01:03.44,C,,0,0,0,,{\pos(540,1390)\fs96}LAST {\c&H00D7FF&\fscx108\fscy108}ROUND!{\r}
+Dialogue: 0,0:01:03.44,0:01:03.95,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GOULASH{\r}
+Dialogue: 0,0:01:03.95,0:01:04.09,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OR{\r} SARMALE?!
+Dialogue: 0,0:01:04.09,0:01:04.83,C,,0,0,0,,{\pos(540,1390)\fs96}OR {\c&H00D7FF&\fscx108\fscy108}SARMALE?!{\r}
+Dialogue: 0,0:01:04.83,0:01:05.60,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}HUNGARY?{\r}
+Dialogue: 0,0:01:05.60,0:01:06.04,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OR{\r} ROMANIA?
+Dialogue: 0,0:01:06.04,0:01:06.94,C,,0,0,0,,{\pos(540,1390)\fs96}OR {\c&H00D7FF&\fscx108\fscy108}ROMANIA?{\r}
+Dialogue: 0,0:01:06.94,0:01:07.02,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WHO{\r} YOU GOT?
+Dialogue: 0,0:01:07.02,0:01:07.14,C,,0,0,0,,{\pos(540,1390)\fs96}WHO {\c&H00D7FF&\fscx108\fscy108}YOU{\r} GOT?
+Dialogue: 0,0:01:07.14,0:01:07.80,C,,0,0,0,,{\pos(540,1390)\fs96}WHO YOU {\c&H00D7FF&\fscx108\fscy108}GOT?{\r}

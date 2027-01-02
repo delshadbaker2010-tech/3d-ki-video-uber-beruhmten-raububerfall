@@ -156,6 +156,6 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 3. [x] South Korea vs. Japan (strawberry beef, 13 ships against 100+)
 4. [x] Nigeria vs. Ghana (jollof rice)
 5. [x] France vs. USA (freedom fries, the Statue of Liberty, 1781)
-6. [in work] Hungary vs. Romania (400 fans in the wrong city, the cube, Dracula, 1989)
-7. [ ] Philippines vs. Indonesia
+6. [x] Hungary vs. Romania (400 fans in the wrong city, the cube, Dracula, 1989)
+7. [in work] Philippines vs. Indonesia
 8. [ ] Ireland vs. New Zealand

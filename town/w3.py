@@ -57,7 +57,7 @@ def finish(dirt=.5):
     """call once at the end of building a scene: every remaining material gets a surface and fog"""
     for m in list(bpy.data.materials):
         if m.users and m.use_nodes:
-            if not m.get('rich'): n=m.name;rich(m,kind_of(n),0 if n.startswith(('skyp','skyw','pvt','vil','clol','clou','pool','gr3','hdg','plm','rfv','wdp','oj','flw')) else .08 if n.startswith('gold') else dirt)
+            if not m.get('rich'): n=m.name;rich(m,kind_of(n),0 if n.startswith(('hen','dky','eggm','skyp','skyw','pvt','vil','clol','clou','pool','gr3','hdg','plm','rfv','wdp','oj','flw')) else .08 if n.startswith('gold') else dirt)
             fog(m)
 # ------------------------------------------------------------------ people
 def disc(rx,rz,m,p,loc,n=28,half=0):
@@ -90,7 +90,7 @@ class P3(P2):
         for i,g in enumerate(s.ir): [s.show(o,op) for o in g.children];sad={'sad':.34,'cry':.40,'shock':.20,'angry':-.30}.get(mood,0);s.lash[i].rotation_euler=(0,sad*(-1,1)[i],0);s.lash[i].location=(0,0,-.012*(sad>0));[s.show(o,op) for o in s.lash[i].children];[s.show(o,op and sad!=0) for o in s.lids[i]];s.brow[i].location=(s.brow[i].location.x,-.030,s.brow[i].location.z+(.004 if sad>0 else .022))
     def hair_(s,cut,c):
         """locks that fall from the crown over the head"""
-        St=dict(mess=(.455,.30,.12,.07,.09),bob=(.44,-.02,-.10,.03,.02),pony=(.45,.22,.10,.02,.02),side=(.60,.28,.16,.03,.02),short=(.50,.40,.24,.03,.03),grandma=(.50,.30,.18,.08,.0),long=(.43,-.16,-.26,.03,.03),spike=(.55,.40,.24,.16,.12),mop=(.41,.26,.10,.06,.04),bun=(.47,.22,.12,.03,.02))
+        St=dict(mess=(.455,.30,.12,.07,.09),bob=(.44,-.02,-.10,.03,.02),pony=(.45,.22,.10,.02,.02),side=(.60,.28,.16,.03,.02),short=(.50,.40,.24,.03,.03),grandma=(.50,.30,.18,.08,.0),long=(.43,-.16,-.26,.03,.03),spike=(.55,.40,.24,.16,.12),mop=(.41,.26,.10,.06,.04),bun=(.47,.22,.12,.03,.02),henny=(.43,.24,-.20,.03,.03))
         if cut not in St: return P2.hair_(s,cut,c)
         h=s.h;m=s.M('head','hr',c,.40);m2=s.M('head','hr',c);H=lambda o:s.A('head',o);r=random.Random(5);fr,sd,bk,vol,fl=St[cut]
         cv=bpy.data.curves.new('hair','CURVE');cv.dimensions='3D';cv.bevel_depth=1.;cv.bevel_resolution=2;cv.use_fill_caps=True;cv.materials.append(m)

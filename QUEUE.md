@@ -148,4 +148,14 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 9. [x] Greece vs. Italy
 10. [x] Malaysia vs. Singapore
 11. [x] Poland vs. Czechia (Poland moved into a Czech chapel by mistake in 2020)
-12. [in work] Germany vs. Austria
+12. [x] Germany vs. Austria
+
+## Work list 3, 2 Jan 2027 (same rules, same map style; viewer and owner wishes always go first; check facts and current news before each one)
+1. [in work] Iceland vs. UK (the Cod Wars: no army, still won three times, over fish)
+2. [ ] Netherlands vs. Germany
+3. [ ] South Korea vs. Japan
+4. [ ] Nigeria vs. Ghana (jollof rice)
+5. [ ] France vs. USA
+6. [ ] Hungary vs. Romania
+7. [ ] Philippines vs. Indonesia
+8. [ ] Ireland vs. New Zealand

@@ -23,6 +23,7 @@ FXS=dict(
  dong=lambda:(lambda k:sum(a*np.sin(tau*196*f*k+f)*np.exp(-k*d) for f,a,d in((.5,.7,.8),(1,1.,1.1),(1.19,.6,1.5),(1.5,.4,1.8),(2,.7,2.2),(2.74,.4,3.),(4.1,.25,5.),(5.4,.18,7.)))*np.minimum(1,k*400)*.55)(q(2.6)),
  moo=lambda:(lambda k:fl(np.tanh(2*(2*((150+45*np.sin(np.pi*k/1.0)-20*k)*k%1)-1)),900)*np.sin(np.pi*k)**.6*.6)(q(1.)),
  fall=lambda:(lambda k:np.sin(tau*np.cumsum(1500-900*(k/.8)**1.3)/sr)*np.minimum(1,k*20)*np.minimum(1,(.8-k)*8)*.35)(q(.8)),
+ fart=lambda:(lambda k:fl(np.tanh(3.5*(2*(np.cumsum(88-34*k+16*np.sin(tau*7*k)+9*np.sin(tau*23*k))/sr%1)-1)*(1+.6*np.sin(tau*17*k))),1100)*np.minimum(1,k*50)*np.minimum(1,(.95-k)*9)*.75)(q(.95)),
  bok=lambda:np.concatenate([x for d,f0,g in((.09,520,.30),(.09,540,.34),(.26,620,.55)) for x in((lambda k:fl(np.tanh(2.5*(2*((f0+380*np.sin(np.pi*k/d))*k%1)-1)),3200)*np.sin(np.pi*k/d)**.6*g)(q(d)),np.zeros(int(.05*sr)))]),
  caw=lambda:np.concatenate([(lambda k:fl(np.tanh(3*np.sin(tau*(1250-2100*k)*k+2.5*np.sin(tau*95*k))),4200)*np.sin(np.pi*k/.16)*.45)(q(.16)),np.zeros(int(.07*sr))]*2),
  pop=lambda:(lambda k:np.sin(tau*(420*k+900*k*k*3))*np.exp(-k*26))(q(.16)),

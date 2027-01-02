@@ -10,7 +10,7 @@ def data():
 def bind(ns): own=set(globals());globals().update({k:v for k,v in ns.items() if not k.startswith('__') and k not in own})
 def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
     """flag as a picture; c,r: centre and radius of a disc in shares of width and height"""
-    im=Image.new('RGB',(W,H),(240,240,240));d=ImageDraw.Draw(im);S_=dict(hu=('h',((205,42,62),(240,240,240),(67,111,77))),ng=('v',((0,125,65),(240,240,240),(0,125,65))),gh=('h',((205,16,38),(252,209,22),(0,107,63))),nl=('h',((190,20,32),(240,240,240),(20,60,150))),be=('v',((18,18,20),(255,205,20),(225,20,40))),de=('h',((18,18,20),(205,8,14),(255,190,0))),ru=('h',((240,240,240),(0,50,160),(205,30,24))),fr=('v',((0,36,125),(240,240,240),(225,20,40))),it=('v',((0,135,65),(240,240,240),(205,30,40))))
+    im=Image.new('RGB',(W,H),(240,240,240));d=ImageDraw.Draw(im);S_=dict(hu=('h',((205,42,62),(240,240,240),(67,111,77))),ie=('v',((22,155,98),(242,242,242),(255,136,62))),ng=('v',((0,125,65),(240,240,240),(0,125,65))),gh=('h',((205,16,38),(252,209,22),(0,107,63))),nl=('h',((190,20,32),(240,240,240),(20,60,150))),be=('v',((18,18,20),(255,205,20),(225,20,40))),de=('h',((18,18,20),(205,8,14),(255,190,0))),ru=('h',((240,240,240),(0,50,160),(205,30,24))),fr=('v',((0,36,125),(240,240,240),(225,20,40))),it=('v',((0,135,65),(240,240,240),(205,30,40))))
     if k in S_:
         o,C=S_[k]
         for i,q in enumerate(C): d.rectangle((0,H*i//3,W,H*(i+1)//3) if o=='h' else (W*i//3,0,W*(i+1)//3,H),fill=q)
@@ -45,6 +45,13 @@ def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
         xm,ym=(x0+x1)/2,(y0+y1)/2
         for q,c in((w_*.95,(240,240,240)),(w_*.55,(200,16,46))): d.rectangle((xm-q,y0,xm+q,y1),fill=c);d.rectangle((x0,ym-q,x1,ym+q),fill=c)
         for x,y,r in((.30,.64,.062),(.72,.34,.036),(.64,.52,.036),(.80,.50,.036),(.72,.70,.036),(.76,.58,.022)): d.polygon([(x*W+r*H*1.3*(1 if n%2==0 else .5)*math.sin(n*math.pi/7),y*H-r*H*1.3*(1 if n%2==0 else .5)*math.cos(n*math.pi/7)) for n in range(14)],fill=(240,240,240))
+    elif k=='nz':     # Union Jack on the North Island's top, red stars with a white edge on the land below
+        d.rectangle((0,0,W,H),fill=(0,24,110));x0,y0,x1,y1=.44*W,.03*H,1.0*W,.34*H;w_=.05*H
+        for q,c in((w_,(240,240,240)),(w_*.45,(200,16,46))): d.line((x0,y0,x1,y1),fill=c,width=int(q));d.line((x0,y1,x1,y0),fill=c,width=int(q))
+        xm,ym=(x0+x1)/2,(y0+y1)/2
+        for q,c in((w_*.95,(240,240,240)),(w_*.55,(200,16,46))): d.rectangle((xm-q,y0,xm+q,y1),fill=c);d.rectangle((x0,ym-q,x1,ym+q),fill=c)
+        for x,y,r in((.78,.42,.050),(.50,.66,.055),(.36,.76,.055),(.20,.87,.055)):
+            for z,c in((1.5,(240,240,240)),(1.,(215,16,40))): d.polygon([(x*W+r*H*z*(1 if n%2==0 else .45)*math.sin(n*math.pi/5),y*H-r*H*z*(1 if n%2==0 else .45)*math.cos(n*math.pi/5)) for n in range(10)],fill=c)
     elif k=='gr':
         for i in range(9): d.rectangle((0,H*i/9,W,H*(i+1)/9),fill=(13,94,175) if i%2==0 else (240,240,240))
         x1,y1=.44*W,H*5/9;d.rectangle((0,0,x1,y1),fill=(13,94,175));q=H/18;d.rectangle((x1/2-q,0,x1/2+q,y1),fill=(240,240,240));d.rectangle((0,y1/2-q,x1,y1/2+q),fill=(240,240,240))

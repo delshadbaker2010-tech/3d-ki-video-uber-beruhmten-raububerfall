@@ -159,3 +159,13 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 6. [x] Hungary vs. Romania (400 fans in the wrong city, the cube, Dracula, 1989)
 7. [x] Philippines vs. Indonesia (zero crime during a boxing match, karaoke, fake ghosts, 1996)
 8. [in work] Ireland vs. New Zealand
+
+## Work list 4, from 2 Jan 2027 (same rules, same map style; viewer and owner wishes always go first; check facts and current news before each one)
+1. [ ] Poland vs. Italy
+2. [ ] Norway vs. UK
+3. [ ] Canada vs. France
+4. [ ] Spain vs. Germany
+5. [ ] Brazil vs. Germany
+6. [ ] Jamaica vs. Cuba
+7. [ ] Australia vs. Japan
+8. [ ] Kenya vs. Ethiopia (running only, if the news allows it)

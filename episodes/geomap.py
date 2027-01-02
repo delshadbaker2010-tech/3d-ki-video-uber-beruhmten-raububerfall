@@ -10,10 +10,11 @@ def data():
 def bind(ns): own=set(globals());globals().update({k:v for k,v in ns.items() if not k.startswith('__') and k not in own})
 def _flag(k,W=900,H=600,c=(.5,.5),r=.3):
     """flag as a picture; c,r: centre and radius of a disc in shares of width and height"""
-    im=Image.new('RGB',(W,H),(240,240,240));d=ImageDraw.Draw(im);S_=dict(nl=('h',((190,20,32),(240,240,240),(20,60,150))),be=('v',((18,18,20),(255,205,20),(225,20,40))),de=('h',((18,18,20),(205,8,14),(255,190,0))),ru=('h',((240,240,240),(0,50,160),(205,30,24))),fr=('v',((0,36,125),(240,240,240),(225,20,40))),it=('v',((0,135,65),(240,240,240),(205,30,40))))
+    im=Image.new('RGB',(W,H),(240,240,240));d=ImageDraw.Draw(im);S_=dict(ng=('v',((0,125,65),(240,240,240),(0,125,65))),gh=('h',((205,16,38),(252,209,22),(0,107,63))),nl=('h',((190,20,32),(240,240,240),(20,60,150))),be=('v',((18,18,20),(255,205,20),(225,20,40))),de=('h',((18,18,20),(205,8,14),(255,190,0))),ru=('h',((240,240,240),(0,50,160),(205,30,24))),fr=('v',((0,36,125),(240,240,240),(225,20,40))),it=('v',((0,135,65),(240,240,240),(205,30,40))))
     if k in S_:
         o,C=S_[k]
         for i,q in enumerate(C): d.rectangle((0,H*i//3,W,H*(i+1)//3) if o=='h' else (W*i//3,0,W*(i+1)//3,H),fill=q)
+        if k=='gh': q=.155*H;d.polygon([(W/2+q*(1 if j%2==0 else .40)*math.sin(j*math.pi/5),H/2-q*(1 if j%2==0 else .40)*math.cos(j*math.pi/5)) for j in range(10)],fill=(12,12,14))
     elif k=='br':
         d.rectangle((0,0,W,H),fill=(0,146,60));m=.09*min(W,H);d.polygon([(m,H/2),(W/2,m),(W-m,H/2),(W/2,H-m)],fill=(255,215,0));q=.20*min(W,H);d.ellipse((W/2-q,H/2-q,W/2+q,H/2+q),fill=(0,35,115));d.arc((W/2-1.35*q,H/2-.25*q,W/2+1.35*q,H/2+2.2*q),232,308,fill=(240,240,240),width=int(q*.17))
     elif k in('ar','uy'):

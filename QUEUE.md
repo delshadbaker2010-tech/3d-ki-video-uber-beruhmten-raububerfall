@@ -154,8 +154,8 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 1. [x] Iceland vs. UK (the Cod Wars: no army, still won three times, over fish)
 2. [x] Netherlands vs. Germany (one shared tank battalion, a country that floods itself)
 3. [x] South Korea vs. Japan (strawberry beef, 13 ships against 100+)
-4. [in work] Nigeria vs. Ghana (jollof rice)
-5. [ ] France vs. USA
+4. [x] Nigeria vs. Ghana (jollof rice)
+5. [in work] France vs. USA (freedom fries, the Statue of Liberty, 1781)
 6. [ ] Hungary vs. Romania
 7. [ ] Philippines vs. Indonesia
 8. [ ] Ireland vs. New Zealand

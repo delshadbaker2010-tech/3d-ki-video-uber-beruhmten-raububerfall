@@ -1,0 +1,174 @@
+[Script Info]
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+[V4+ Styles]
+Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,MarginV,Encoding
+Style: C,Inter Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,0,0,0,0,100,100,-1,0,1,11,5,5,60,60,0,1
+[Events]
+Format: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text
+Dialogue: 0,0:00:00.13,0:00:00.66,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA{\r} COOKED
+Dialogue: 0,0:00:00.66,0:00:00.92,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIA {\c&H00D7FF&\fscx108\fscy108}COOKED{\r}
+Dialogue: 0,0:00:00.92,0:00:01.24,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ALMOST{\r} NINE\NTONS
+Dialogue: 0,0:00:01.24,0:00:01.73,C,,0,0,0,,{\pos(540,1390)\fs96}ALMOST {\c&H3A3AFF&\fscx114\fscy114}NINE{\r}\NTONS
+Dialogue: 0,0:00:01.73,0:00:02.37,C,,0,0,0,,{\pos(540,1390)\fs96}ALMOST NINE\N{\c&H3A3AFF&\fscx114\fscy114}TONS{\r}
+Dialogue: 0,0:00:02.37,0:00:02.53,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OF{\r} RICE!
+Dialogue: 0,0:00:02.53,0:00:02.98,C,,0,0,0,,{\pos(540,1390)\fs96}OF {\c&H00D7FF&\fscx108\fscy108}RICE!{\r}
+Dialogue: 0,0:00:02.98,0:00:03.13,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}JUST{\r} TO FLEX
+Dialogue: 0,0:00:03.13,0:00:03.21,C,,0,0,0,,{\pos(540,1390)\fs96}JUST {\c&H00D7FF&\fscx108\fscy108}TO{\r} FLEX
+Dialogue: 0,0:00:03.21,0:00:03.58,C,,0,0,0,,{\pos(540,1390)\fs96}JUST TO {\c&H00D7FF&\fscx108\fscy108}FLEX{\r}
+Dialogue: 0,0:00:03.58,0:00:03.72,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ON{\r} GHANA!
+Dialogue: 0,0:00:03.72,0:00:04.41,C,,0,0,0,,{\pos(540,1390)\fs96}ON {\c&H00D7FF&\fscx108\fscy108}GHANA!{\r}
+Dialogue: 0,0:00:04.43,0:00:04.80,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA{\r} VERSUS
+Dialogue: 0,0:00:04.80,0:00:05.15,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIA {\c&H00D7FF&\fscx108\fscy108}VERSUS{\r}
+Dialogue: 0,0:00:05.15,0:00:05.71,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GHANA!{\r}
+Dialogue: 0,0:00:05.71,0:00:05.87,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WHO{\r} WINS?!
+Dialogue: 0,0:00:05.87,0:00:06.44,C,,0,0,0,,{\pos(540,1390)\fs96}WHO {\c&H3A3AFF&\fscx114\fscy114}WINS?!{\r}
+Dialogue: 0,0:00:06.44,0:00:06.66,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROUND{\r} ONE!
+Dialogue: 0,0:00:06.66,0:00:06.95,C,,0,0,0,,{\pos(540,1390)\fs96}ROUND {\c&H00D7FF&\fscx108\fscy108}ONE!{\r}
+Dialogue: 0,0:00:06.95,0:00:07.69,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}SOLDIERS!{\r}
+Dialogue: 0,0:00:07.69,0:00:08.24,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GHANA?{\r}
+Dialogue: 0,0:00:08.24,0:00:08.49,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}AROUND{\r} SIXTEEN
+Dialogue: 0,0:00:08.49,0:00:08.79,C,,0,0,0,,{\pos(540,1390)\fs96}AROUND {\c&H00D7FF&\fscx108\fscy108}SIXTEEN{\r}
+Dialogue: 0,0:00:08.79,0:00:09.26,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THOUSAND{\r}
+Dialogue: 0,0:00:09.26,0:00:09.80,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA?{\r}
+Dialogue: 0,0:00:09.80,0:00:10.06,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OVER{\r} A HUNDRED
+Dialogue: 0,0:00:10.06,0:00:10.12,C,,0,0,0,,{\pos(540,1390)\fs96}OVER {\c&H00D7FF&\fscx108\fscy108}A{\r} HUNDRED
+Dialogue: 0,0:00:10.12,0:00:10.51,C,,0,0,0,,{\pos(540,1390)\fs96}OVER A {\c&H00D7FF&\fscx108\fscy108}HUNDRED{\r}
+Dialogue: 0,0:00:10.51,0:00:11.10,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FORTY{\r}\NTHOUSAND!
+Dialogue: 0,0:00:11.10,0:00:11.72,C,,0,0,0,,{\pos(540,1390)\fs96}FORTY\N{\c&H3A3AFF&\fscx114\fscy114}THOUSAND!{\r}
+Dialogue: 0,0:00:11.72,0:00:11.92,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ONE{\r} ZERO!
+Dialogue: 0,0:00:11.92,0:00:12.65,C,,0,0,0,,{\pos(540,1390)\fs96}ONE {\c&H00D7FF&\fscx108\fscy108}ZERO!{\r}
+Dialogue: 0,0:00:12.68,0:00:12.88,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROUND{\r} TWO!
+Dialogue: 0,0:00:12.88,0:00:13.09,C,,0,0,0,,{\pos(540,1390)\fs96}ROUND {\c&H00D7FF&\fscx108\fscy108}TWO!{\r}
+Dialogue: 0,0:00:13.09,0:00:13.52,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}COMBAT{\r} PLANES!
+Dialogue: 0,0:00:13.52,0:00:14.02,C,,0,0,0,,{\pos(540,1390)\fs96}COMBAT {\c&H00D7FF&\fscx108\fscy108}PLANES!{\r}
+Dialogue: 0,0:00:14.02,0:00:14.35,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GHANA?{\r}
+Dialogue: 0,0:00:14.35,0:00:15.09,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FOUR{\r}
+Dialogue: 0,0:00:15.09,0:00:15.47,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}JUST{\r} FOUR
+Dialogue: 0,0:00:15.47,0:00:16.41,C,,0,0,0,,{\pos(540,1390)\fs96}JUST {\c&H00D7FF&\fscx108\fscy108}FOUR{\r}
+Dialogue: 0,0:00:16.41,0:00:16.93,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA?{\r}
+Dialogue: 0,0:00:16.93,0:00:17.48,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}TWENTY{\r} FOUR!
+Dialogue: 0,0:00:17.48,0:00:18.04,C,,0,0,0,,{\pos(540,1390)\fs96}TWENTY {\c&H3A3AFF&\fscx114\fscy114}FOUR!{\r}
+Dialogue: 0,0:00:18.04,0:00:18.22,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H3A3AFF&\fscx114\fscy114}TWO{\r} ZERO!
+Dialogue: 0,0:00:18.22,0:00:19.00,C,,0,0,0,,{\pos(540,1390)\fs96}TWO {\c&H00D7FF&\fscx108\fscy108}ZERO!{\r}
+Dialogue: 0,0:00:19.09,0:00:19.31,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GHANA{\r} IS SO
+Dialogue: 0,0:00:19.31,0:00:19.48,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA {\c&H00D7FF&\fscx108\fscy108}IS{\r} SO
+Dialogue: 0,0:00:19.48,0:00:19.98,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA IS {\c&H00D7FF&\fscx108\fscy108}SO{\r}
+Dialogue: 0,0:00:19.98,0:00:21.02,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}COOKED!{\r}
+Dialogue: 0,0:00:21.08,0:00:21.18,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} STRATEGY!
+Dialogue: 0,0:00:21.18,0:00:21.91,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}STRATEGY!{\r}
+Dialogue: 0,0:00:21.91,0:00:22.30,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA{\r} JUST\NDRIVES
+Dialogue: 0,0:00:22.30,0:00:22.52,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIA {\c&H00D7FF&\fscx108\fscy108}JUST{\r}\NDRIVES
+Dialogue: 0,0:00:22.52,0:00:22.90,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIA JUST\N{\c&H00D7FF&\fscx108\fscy108}DRIVES{\r}
+Dialogue: 0,0:00:22.90,0:00:23.34,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OVER!{\r}
+Dialogue: 0,0:00:23.34,0:00:23.71,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WAIT{\r}
+Dialogue: 0,0:00:23.71,0:00:23.84,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THERE{\r} ARE TWO
+Dialogue: 0,0:00:23.84,0:00:24.06,C,,0,0,0,,{\pos(540,1390)\fs96}THERE {\c&H00D7FF&\fscx108\fscy108}ARE{\r} TWO
+Dialogue: 0,0:00:24.06,0:00:24.50,C,,0,0,0,,{\pos(540,1390)\fs96}THERE ARE {\c&H3A3AFF&\fscx114\fscy114}TWO{\r}
+Dialogue: 0,0:00:24.50,0:00:25.05,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}COUNTRIES{\r} IN\NBETWEEN!
+Dialogue: 0,0:00:25.05,0:00:25.14,C,,0,0,0,,{\pos(540,1390)\fs96}COUNTRIES {\c&H00D7FF&\fscx108\fscy108}IN{\r}\NBETWEEN!
+Dialogue: 0,0:00:25.14,0:00:25.78,C,,0,0,0,,{\pos(540,1390)\fs96}COUNTRIES IN\N{\c&H00D7FF&\fscx108\fscy108}BETWEEN!{\r}
+Dialogue: 0,0:00:25.78,0:00:25.87,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}AND{\r} BRO IS
+Dialogue: 0,0:00:25.87,0:00:26.03,C,,0,0,0,,{\pos(540,1390)\fs96}AND {\c&H00D7FF&\fscx108\fscy108}BRO{\r} IS
+Dialogue: 0,0:00:26.03,0:00:26.13,C,,0,0,0,,{\pos(540,1390)\fs96}AND BRO {\c&H00D7FF&\fscx108\fscy108}IS{\r}
+Dialogue: 0,0:00:26.13,0:00:26.46,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}STILL{\r} STUCK IN
+Dialogue: 0,0:00:26.46,0:00:27.03,C,,0,0,0,,{\pos(540,1390)\fs96}STILL {\c&H00D7FF&\fscx108\fscy108}STUCK{\r} IN
+Dialogue: 0,0:00:27.03,0:00:27.16,C,,0,0,0,,{\pos(540,1390)\fs96}STILL STUCK {\c&H00D7FF&\fscx108\fscy108}IN{\r}
+Dialogue: 0,0:00:27.16,0:00:27.59,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}LAGOS{\r} TRAFFIC!
+Dialogue: 0,0:00:27.59,0:00:28.64,C,,0,0,0,,{\pos(540,1390)\fs96}LAGOS {\c&H00D7FF&\fscx108\fscy108}TRAFFIC!{\r}
+Dialogue: 0,0:00:28.73,0:00:29.00,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ROUND{\r} THREE!
+Dialogue: 0,0:00:29.00,0:00:29.55,C,,0,0,0,,{\pos(540,1390)\fs96}ROUND {\c&H00D7FF&\fscx108\fscy108}THREE!{\r}
+Dialogue: 0,0:00:29.55,0:00:30.22,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FOOTBALL!{\r}
+Dialogue: 0,0:00:30.22,0:00:30.57,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}LAST{\r} WORLD CUP
+Dialogue: 0,0:00:30.57,0:00:30.74,C,,0,0,0,,{\pos(540,1390)\fs96}LAST {\c&H00D7FF&\fscx108\fscy108}WORLD{\r} CUP
+Dialogue: 0,0:00:30.74,0:00:31.18,C,,0,0,0,,{\pos(540,1390)\fs96}LAST WORLD {\c&H00D7FF&\fscx108\fscy108}CUP{\r}
+Dialogue: 0,0:00:31.18,0:00:31.51,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GHANA{\r} WAS\NPLAYING
+Dialogue: 0,0:00:31.51,0:00:31.68,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA {\c&H00D7FF&\fscx108\fscy108}WAS{\r}\NPLAYING
+Dialogue: 0,0:00:31.68,0:00:32.27,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA WAS\N{\c&H00D7FF&\fscx108\fscy108}PLAYING{\r}
+Dialogue: 0,0:00:32.27,0:00:32.91,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA{\r} WAS\NWATCHING
+Dialogue: 0,0:00:32.91,0:00:33.17,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIA {\c&H00D7FF&\fscx108\fscy108}WAS{\r}\NWATCHING
+Dialogue: 0,0:00:33.17,0:00:33.59,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIA WAS\N{\c&H00D7FF&\fscx108\fscy108}WATCHING{\r}
+Dialogue: 0,0:00:33.59,0:00:33.75,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}ON{\r} TV!
+Dialogue: 0,0:00:33.75,0:00:34.43,C,,0,0,0,,{\pos(540,1390)\fs96}ON {\c&H3A3AFF&\fscx114\fscy114}TV!{\r}
+Dialogue: 0,0:00:34.43,0:00:34.72,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H3A3AFF&\fscx114\fscy114}TWO{\r} ONE!
+Dialogue: 0,0:00:34.72,0:00:35.30,C,,0,0,0,,{\pos(540,1390)\fs96}TWO {\c&H00D7FF&\fscx108\fscy108}ONE!{\r}
+Dialogue: 0,0:00:35.30,0:00:35.57,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}PLOT{\r} TWIST!
+Dialogue: 0,0:00:35.57,0:00:36.35,C,,0,0,0,,{\pos(540,1390)\fs96}PLOT {\c&H00D7FF&\fscx108\fscy108}TWIST!{\r}
+Dialogue: 0,0:00:36.36,0:00:36.74,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}LAST{\r} YEAR
+Dialogue: 0,0:00:36.74,0:00:36.98,C,,0,0,0,,{\pos(540,1390)\fs96}LAST {\c&H00D7FF&\fscx108\fscy108}YEAR{\r}
+Dialogue: 0,0:00:36.98,0:00:37.50,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIAN{\r}\NTRADERS
+Dialogue: 0,0:00:37.50,0:00:37.86,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIAN\N{\c&H00D7FF&\fscx108\fscy108}TRADERS{\r}
+Dialogue: 0,0:00:37.86,0:00:38.41,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}STOPPED{\r} THE\NONIONS!
+Dialogue: 0,0:00:38.41,0:00:38.72,C,,0,0,0,,{\pos(540,1390)\fs96}STOPPED {\c&H00D7FF&\fscx108\fscy108}THE{\r}\NONIONS!
+Dialogue: 0,0:00:38.72,0:00:39.54,C,,0,0,0,,{\pos(540,1390)\fs96}STOPPED THE\N{\c&H3A3AFF&\fscx114\fscy114}ONIONS!{\r}
+Dialogue: 0,0:00:39.54,0:00:39.87,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GHANA{\r} WAS\NCRYING
+Dialogue: 0,0:00:39.87,0:00:40.07,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA {\c&H00D7FF&\fscx108\fscy108}WAS{\r}\NCRYING
+Dialogue: 0,0:00:40.07,0:00:40.91,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA WAS\N{\c&H00D7FF&\fscx108\fscy108}CRYING{\r}
+Dialogue: 0,0:00:40.91,0:00:41.15,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WITHOUT{\r}\NONIONS!
+Dialogue: 0,0:00:41.15,0:00:41.93,C,,0,0,0,,{\pos(540,1390)\fs96}WITHOUT\N{\c&H3A3AFF&\fscx114\fscy114}ONIONS!{\r}
+Dialogue: 0,0:00:41.93,0:00:42.05,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THE{\r} PARTNERS!
+Dialogue: 0,0:00:42.05,0:00:42.67,C,,0,0,0,,{\pos(540,1390)\fs96}THE {\c&H00D7FF&\fscx108\fscy108}PARTNERS!{\r}
+Dialogue: 0,0:00:42.67,0:00:42.95,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BOTH{\r} CALL\NSENEGAL!
+Dialogue: 0,0:00:42.95,0:00:43.12,C,,0,0,0,,{\pos(540,1390)\fs96}BOTH {\c&H00D7FF&\fscx108\fscy108}CALL{\r}\NSENEGAL!
+Dialogue: 0,0:00:43.12,0:00:43.92,C,,0,0,0,,{\pos(540,1390)\fs96}BOTH CALL\N{\c&H00D7FF&\fscx108\fscy108}SENEGAL!{\r}
+Dialogue: 0,0:00:43.92,0:00:44.13,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WHO{\r} MAKES THE
+Dialogue: 0,0:00:44.13,0:00:44.42,C,,0,0,0,,{\pos(540,1390)\fs96}WHO {\c&H00D7FF&\fscx108\fscy108}MAKES{\r} THE
+Dialogue: 0,0:00:44.42,0:00:44.54,C,,0,0,0,,{\pos(540,1390)\fs96}WHO MAKES {\c&H00D7FF&\fscx108\fscy108}THE{\r}
+Dialogue: 0,0:00:44.54,0:00:44.93,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BEST{\r} JOLLOF?!
+Dialogue: 0,0:00:44.93,0:00:45.71,C,,0,0,0,,{\pos(540,1390)\fs96}BEST {\c&H00D7FF&\fscx108\fscy108}JOLLOF?!{\r}
+Dialogue: 0,0:00:45.71,0:00:46.49,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}SENEGAL?{\r}
+Dialogue: 0,0:00:46.49,0:00:46.94,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BRO{\r}
+Dialogue: 0,0:00:46.94,0:00:47.09,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}I{\r} INVENTED IT!
+Dialogue: 0,0:00:47.09,0:00:47.81,C,,0,0,0,,{\pos(540,1390)\fs96}I {\c&H3A3AFF&\fscx114\fscy114}INVENTED{\r} IT!
+Dialogue: 0,0:00:47.81,0:00:48.29,C,,0,0,0,,{\pos(540,1390)\fs96}I INVENTED {\c&H00D7FF&\fscx108\fscy108}IT!{\r}
+Dialogue: 0,0:00:48.29,0:00:48.92,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}EMOTIONAL{\r}\NDAMAGE!
+Dialogue: 0,0:00:48.92,0:00:49.98,C,,0,0,0,,{\pos(540,1390)\fs96}EMOTIONAL\N{\c&H00D7FF&\fscx108\fscy108}DAMAGE!{\r}
+Dialogue: 0,0:00:50.00,0:00:50.31,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NINETEEN{\r} SIXTY
+Dialogue: 0,0:00:50.31,0:00:50.58,C,,0,0,0,,{\pos(540,1390)\fs96}NINETEEN {\c&H00D7FF&\fscx108\fscy108}SIXTY{\r}
+Dialogue: 0,0:00:50.58,0:00:51.05,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H3A3AFF&\fscx114\fscy114}NINE{\r}
+Dialogue: 0,0:00:51.05,0:00:51.35,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}GHANA{\r} THROWS\NOUT
+Dialogue: 0,0:00:51.35,0:00:51.72,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA {\c&H00D7FF&\fscx108\fscy108}THROWS{\r}\NOUT
+Dialogue: 0,0:00:51.72,0:00:51.85,C,,0,0,0,,{\pos(540,1390)\fs96}GHANA THROWS\N{\c&H00D7FF&\fscx108\fscy108}OUT{\r}
+Dialogue: 0,0:00:51.85,0:00:52.57,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}FOREIGNERS{\r}
+Dialogue: 0,0:00:52.57,0:00:52.81,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}MANY{\r} ARE\NNIGERIAN
+Dialogue: 0,0:00:52.81,0:00:52.88,C,,0,0,0,,{\pos(540,1390)\fs96}MANY {\c&H00D7FF&\fscx108\fscy108}ARE{\r}\NNIGERIAN
+Dialogue: 0,0:00:52.88,0:00:53.80,C,,0,0,0,,{\pos(540,1390)\fs96}MANY ARE\N{\c&H00D7FF&\fscx108\fscy108}NIGERIAN{\r}
+Dialogue: 0,0:00:53.86,0:00:54.20,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NINETEEN{\r} EIGHTY
+Dialogue: 0,0:00:54.20,0:00:54.36,C,,0,0,0,,{\pos(540,1390)\fs96}NINETEEN {\c&H00D7FF&\fscx108\fscy108}EIGHTY{\r}
+Dialogue: 0,0:00:54.36,0:00:54.99,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}THREE{\r}
+Dialogue: 0,0:00:54.99,0:00:55.50,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA{\r} THROWS
+Dialogue: 0,0:00:55.50,0:00:55.75,C,,0,0,0,,{\pos(540,1390)\fs96}NIGERIA {\c&H00D7FF&\fscx108\fscy108}THROWS{\r}
+Dialogue: 0,0:00:55.75,0:00:55.89,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OUT{\r} AROUND A
+Dialogue: 0,0:00:55.89,0:00:56.17,C,,0,0,0,,{\pos(540,1390)\fs96}OUT {\c&H00D7FF&\fscx108\fscy108}AROUND{\r} A
+Dialogue: 0,0:00:56.17,0:00:56.22,C,,0,0,0,,{\pos(540,1390)\fs96}OUT AROUND {\c&H00D7FF&\fscx108\fscy108}A{\r}
+Dialogue: 0,0:00:56.22,0:00:56.75,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}MILLION{\r}\NGHANAIANS
+Dialogue: 0,0:00:56.75,0:00:57.42,C,,0,0,0,,{\pos(540,1390)\fs96}MILLION\N{\c&H00D7FF&\fscx108\fscy108}GHANAIANS{\r}
+Dialogue: 0,0:00:57.42,0:00:57.64,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H3A3AFF&\fscx114\fscy114}TWO{\r} WEEKS TO
+Dialogue: 0,0:00:57.64,0:00:57.94,C,,0,0,0,,{\pos(540,1390)\fs96}TWO {\c&H00D7FF&\fscx108\fscy108}WEEKS{\r} TO
+Dialogue: 0,0:00:57.94,0:00:58.01,C,,0,0,0,,{\pos(540,1390)\fs96}TWO WEEKS {\c&H00D7FF&\fscx108\fscy108}TO{\r}
+Dialogue: 0,0:00:58.01,0:00:58.26,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}PACK{\r} A WHOLE
+Dialogue: 0,0:00:58.26,0:00:58.39,C,,0,0,0,,{\pos(540,1390)\fs96}PACK {\c&H00D7FF&\fscx108\fscy108}A{\r} WHOLE
+Dialogue: 0,0:00:58.39,0:00:58.74,C,,0,0,0,,{\pos(540,1390)\fs96}PACK A {\c&H00D7FF&\fscx108\fscy108}WHOLE{\r}
+Dialogue: 0,0:00:58.74,0:00:59.03,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}LIFE{\r} INTO ONE
+Dialogue: 0,0:00:59.03,0:00:59.22,C,,0,0,0,,{\pos(540,1390)\fs96}LIFE {\c&H00D7FF&\fscx108\fscy108}INTO{\r} ONE
+Dialogue: 0,0:00:59.22,0:00:59.50,C,,0,0,0,,{\pos(540,1390)\fs96}LIFE INTO {\c&H00D7FF&\fscx108\fscy108}ONE{\r}
+Dialogue: 0,0:00:59.50,0:01:00.19,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BAG{\r}
+Dialogue: 0,0:01:00.37,0:01:00.65,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NOBODY{\r} NEEDS\NTHIS
+Dialogue: 0,0:01:00.65,0:01:00.98,C,,0,0,0,,{\pos(540,1390)\fs96}NOBODY {\c&H00D7FF&\fscx108\fscy108}NEEDS{\r}\NTHIS
+Dialogue: 0,0:01:00.98,0:01:01.16,C,,0,0,0,,{\pos(540,1390)\fs96}NOBODY NEEDS\N{\c&H00D7FF&\fscx108\fscy108}THIS{\r}
+Dialogue: 0,0:01:01.16,0:01:01.84,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WAR{\r}
+Dialogue: 0,0:01:01.84,0:01:02.20,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}SO{\r}
+Dialogue: 0,0:01:02.20,0:01:02.48,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}LAST{\r} ROUND!
+Dialogue: 0,0:01:02.48,0:01:03.12,C,,0,0,0,,{\pos(540,1390)\fs96}LAST {\c&H00D7FF&\fscx108\fscy108}ROUND!{\r}
+Dialogue: 0,0:01:03.12,0:01:03.44,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WHOSE{\r} JOLLOF IS
+Dialogue: 0,0:01:03.44,0:01:03.74,C,,0,0,0,,{\pos(540,1390)\fs96}WHOSE {\c&H00D7FF&\fscx108\fscy108}JOLLOF{\r} IS
+Dialogue: 0,0:01:03.74,0:01:03.85,C,,0,0,0,,{\pos(540,1390)\fs96}WHOSE JOLLOF {\c&H00D7FF&\fscx108\fscy108}IS{\r}
+Dialogue: 0,0:01:03.85,0:01:04.39,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}BETTER?!{\r}
+Dialogue: 0,0:01:04.39,0:01:05.14,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}NIGERIA?{\r}
+Dialogue: 0,0:01:05.14,0:01:05.32,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}OR{\r} GHANA?
+Dialogue: 0,0:01:05.32,0:01:05.80,C,,0,0,0,,{\pos(540,1390)\fs96}OR {\c&H00D7FF&\fscx108\fscy108}GHANA?{\r}
+Dialogue: 0,0:01:05.80,0:01:05.96,C,,0,0,0,,{\pos(540,1390)\fs96\fscx80\fscy80\t(0,80,\fscx100\fscy100)}{\c&H00D7FF&\fscx108\fscy108}WHO{\r} YOU GOT?
+Dialogue: 0,0:01:05.96,0:01:06.06,C,,0,0,0,,{\pos(540,1390)\fs96}WHO {\c&H00D7FF&\fscx108\fscy108}YOU{\r} GOT?
+Dialogue: 0,0:01:06.06,0:01:06.67,C,,0,0,0,,{\pos(540,1390)\fs96}WHO YOU {\c&H00D7FF&\fscx108\fscy108}GOT?{\r}

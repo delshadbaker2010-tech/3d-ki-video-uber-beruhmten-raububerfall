@@ -147,5 +147,5 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 8. [x] Australia vs. UK
 9. [x] Greece vs. Italy
 10. [x] Malaysia vs. Singapore
-11. [in work] Poland vs. Czechia (Poland moved into a Czech chapel by mistake in 2020)
-12. [ ] Germany vs. Austria
+11. [x] Poland vs. Czechia (Poland moved into a Czech chapel by mistake in 2020)
+12. [in work] Germany vs. Austria

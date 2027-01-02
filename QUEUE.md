@@ -151,8 +151,8 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 12. [x] Germany vs. Austria
 
 ## Work list 3, 2 Jan 2027 (same rules, same map style; viewer and owner wishes always go first; check facts and current news before each one)
-1. [in work] Iceland vs. UK (the Cod Wars: no army, still won three times, over fish)
-2. [ ] Netherlands vs. Germany
+1. [x] Iceland vs. UK (the Cod Wars: no army, still won three times, over fish)
+2. [in work] Netherlands vs. Germany
 3. [ ] South Korea vs. Japan
 4. [ ] Nigeria vs. Ghana (jollof rice)
 5. [ ] France vs. USA

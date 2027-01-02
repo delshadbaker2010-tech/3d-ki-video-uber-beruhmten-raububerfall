@@ -95,7 +95,7 @@ def d_jets():
         for D2,t0 in zip(DR,(2.05,4.02)):
             k=ease((t-t0)/.35)
             for e,x,d in D2: e.location.x=x+d*(.78+1.40*k)
-        o=t>2.5;j=t>4.5;pp.location=(-2.3+.10*sin(t*2),2.95,.95+.07*sin(t*3));pp.rotation_euler=(.35,.25*sin(t*2.2),.5*sin(t*1.1));v=t*11*(t>4.3);K.location=(2.3+.25*sin(t*2),2.4,.07*abs(sin(v)));K.rotation_euler=(0,.05*sin(v),.35*sin(t*2.3));[setattr(q,'rotation_euler',(.5*sin(v+i*pi),0,0)) for i,q in enumerate(KL)];KH.rotation_euler=(.12*sin(t*6),0,.35*sin(t*3))
+        o=t>2.5;j=t>4.5;pp.location=(-2.3+.10*sin(t*2),2.95,.95+.07*sin(t*3));pp.rotation_euler=(.35,.25*sin(t*2.2),.5*sin(t*1.1));v=t*11*(t>4.3);K.location=(2.3+.25*sin(t*2),3.10,.07*abs(sin(v)) if t>4.0 else -9);K.rotation_euler=(0,.05*sin(v),.35*sin(t*2.3));[setattr(q,'rotation_euler',(.5*sin(v+i*pi),0,0)) for i,q in enumerate(KL)];KH.rotation_euler=(.12*sin(t*6),0,.35*sin(t*3))
         for c,on,t0 in((a,o,2.05),(b,j,4.02)):
             c.pose(la=(.3,.1),ra=(1.9,.55),le=.2,re=.1,brow=.3,look=(.5,.1)) if not on else c.pose(la=(.3,.1),ra=(.3,.1),le=.2,re=.2,brow=.95,lid=.1,look=(.9*sin(t*3),-.1),head=(0,0,0))
             c.idle(1.);c.mouth('grin' if not on else 'flat')

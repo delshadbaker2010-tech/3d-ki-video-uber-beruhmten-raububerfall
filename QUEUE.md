@@ -158,10 +158,10 @@ Check every take: the voice once invented a whole extra round (Italy vs. Spain, 
 5. [x] France vs. USA (freedom fries, the Statue of Liberty, 1781)
 6. [x] Hungary vs. Romania (400 fans in the wrong city, the cube, Dracula, 1989)
 7. [x] Philippines vs. Indonesia (zero crime during a boxing match, karaoke, fake ghosts, 1996)
-8. [in work] Ireland vs. New Zealand
+8. [x] Ireland vs. New Zealand (the official wizard, missing on the map, zero jets, sheep, fishermen, Messines 1917)
 
 ## Work list 4, from 2 Jan 2027 (same rules, same map style; viewer and owner wishes always go first; check facts and current news before each one)
-1. [ ] Poland vs. Italy
+1. [in work] Poland vs. Italy (ketchup on pizza, dinner as a weapon, the two anthems, Queen Bona, Monte Cassino)
 2. [ ] Norway vs. UK
 3. [ ] Canada vs. France
 4. [ ] Spain vs. Germany
